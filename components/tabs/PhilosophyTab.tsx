@@ -1,150 +1,326 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { PHILOSOPHY_NODES } from '@/lib/archive-data';
 import { DomainTab } from '@/lib/types';
-import { BookOpen, ArrowUpRight, Quote, Bookmark, Feather } from 'lucide-react';
+import { BookOpen, ArrowUpRight, Quote, Bookmark, Feather, ChevronRight } from 'lucide-react';
 
 interface PhilosophyTabProps {
   onSelectNode: (domain: DomainTab, nodeId: string) => void;
   highlightedNodeId: string | null;
 }
 
-export const PhilosophyTab: React.FC<PhilosophyTabProps> = ({
-  onSelectNode,
-  highlightedNodeId,
-}) => {
-  return (
-    <div className="space-y-12 py-6">
-      {/* Philosophy Tab Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200 pb-6">
-        <div>
-          <div className="inline-flex items-center space-x-2 text-xs font-mono font-bold text-slate-900 mb-2">
-            <BookOpen className="w-4 h-4 text-amber-600" />
-            <span>03 // PERSONAL PHILOSOPHY & READING ROOM</span>
-          </div>
-          <h2 className="font-sans text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Private Library & Ideological Roots
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl font-light">
-            Spacious digital reading room detailing literary influences (Gunturu Seshendra Sharma, Sri Sri, Shaheed Bhagat Singh, Che Guevara), Shotokan martial arts background, and zero-budget organic agriculture.
-          </p>
-        </div>
+const CATEGORY_COLORS: Record<string, { primary: string; glow: string; bg: string }> = {
+  literature:  { primary: '#c084fc', glow: 'rgba(192,132,252,0.5)', bg: 'rgba(192,132,252,0.08)' },
+  poetry:      { primary: '#f472b6', glow: 'rgba(244,114,182,0.5)', bg: 'rgba(244,114,182,0.08)' },
+  philosophy:  { primary: '#67e8f9', glow: 'rgba(103,232,249,0.5)', bg: 'rgba(103,232,249,0.08)' },
+  martial:     { primary: '#4ade80', glow: 'rgba(74,222,128,0.5)',  bg: 'rgba(74,222,128,0.08)' },
+  agriculture: { primary: '#86efac', glow: 'rgba(134,239,172,0.5)', bg: 'rgba(134,239,172,0.08)' },
+  revolution:  { primary: '#fb923c', glow: 'rgba(251,146,60,0.5)',  bg: 'rgba(251,146,60,0.08)' },
+};
 
-        <div className="bg-slate-900 text-white p-5 rounded-3xl flex items-center space-x-3 shadow-xl">
-          <Feather className="w-6 h-6 text-amber-400" />
-          <div>
-            <span className="font-mono text-xs font-bold text-amber-400 block uppercase">
-              PRASHNINCHADAM DOCTRINE
-            </span>
-            <span className="font-sans text-sm font-semibold">
-              Rooted in Progressive Literary Courage
-            </span>
-          </div>
-        </div>
+function getCategoryStyle(category: string) {
+  const key = Object.keys(CATEGORY_COLORS).find((k) => category.toLowerCase().includes(k));
+  return CATEGORY_COLORS[key ?? 'philosophy'];
+}
+
+export const PhilosophyTab: React.FC<PhilosophyTabProps> = ({ onSelectNode, highlightedNodeId }) => {
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  return (
+    <div
+      className="relative min-h-screen"
+      style={{
+        background: 'linear-gradient(160deg, #04050a 0%, #070818 50%, #060a16 100%)',
+      }}
+    >
+      {/* Ink splatter ambient effect */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute rounded-full"
+            style={{
+              width: `${200 + i * 80}px`,
+              height: `${200 + i * 80}px`,
+              left: `${(i * 17) % 90}%`,
+              top: `${(i * 23) % 80}%`,
+              background: `radial-gradient(circle, ${
+                ['rgba(192,132,252,0.03)', 'rgba(103,232,249,0.02)', 'rgba(244,114,182,0.02)',
+                 'rgba(74,222,128,0.02)', 'rgba(251,146,60,0.02)', 'rgba(192,132,252,0.02)'][i]
+              } 0%, transparent 70%)`,
+              transform: 'translate(-50%, -50%)',
+            }}
+            animate={{ scale: [1, 1.1, 1], opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 6 + i * 1.5, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        ))}
       </div>
 
-      {/* Editorial Reading Room Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {PHILOSOPHY_NODES.map((node, idx) => {
-          const isHighlighted = highlightedNodeId === node.id;
+      {/* Top accent line */}
+      <div
+        className="absolute top-0 left-0 right-0 h-px pointer-events-none"
+        style={{
+          background: 'linear-gradient(90deg, transparent, rgba(192,132,252,0.8), rgba(103,232,249,0.6), transparent)',
+          boxShadow: '0 0 30px rgba(192,132,252,0.3)',
+        }}
+      />
 
-          return (
-            <motion.div
-              id={node.id}
-              key={node.id}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className={`rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 ${
-                isHighlighted
-                  ? 'anchor-highlight bg-slate-50 border-2 border-slate-900 shadow-2xl'
-                  : 'glass-panel-card hover:border-slate-900'
-              }`}
+      <div className="relative z-10 px-4 sm:px-8 py-10">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <div
+                className="w-8 h-8 rounded-xl flex items-center justify-center"
+                style={{ background: 'rgba(192,132,252,0.15)', border: '1px solid rgba(192,132,252,0.3)' }}
+              >
+                <BookOpen className="w-4 h-4 text-purple-400" />
+              </div>
+              <span className="text-[11px] font-mono text-white/30 tracking-[0.25em]">
+                03 // PHILOSOPHICAL LIBRARY & IDEOLOGICAL ROOTS
+              </span>
+            </div>
+            <h2
+              className="text-3xl sm:text-4xl font-black text-white tracking-tight"
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                textShadow: '0 0 40px rgba(192,132,252,0.15)',
+              }}
             >
-              {/* Card Cover Image */}
-              <div className="relative h-48 sm:h-56 overflow-hidden bg-slate-100">
-                <img
-                  src={node.coverImage}
-                  alt={node.title}
-                  className="w-full h-full object-cover filter contrast-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
-                <div className="absolute top-4 left-4">
-                  <span className="font-mono text-[10px] uppercase font-bold px-3 py-1 rounded-full bg-white/95 text-slate-900 shadow-md">
-                    {node.category.toUpperCase()}
-                  </span>
-                </div>
-              </div>
+              Private Library & Ideological Roots
+            </h2>
+            <p className="text-sm text-white/40 mt-1.5 max-w-xl font-light">
+              Literary influences, martial philosophy, and agrarian ethics that shaped the man.
+            </p>
+          </div>
 
-              {/* Body Content */}
-              <div className="p-6 sm:p-8 space-y-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-xs text-slate-500">
-                      AUTHOR / SOURCE: <strong className="text-slate-900 font-bold">{node.authorOrSource}</strong>
-                    </span>
-                  </div>
-                  <h3 className="font-sans text-2xl font-bold text-slate-900 tracking-tight">
-                    {node.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 font-light mt-3 leading-relaxed">
-                    {node.overview}
-                  </p>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+            className="flex items-center gap-3 p-4 rounded-2xl flex-shrink-0"
+            style={{
+              background: 'rgba(192,132,252,0.08)',
+              border: '1px solid rgba(192,132,252,0.2)',
+            }}
+          >
+            <Feather className="w-5 h-5 text-purple-400" />
+            <div>
+              <span className="text-[10px] font-mono text-purple-400/70 tracking-widest block">DOCTRINE</span>
+              <span className="text-sm font-bold text-white">Prashninchadam</span>
+            </div>
+          </motion.div>
+        </div>
 
-                  {/* Curated Quote */}
-                  <div className="my-6 p-4 rounded-2xl bg-white border-l-4 border-slate-900 shadow-sm flex items-start space-x-3">
-                    <Quote className="w-5 h-5 text-slate-900 shrink-0 mt-1 opacity-70" />
-                    <p className="font-serif italic text-xs sm:text-sm text-slate-900 leading-normal">
-                      "{node.quote}"
-                    </p>
-                  </div>
+        {/* Masonry-style grid of philosophy cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {PHILOSOPHY_NODES.map((node, idx) => {
+            const style = getCategoryStyle(node.category);
+            const isOpen = openId === node.id;
+            const isHighlighted = highlightedNodeId === node.id;
 
-                  {/* Core Principles */}
-                  <div className="space-y-2">
-                    <span className="font-mono text-[10px] uppercase text-slate-400 tracking-wider block font-bold">
-                      CORE IDEOLOGICAL PRINCIPLES:
-                    </span>
-                    <ul className="space-y-1.5 text-xs text-slate-700">
-                      {node.corePrinciples.map((p, pIdx) => (
-                        <li key={pIdx} className="flex items-center space-x-2">
-                          <Bookmark className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                          <span>{p}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Cross-Linking Node Buttons */}
-                {node.crossLinks.length > 0 && (
-                  <div className="pt-4 border-t border-slate-200 space-y-2 font-mono">
-                    <span className="text-[10px] uppercase text-slate-400 tracking-wider block font-bold">
-                      DEEP-LINKED DOMAIN NODES:
-                    </span>
-                    {node.crossLinks.map((link) => (
-                      <button
-                        key={link.id}
-                        onClick={() => onSelectNode(link.targetDomain, link.targetNodeId)}
-                        className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-left transition-colors group/link"
+            return (
+              <motion.div
+                id={node.id}
+                key={node.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div
+                  className="rounded-2xl overflow-hidden transition-all duration-300"
+                  style={{
+                    background: isOpen
+                      ? 'rgba(12,14,26,0.99)'
+                      : 'rgba(7,9,18,0.8)',
+                    border: isHighlighted
+                      ? `2px solid ${style.primary}`
+                      : isOpen
+                      ? `1px solid ${style.primary}50`
+                      : '1px solid rgba(255,255,255,0.06)',
+                    boxShadow: isOpen ? `0 0 50px ${style.glow}15` : 'none',
+                  }}
+                >
+                  {/* Card cover image strip */}
+                  <div
+                    className="relative overflow-hidden"
+                    style={{ height: isOpen ? '140px' : '100px', transition: 'height 0.4s ease' }}
+                  >
+                    <img
+                      src={node.coverImage}
+                      alt={node.title}
+                      className="w-full h-full object-cover"
+                      style={{ filter: 'brightness(0.4) saturate(0.7)', objectPosition: 'center top' }}
+                    />
+                    {/* Color overlay */}
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background: `linear-gradient(to right, ${style.bg}, transparent), linear-gradient(to top, rgba(7,9,18,0.9) 0%, transparent 60%)`,
+                      }}
+                    />
+                    {/* Category badge */}
+                    <div className="absolute top-3 left-4">
+                      <span
+                        className="text-[10px] font-mono font-bold px-3 py-1 rounded-full"
+                        style={{
+                          color: style.primary,
+                          background: `${style.primary}15`,
+                          border: `1px solid ${style.primary}40`,
+                          backdropFilter: 'blur(8px)',
+                        }}
                       >
-                        <div>
-                          <span className="text-[10px] uppercase text-amber-400 font-bold block">
-                            JUMP TO {link.targetDomain.toUpperCase()}
-                          </span>
-                          <span className="text-xs font-semibold">{link.label}</span>
-                        </div>
-                        <ArrowUpRight className="w-4 h-4 text-amber-400 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
-                      </button>
-                    ))}
+                        {node.category.toUpperCase()}
+                      </span>
+                    </div>
+                    {/* Author */}
+                    <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+                      <span className="text-[11px] font-mono text-white/50">{node.authorOrSource}</span>
+                    </div>
                   </div>
-                )}
-              </div>
-            </motion.div>
-          );
-        })}
+
+                  {/* Body */}
+                  <div className="p-5">
+                    {/* Title row */}
+                    <button
+                      className="w-full flex items-center justify-between gap-3 text-left group"
+                      onClick={() => setOpenId(isOpen ? null : node.id)}
+                    >
+                      <h3
+                        className="text-lg font-bold text-white/90 group-hover:text-white transition-colors"
+                        style={{ fontFamily: "'Playfair Display', serif" }}
+                      >
+                        {node.title}
+                      </h3>
+                      <motion.div
+                        animate={{ rotate: isOpen ? 90 : 0 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <ChevronRight className="w-4 h-4 text-white/30" />
+                      </motion.div>
+                    </button>
+
+                    {/* Always visible overview snippet */}
+                    <p className="text-xs text-white/40 font-light mt-2 line-clamp-2 leading-relaxed">
+                      {node.overview}
+                    </p>
+
+                    {/* Expandable section */}
+                    <AnimatePresence>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="mt-4 space-y-4">
+                            {/* Full overview */}
+                            <p className="text-sm text-white/60 font-light leading-relaxed">{node.overview}</p>
+
+                            {/* Quote block */}
+                            <div
+                              className="p-4 rounded-xl relative"
+                              style={{
+                                background: style.bg,
+                                borderLeft: `3px solid ${style.primary}`,
+                              }}
+                            >
+                              <Quote className="w-4 h-4 mb-2" style={{ color: style.primary }} />
+                              <p
+                                className="text-sm italic text-white/75 leading-relaxed"
+                                style={{ fontFamily: "'Playfair Display', serif" }}
+                              >
+                                &ldquo;{node.quote}&rdquo;
+                              </p>
+                            </div>
+
+                            {/* Core principles */}
+                            <div>
+                              <span className="text-[10px] font-mono text-white/25 tracking-widest block mb-2">
+                                CORE PRINCIPLES
+                              </span>
+                              <ul className="space-y-2">
+                                {node.corePrinciples.map((p, pi) => (
+                                  <motion.li
+                                    key={pi}
+                                    initial={{ opacity: 0, x: -8 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: pi * 0.05 }}
+                                    className="flex items-start gap-2.5 text-xs text-white/55 font-light leading-relaxed"
+                                  >
+                                    <Bookmark className="w-3 h-3 mt-0.5 flex-shrink-0" style={{ color: style.primary }} />
+                                    {p}
+                                  </motion.li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            {/* Cross links */}
+                            {node.crossLinks.length > 0 && (
+                              <div>
+                                <span className="text-[10px] font-mono text-white/25 tracking-widest block mb-2">
+                                  CROSS-DOMAIN LINKS
+                                </span>
+                                <div className="space-y-2">
+                                  {node.crossLinks.map((link) => (
+                                    <motion.button
+                                      key={link.id}
+                                      whileHover={{ scale: 1.02, x: 3 }}
+                                      whileTap={{ scale: 0.98 }}
+                                      onClick={() => onSelectNode(link.targetDomain, link.targetNodeId)}
+                                      className="w-full flex items-center justify-between p-3 rounded-xl text-left group"
+                                      style={{
+                                        background: 'rgba(255,255,255,0.03)',
+                                        border: '1px solid rgba(255,255,255,0.07)',
+                                      }}
+                                    >
+                                      <div>
+                                        <span
+                                          className="text-[9px] font-mono font-bold tracking-wider block mb-0.5"
+                                          style={{
+                                            color:
+                                              link.targetDomain === 'cinema'
+                                                ? '#34d399'
+                                                : link.targetDomain === 'politics'
+                                                ? '#fb923c'
+                                                : '#c084fc',
+                                          }}
+                                        >
+                                          → {link.targetDomain.toUpperCase()}
+                                        </span>
+                                        <span className="text-xs text-white/65 font-medium">{link.label}</span>
+                                      </div>
+                                      <ArrowUpRight className="w-3.5 h-3.5 text-white/20 group-hover:text-white/60 transition-colors" />
+                                    </motion.button>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Bottom glow accent */}
+                  {isOpen && (
+                    <div
+                      className="h-px mx-5 mb-1"
+                      style={{
+                        background: `linear-gradient(90deg, transparent, ${style.primary}60, transparent)`,
+                      }}
+                    />
+                  )}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
