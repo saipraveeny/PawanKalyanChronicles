@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { DomainTab } from '@/lib/types';
 import { HeroFrame } from '@/components/HeroFrame';
@@ -9,8 +10,9 @@ import { TributeStudio } from '@/components/remotion/TributeStudio';
 import { CinemaTab } from '@/components/tabs/CinemaTab';
 import { PoliticsTab } from '@/components/tabs/PoliticsTab';
 import { PhilosophyTab } from '@/components/tabs/PhilosophyTab';
+import { AwardsTab } from '@/components/tabs/AwardsTab';
 import { MediaModal } from '@/components/MediaModal';
-import { Film, Flag, BookOpen, ChevronUp, Compass, BarChart2 } from 'lucide-react';
+import { Film, Flag, BookOpen, Trophy, ChevronUp, ArrowRight } from 'lucide-react';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<DomainTab>('cinema');
@@ -30,13 +32,10 @@ export default function Home() {
     type: 'trailer',
   });
 
-  // Cross-Linking Router Navigation Handler
   const handleSelectNode = (targetDomain: DomainTab, targetNodeId: string) => {
-    // 1. Switch Active Domain Tab State
     setActiveTab(targetDomain);
     setHighlightedNodeId(targetNodeId);
 
-    // 2. Delay slightly for DOM tab transition to render, then scroll to target node anchor
     setTimeout(() => {
       const element = document.getElementById(targetNodeId);
       if (element) {
@@ -44,7 +43,6 @@ export default function Home() {
       }
     }, 150);
 
-    // 3. Clear highlight pulse ring after 6 seconds
     setTimeout(() => {
       setHighlightedNodeId(null);
     }, 6000);
@@ -60,8 +58,8 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-white text-slate-900 selection:bg-slate-900 selection:text-white">
-      {/* 1. Gallery Hero Entrance Viewport & Domain Controller */}
+    <main className="min-h-screen w-full bg-[#0A0A0A] text-white selection:bg-[#E50914] selection:text-white">
+      {/* 1. Full-Screen Hero Viewport */}
       <HeroFrame
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -69,8 +67,9 @@ export default function Home() {
         isAnalyticsOpen={isAnalyticsOpen}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-12">
-        {/* 2. On-Demand Deferred Highcharts Harmonized Career Spline Chart */}
+      {/* Main Full-Bleed Container */}
+      <div className="w-full">
+        {/* 2. On-Demand Harmonized Career Spline Chart */}
         <AnimatePresence>
           {isAnalyticsOpen && (
             <motion.div
@@ -78,101 +77,168 @@ export default function Home() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden"
+              className="overflow-hidden bg-[#121212] border-y border-neutral-800"
             >
-              <HarmonizedCareerSpline
-                onSelectNode={handleSelectNode}
-                onClose={() => setIsAnalyticsOpen(false)}
-              />
+              <div className="w-full px-4 sm:px-12 py-8">
+                <HarmonizedCareerSpline
+                  onSelectNode={handleSelectNode}
+                  onClose={() => setIsAnalyticsOpen(false)}
+                />
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* 3. Streamlined Client-Side Remotion Tribute Studio */}
-        <TributeStudio onSelectNode={handleSelectNode} />
+        {/* 3. Tribute Video Studio */}
+        <div className="w-full px-4 sm:px-12 lg:px-16 py-8">
+          <TributeStudio onSelectNode={handleSelectNode} />
+        </div>
 
-        {/* 4. Sticky Segmented Tab Switcher Controller Bar */}
-        <div className="sticky top-4 z-40 my-8">
-          <div className="bg-white/90 backdrop-blur-md p-2 rounded-2xl border border-slate-200 shadow-xl flex items-center justify-between">
-            <div className="flex items-center space-x-1 sm:space-x-2 w-full md:w-auto">
-              {/* Cinema Tab */}
+        {/* 4. Dedicated Pages Redirection Cards Section */}
+        <div className="w-full px-4 sm:px-12 lg:px-16 py-8">
+          <div className="text-center mb-8">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#E50914] block mb-2">
+              DEDICATED EXPLORATION HUBS
+            </span>
+            <h2 className="font-heading text-3xl sm:text-5xl text-white">CHOOSE A CATEGORY PAGE</h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+            <Link
+              href="/cinema"
+              className="group bg-[#121212] border border-neutral-800 hover:border-[#E50914] rounded-3xl p-6 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(229,9,20,0.2)]"
+            >
+              <Film className="w-8 h-8 text-[#E50914] mb-4 group-hover:scale-110 transition-transform" />
+              <h3 className="font-heading text-2xl text-white group-hover:text-[#E50914] transition-colors">
+                CINEMA PAGE
+              </h3>
+              <p className="text-xs text-neutral-400 mt-2">
+                Explore 30 years of box office blockbusters, martial arts choreography, and directorial opuses.
+              </p>
+              <div className="mt-4 flex items-center gap-2 text-xs font-bold text-[#E50914]">
+                <span>Open Dedicated Cinema Page</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+
+            <Link
+              href="/politics"
+              className="group bg-[#121212] border border-neutral-800 hover:border-[#E50914] rounded-3xl p-6 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(229,9,20,0.2)]"
+            >
+              <Flag className="w-8 h-8 text-[#E50914] mb-4 group-hover:scale-110 transition-transform" />
+              <h3 className="font-heading text-2xl text-white group-hover:text-[#E50914] transition-colors">
+                POLITICS PAGE
+              </h3>
+              <p className="text-xs text-neutral-400 mt-2">
+                Creative dual-column timeline of Jana Sena Party foundation, Varahi Yatra, and 100% election win.
+              </p>
+              <div className="mt-4 flex items-center gap-2 text-xs font-bold text-[#E50914]">
+                <span>Open Dedicated Politics Page</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+
+            <Link
+              href="/philosophy"
+              className="group bg-[#121212] border border-neutral-800 hover:border-[#E50914] rounded-3xl p-6 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(229,9,20,0.2)]"
+            >
+              <BookOpen className="w-8 h-8 text-[#E50914] mb-4 group-hover:scale-110 transition-transform" />
+              <h3 className="font-heading text-2xl text-white group-hover:text-[#E50914] transition-colors">
+                PHILOSOPHY PAGE
+              </h3>
+              <p className="text-xs text-neutral-400 mt-2">
+                Deep dive into Seshendra Sharma poetry, Che Guevara revolution, martial arts, and organic farming.
+              </p>
+              <div className="mt-4 flex items-center gap-2 text-xs font-bold text-[#E50914]">
+                <span>Open Dedicated Philosophy Page</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+
+            <Link
+              href="/awards"
+              className="group bg-[#121212] border border-neutral-800 hover:border-amber-500 rounded-3xl p-6 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(245,158,11,0.2)]"
+            >
+              <Trophy className="w-8 h-8 text-amber-400 mb-4 group-hover:scale-110 transition-transform" />
+              <h3 className="font-heading text-2xl text-white group-hover:text-amber-400 transition-colors">
+                AWARDS PAGE
+              </h3>
+              <p className="text-xs text-neutral-400 mt-2">
+                Honours, National Awards, Nandi Awards, Filmfare, SIIMA, and public service recognitions.
+              </p>
+              <div className="mt-4 flex items-center gap-2 text-xs font-bold text-amber-400">
+                <span>Open Dedicated Awards Page</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+          </div>
+        </div>
+
+        {/* 5. Sticky Navigation Bar */}
+        <div className="sticky top-0 z-40 w-full bg-[#0A0A0A]/90 backdrop-blur-xl border-y border-neutral-800 py-3 px-4 sm:px-12 lg:px-16">
+          <div className="w-full flex items-center justify-between">
+            <div className="flex items-center space-x-2 sm:space-x-4 w-full md:w-auto">
               <button
                 onClick={() => setActiveTab('cinema')}
-                className={`relative flex-1 md:flex-initial inline-flex items-center justify-center space-x-2 px-4 sm:px-6 py-3 rounded-xl font-mono text-xs sm:text-sm font-bold transition-all duration-300 ${
+                className={`relative flex-1 md:flex-initial inline-flex items-center justify-center space-x-2 px-5 sm:px-8 py-3 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 ${
                   activeTab === 'cinema'
-                    ? 'text-white'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    ? 'text-white bg-[#E50914] shadow-[0_0_20px_rgba(229,9,20,0.4)]'
+                    : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
                 }`}
               >
-                {activeTab === 'cinema' && (
-                  <motion.div
-                    layoutId="activeSegmentPill"
-                    className="absolute inset-0 rounded-xl bg-slate-900 shadow-md"
-                    transition={{ type: 'spring', stiffness: 400, damping: 35 }}
-                  />
-                )}
-                <Film className="w-4 h-4 z-10" />
-                <span className="z-10 tracking-wider">[01 // CINEMA]</span>
+                <Film className="w-4 h-4" />
+                <span>Cinema</span>
               </button>
 
-              {/* Politics Tab */}
               <button
                 onClick={() => setActiveTab('politics')}
-                className={`relative flex-1 md:flex-initial inline-flex items-center justify-center space-x-2 px-4 sm:px-6 py-3 rounded-xl font-mono text-xs sm:text-sm font-bold transition-all duration-300 ${
+                className={`relative flex-1 md:flex-initial inline-flex items-center justify-center space-x-2 px-5 sm:px-8 py-3 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 ${
                   activeTab === 'politics'
-                    ? 'text-white'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    ? 'text-white bg-[#E50914] shadow-[0_0_20px_rgba(229,9,20,0.4)]'
+                    : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
                 }`}
               >
-                {activeTab === 'politics' && (
-                  <motion.div
-                    layoutId="activeSegmentPill"
-                    className="absolute inset-0 rounded-xl bg-saffron-600 shadow-md"
-                    transition={{ type: 'spring', stiffness: 400, damping: 35 }}
-                  />
-                )}
-                <Flag className="w-4 h-4 z-10" />
-                <span className="z-10 tracking-wider">[02 // POLITICS]</span>
+                <Flag className="w-4 h-4" />
+                <span>Politics</span>
               </button>
 
-              {/* Philosophy Tab */}
               <button
                 onClick={() => setActiveTab('philosophy')}
-                className={`relative flex-1 md:flex-initial inline-flex items-center justify-center space-x-2 px-4 sm:px-6 py-3 rounded-xl font-mono text-xs sm:text-sm font-bold transition-all duration-300 ${
+                className={`relative flex-1 md:flex-initial inline-flex items-center justify-center space-x-2 px-5 sm:px-8 py-3 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 ${
                   activeTab === 'philosophy'
-                    ? 'text-white'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    ? 'text-white bg-[#E50914] shadow-[0_0_20px_rgba(229,9,20,0.4)]'
+                    : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
                 }`}
               >
-                {activeTab === 'philosophy' && (
-                  <motion.div
-                    layoutId="activeSegmentPill"
-                    className="absolute inset-0 rounded-xl bg-slate-900 shadow-md"
-                    transition={{ type: 'spring', stiffness: 400, damping: 35 }}
-                  />
-                )}
-                <BookOpen className="w-4 h-4 z-10" />
-                <span className="z-10 tracking-wider">[03 // PHILOSOPHY]</span>
+                <BookOpen className="w-4 h-4" />
+                <span>Philosophy</span>
               </button>
-            </div>
 
-            <div className="hidden lg:flex items-center space-x-3 text-xs font-mono text-slate-500 px-4 font-bold">
-              <Compass className="w-4 h-4 text-saffron-600" />
-              <span>CROSS-LINKED ROUTER ACTIVE</span>
+              <button
+                onClick={() => setActiveTab('awards')}
+                className={`relative flex-1 md:flex-initial inline-flex items-center justify-center space-x-2 px-5 sm:px-8 py-3 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase transition-all duration-300 ${
+                  activeTab === 'awards'
+                    ? 'text-black bg-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.5)]'
+                    : 'text-neutral-400 hover:text-white hover:bg-neutral-800'
+                }`}
+              >
+                <Trophy className="w-4 h-4" />
+                <span>Awards</span>
+              </button>
             </div>
           </div>
         </div>
 
-        {/* 5. Fluid Tab View Micro-Fade Orchestration */}
-        <div className="min-h-[60vh]">
+        {/* 6. Domain Views */}
+        <div className="w-full min-h-[60vh]">
           <AnimatePresence mode="wait">
             {activeTab === 'cinema' && (
               <motion.div
                 key="cinema-view"
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 10 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
               >
                 <CinemaTab
                   onSelectNode={handleSelectNode}
@@ -185,10 +251,10 @@ export default function Home() {
             {activeTab === 'politics' && (
               <motion.div
                 key="politics-view"
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 10 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
               >
                 <PoliticsTab
                   onSelectNode={handleSelectNode}
@@ -200,10 +266,10 @@ export default function Home() {
             {activeTab === 'philosophy' && (
               <motion.div
                 key="philosophy-view"
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 10 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
               >
                 <PhilosophyTab
                   onSelectNode={handleSelectNode}
@@ -211,11 +277,23 @@ export default function Home() {
                 />
               </motion.div>
             )}
+
+            {activeTab === 'awards' && (
+              <motion.div
+                key="awards-view"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                <AwardsTab />
+              </motion.div>
+            )}
           </AnimatePresence>
         </div>
       </div>
 
-      {/* 6. Media Player Modal */}
+      {/* 7. Media Modal */}
       <MediaModal
         isOpen={modalState.isOpen}
         onClose={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
@@ -224,30 +302,28 @@ export default function Home() {
         type={modalState.type}
       />
 
-      {/* 7. Gallery Museum Footer */}
-      <footer className="border-t border-slate-200 bg-white py-12 px-4 sm:px-8 mt-20">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      {/* 8. Footer */}
+      <footer className="border-t border-neutral-800 bg-[#050505] py-12 px-6 sm:px-12 lg:px-16 mt-16">
+        <div className="w-full flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
-            <div className="flex items-center space-x-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-900" />
-              <span className="font-sans text-lg font-bold text-slate-900 tracking-tight">
-                PK CHRONICLES ARCHIVE
+            <div className="flex items-center space-x-3">
+              <span className="w-3 h-3 rounded-full bg-[#E50914]" />
+              <span className="font-heading text-xl font-bold tracking-wider text-white">
+                PK CHRONICLES
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-1 font-mono">
-              Designed as a crisp, high-contrast gallery archive. Autonomous contextual cross-linking engine.
+            <p className="text-xs text-neutral-400 mt-2">
+              The complete archival chronicle of Pawan Kalyan — Cinema, Politics, Philosophy & Awards.
             </p>
           </div>
 
-          <div className="flex items-center space-x-6 text-xs font-mono text-slate-600">
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="flex items-center space-x-1 text-slate-900 hover:text-saffron-600 transition-colors font-bold"
-            >
-              <span>RETURN TO TOP</span>
-              <ChevronUp className="w-4 h-4" />
-            </button>
-          </div>
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="flex items-center space-x-2 text-xs font-bold text-white hover:text-[#E50914] transition-colors"
+          >
+            <span>BACK TO TOP</span>
+            <ChevronUp className="w-4 h-4 text-[#E50914]" />
+          </button>
         </div>
       </footer>
     </main>

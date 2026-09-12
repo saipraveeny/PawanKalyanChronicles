@@ -1,4 +1,4 @@
-export type DomainTab = 'cinema' | 'politics' | 'philosophy';
+export type DomainTab = 'cinema' | 'politics' | 'philosophy' | 'awards';
 
 export interface CrossLinkNode {
   id: string;
@@ -15,6 +15,7 @@ export interface AwardItem {
   year: number;
   filmOrEvent: string;
   institution: 'National Film Awards' | 'Nandi Awards' | 'Filmfare Awards South' | 'SIIMA' | 'State Recognition';
+  imagePath?: string;
 }
 
 export interface CinemaNode {
@@ -28,6 +29,7 @@ export interface CinemaNode {
   culturalMetric: string;
   summary: string;
   coverImage: string;
+  titleLogo?: string;
   trailerUrl?: string;
   musicUrl?: string;
   sociopoliticalFlag: boolean;
@@ -49,7 +51,7 @@ export interface PoliticalNode {
   title: string;
   eraYear: string;
   date?: string;
-  milestoneType: 'foundation' | 'manifesto' | 'campaign' | 'victory' | 'speech' | 'governance';
+  milestoneType: 'foundation' | 'manifesto' | 'campaign' | 'victory' | 'speech' | 'governance' | 'protest' | 'advocacy' | 'election' | 'alliance' | 'appointment';
   summary: string;
   keyTakeaways: string[];
   heroQuote: string;

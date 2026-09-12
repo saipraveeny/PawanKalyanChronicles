@@ -1,27 +1,9 @@
 'use client';
 
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { CINEMA_NODES, AWARDS_DATASET } from '@/lib/archive-data';
 import { CinemaNode, DomainTab } from '@/lib/types';
-import {
-  Film,
-  Play,
-  Music,
-  Award,
-  ArrowUpRight,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  Clapperboard,
-  Star,
-  Users,
-  TrendingUp,
-  Link2,
-  Disc3,
-  Zap,
-  MapPin,
-} from 'lucide-react';
 
 interface CinemaTabProps {
   onSelectNode: (domain: DomainTab, nodeId: string) => void;
@@ -29,795 +11,473 @@ interface CinemaTabProps {
   highlightedNodeId: string | null;
 }
 
-// Group films by year for the timeline nodes
-const filmsByYear = CINEMA_NODES.reduce<Record<number, CinemaNode[]>>((acc, film) => {
-  const y = film.releaseYear;
-  if (!acc[y]) acc[y] = [];
-  acc[y].push(film);
-  return acc;
-}, {});
-
-const TIMELINE_YEARS = Object.keys(filmsByYear)
-  .map(Number)
-  .sort((a, b) => a - b);
-
-// Neon color palette per era
-function getEraColor(year: number): { primary: string; glow: string; dim: string } {
-  if (year <= 2000) return { primary: '#f59e0b', glow: 'rgba(245,158,11,0.7)', dim: 'rgba(245,158,11,0.15)' };
-  if (year <= 2010) return { primary: '#a78bfa', glow: 'rgba(167,139,250,0.7)', dim: 'rgba(167,139,250,0.15)' };
-  if (year <= 2020) return { primary: '#34d399', glow: 'rgba(52,211,153,0.7)', dim: 'rgba(52,211,153,0.15)' };
-  return { primary: '#38bdf8', glow: 'rgba(56,189,248,0.7)', dim: 'rgba(56,189,248,0.15)' };
-}
-
-function getEraLabel(year: number): string {
-  if (year <= 2000) return 'THE BREAKTHROUGH ERA';
-  if (year <= 2010) return 'RISING STARDOM';
-  if (year <= 2020) return 'BLOCKBUSTER EPOCH';
-  return 'LEGACY CHAPTER';
-}
-
-// Holographic Film Modal
-interface FilmModalProps {
+/* ─── Film Detail Modal (Black / Crimson Red / White) ─── */
+const FilmDetailModal: React.FC<{
   film: CinemaNode;
   onClose: () => void;
   onOpenMedia: (title: string, url: string, type: 'trailer' | 'music') => void;
   onSelectNode: (domain: DomainTab, nodeId: string) => void;
-}
+}> = ({ film, onClose, onOpenMedia, onSelectNode }) => (
+  <motion.div
+    className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    exit={{ opacity: 0 }}
+    onClick={onClose}
+  >
+    <div className="absolute inset-0 bg-black/80 backdrop-blur-md" />
 
-const FilmModal: React.FC<FilmModalProps> = ({ film, onClose, onOpenMedia, onSelectNode }) => {
-  const era = getEraColor(film.releaseYear);
-  const [activeSection, setActiveSection] = useState<'info' | 'cast' | 'links'>('info');
+    <motion.div
+      className="relative z-10 w-full max-w-4xl max-h-[90vh] bg-[#121212] border border-neutral-800 rounded-3xl shadow-2xl overflow-hidden text-white"
+      initial={{ opacity: 0, y: 30, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 20, scale: 0.98 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+      onClick={(e) => e.stopPropagation()}
+    >
+      {/* Poster Header */}
+      <div className="relative h-64 sm:h-80 overflow-hidden">
+        <img
+          src={film.coverImage}
+          alt={film.title}
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/40 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+          <div className="flex items-center gap-3 mb-2">
+            <span className="text-[#E50914] font-bold text-sm sm:text-base px-3 py-1 bg-[#E50914]/20 border border-[#E50914]/40 rounded-full backdrop-blur-sm">
+              {film.releaseYear}
+            </span>
+            <span className="text-neutral-400 text-xs font-semibold uppercase tracking-wider">
+              Director: {film.director}
+            </span>
+          </div>
+          {film.titleLogo ? (
+            <img src={film.titleLogo} alt={film.title} className="h-16 sm:h-24 object-contain object-left drop-shadow-[0_4px_15px_rgba(0,0,0,0.8)] filter brightness-110 mb-2" />
+          ) : (
+            <h2 className="font-heading text-4xl sm:text-6xl text-white leading-none drop-shadow-md">
+              {film.title}
+            </h2>
+          )}
+          <p className="text-neutral-300 text-sm sm:text-base mt-2">
+            Character: <span className="text-white font-semibold">{film.characterName}</span>
+          </p>
+        </div>
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white border border-white/20 hover:bg-[#E50914] transition-all"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      {/* Modal Content Body */}
+      <div className="p-6 sm:p-8 overflow-y-auto space-y-6" style={{ maxHeight: 'calc(90vh - 320px)' }}>
+        {/* Summary */}
+        <p className="text-neutral-300 leading-relaxed text-sm sm:text-base font-normal">
+          {film.summary}
+        </p>
+
+        {/* Info Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="p-4 bg-neutral-900 border border-neutral-800 rounded-2xl">
+            <span className="text-xs text-neutral-500 font-semibold uppercase tracking-wider block mb-1">Director</span>
+            <span className="text-sm font-bold text-white">{film.director}</span>
+          </div>
+          <div className="p-4 bg-neutral-900 border border-neutral-800 rounded-2xl">
+            <span className="text-xs text-neutral-500 font-semibold uppercase tracking-wider block mb-1">Box Office</span>
+            <span className="text-sm font-bold text-[#E50914]">{film.boxOfficeImpact}</span>
+          </div>
+          <div className="p-4 bg-neutral-900 border border-neutral-800 rounded-2xl">
+            <span className="text-xs text-neutral-500 font-semibold uppercase tracking-wider block mb-1">Character</span>
+            <span className="text-sm font-bold text-white">{film.characterName}</span>
+          </div>
+          <div className="p-4 bg-neutral-900 border border-neutral-800 rounded-2xl">
+            <span className="text-xs text-neutral-500 font-semibold uppercase tracking-wider block mb-1">Impact</span>
+            <span className="text-sm font-bold text-white">{film.culturalMetric}</span>
+          </div>
+        </div>
+
+        {/* Socio-political context */}
+        {film.sociopoliticalFlag && film.sociopoliticalContext && (
+          <div className="p-5 bg-red-950/40 border border-[#E50914]/30 rounded-2xl">
+            <span className="text-xs text-[#E50914] font-bold uppercase tracking-wider block mb-2">
+              Political & Social Connection
+            </span>
+            <p className="text-sm text-neutral-200 leading-relaxed">
+              {film.sociopoliticalContext}
+            </p>
+          </div>
+        )}
+
+        {/* Awards */}
+        {film.awards && film.awards.length > 0 && (
+          <div>
+            <span className="text-xs text-neutral-400 font-bold uppercase tracking-wider block mb-3">
+              Awards & Recognition
+            </span>
+            <div className="flex flex-wrap gap-3">
+              {film.awards.map((a) => (
+                <div key={a.id} className="px-4 py-3 bg-neutral-900 border border-neutral-800 rounded-xl">
+                  <span className="text-xs font-bold text-white block">🏆 {a.name}</span>
+                  <span className="text-xs text-neutral-400 block">{a.category} ({a.year})</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Media Buttons */}
+        <div className="flex gap-4 pt-2">
+          {film.trailerUrl && (
+            <button
+              onClick={() => onOpenMedia(film.title, film.trailerUrl!, 'trailer')}
+              className="flex-1 flex items-center justify-center gap-2 py-4 bg-[#E50914] text-white rounded-2xl text-sm font-bold hover:bg-[#DC2626] transition-all shadow-[0_4px_20px_rgba(229,9,20,0.4)]"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+              Watch Trailer
+            </button>
+          )}
+          {film.musicUrl && (
+            <button
+              onClick={() => onOpenMedia(film.title, film.musicUrl!, 'music')}
+              className="flex-1 flex items-center justify-center gap-2 py-4 bg-white/10 text-white rounded-2xl text-sm font-bold border border-white/20 hover:bg-white hover:text-black transition-all"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              Listen Songs
+            </button>
+          )}
+        </div>
+
+        {/* Connected Cross-Links */}
+        {film.crossLinks.length > 0 && (
+          <div className="pt-4 border-t border-neutral-800">
+            <span className="text-xs text-neutral-400 font-bold uppercase tracking-wider block mb-3">
+              Connected Political & Philosophical Topics
+            </span>
+            <div className="space-y-3">
+              {film.crossLinks.map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() => { onSelectNode(link.targetDomain, link.targetNodeId); onClose(); }}
+                  className="w-full flex items-center justify-between p-4 bg-neutral-900 border border-neutral-800 rounded-2xl hover:border-[#E50914] transition-all text-left group"
+                >
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#E50914] block mb-0.5">
+                      {link.targetDomain}
+                    </span>
+                    <span className="text-sm font-bold text-white">{link.label}</span>
+                    <span className="text-xs text-neutral-400 block mt-1 leading-relaxed">{link.contextSnippet}</span>
+                  </div>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-neutral-500 group-hover:text-[#E50914] transition-colors"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7,7 17,7 17,17"/></svg>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </motion.div>
+  </motion.div>
+);
+
+export const CinemaTab: React.FC<CinemaTabProps> = ({ onSelectNode, onOpenMedia, highlightedNodeId }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedFilm, setSelectedFilm] = useState<CinemaNode | null>(null);
+  const [viewMode, setViewMode] = useState<'slider' | 'grid'>('slider');
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  const activeFilm = CINEMA_NODES[activeIndex];
+
+  const scrollToNode = useCallback((idx: number) => {
+    const container = timelineRef.current;
+    if (!container) return;
+    const buttons = container.querySelectorAll('[data-year-btn]');
+    const btn = buttons[idx] as HTMLElement;
+    if (btn) {
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, []);
+
+  const navigate = (dir: 'prev' | 'next') => {
+    const newIdx = dir === 'prev'
+      ? Math.max(0, activeIndex - 1)
+      : Math.min(CINEMA_NODES.length - 1, activeIndex + 1);
+    setActiveIndex(newIdx);
+    scrollToNode(newIdx);
+  };
+
+  useEffect(() => {
+    if (highlightedNodeId) {
+      const idx = CINEMA_NODES.findIndex(f => f.id === highlightedNodeId);
+      if (idx >= 0) {
+        setActiveIndex(idx);
+        scrollToNode(idx);
+      }
+    }
+  }, [highlightedNodeId, scrollToNode]);
 
   return (
-    <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      onClick={onClose}
-    >
-      {/* Backdrop blur */}
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-xl" />
+    <div className="w-full bg-[#0A0A0A] text-white min-h-screen">
+      {/* View Toggle Controller Header */}
+      <div className="w-full px-6 sm:px-12 lg:px-16 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-neutral-900">
+        <div>
+          <span className="text-[#E50914] text-xs font-bold uppercase tracking-widest block mb-1">
+            FILMOGRAPHY ARCHIVE · 1996–2026
+          </span>
+          <h2 className="font-heading text-3xl sm:text-4xl text-white">
+            30 LANDMARK FILMS
+          </h2>
+        </div>
 
-      {/* Holographic modal */}
-      <motion.div
-        className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-hidden"
-        initial={{ opacity: 0, scale: 0.8, y: 60 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.85, y: 40 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          background:
-            'linear-gradient(135deg, rgba(15,20,40,0.97) 0%, rgba(8,12,28,0.99) 100%)',
-          border: `1px solid ${era.primary}40`,
-          borderRadius: '24px',
-          boxShadow: `0 0 60px ${era.glow}30, 0 0 120px ${era.glow}15, inset 0 1px 0 ${era.primary}30`,
-        }}
-      >
-        {/* Neon top bar */}
-        <div
-          className="h-[2px] w-full rounded-t-3xl"
-          style={{
-            background: `linear-gradient(90deg, transparent, ${era.primary}, ${era.primary}, transparent)`,
-            boxShadow: `0 0 20px ${era.glow}`,
-          }}
-        />
+        {/* View Mode Toggle: Slider vs Grid */}
+        <div className="flex items-center p-1 bg-neutral-900 rounded-full border border-neutral-800">
+          <button
+            onClick={() => setViewMode('slider')}
+            className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${
+              viewMode === 'slider'
+                ? 'bg-[#E50914] text-white shadow-lg'
+                : 'text-neutral-400 hover:text-white'
+            }`}
+          >
+            Showcase View
+          </button>
+          <button
+            onClick={() => setViewMode('grid')}
+            className={`px-5 py-2 rounded-full text-xs font-bold transition-all ${
+              viewMode === 'grid'
+                ? 'bg-[#E50914] text-white shadow-lg'
+                : 'text-neutral-400 hover:text-white'
+            }`}
+          >
+            Grid Gallery View
+          </button>
+        </div>
+      </div>
 
-        {/* Scanning line animation */}
-        <motion.div
-          className="absolute top-0 left-0 right-0 h-px pointer-events-none z-20"
-          style={{ background: `linear-gradient(90deg, transparent, ${era.primary}80, transparent)` }}
-          animate={{ top: ['2px', '100%'] }}
-          transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
-        />
-
-        {/* Corner decorations */}
-        {[
-          'top-3 left-3 border-t border-l',
-          'top-3 right-3 border-t border-r',
-          'bottom-3 left-3 border-b border-l',
-          'bottom-3 right-3 border-b border-r',
-        ].map((cls, i) => (
-          <div
-            key={i}
-            className={`absolute w-4 h-4 ${cls}`}
-            style={{ borderColor: `${era.primary}60` }}
-          />
-        ))}
-
-        <div className="p-6 overflow-y-auto max-h-[88vh]">
-          {/* Header */}
-          <div className="flex items-start justify-between mb-5">
-            <div className="flex-1 min-w-0 pr-4">
-              <div
-                className="inline-flex items-center gap-2 text-[10px] font-mono font-bold tracking-widest mb-2 px-3 py-1 rounded-full"
-                style={{
-                  color: era.primary,
-                  background: era.dim,
-                  border: `1px solid ${era.primary}40`,
-                }}
-              >
-                <span
-                  className="w-1.5 h-1.5 rounded-full animate-pulse"
-                  style={{ background: era.primary }}
-                />
-                {film.releaseYear} // {getEraLabel(film.releaseYear)}
-              </div>
-              <h2
-                className="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight"
-                style={{ fontFamily: "'Playfair Display', serif" }}
-              >
-                {film.title}
-              </h2>
-              <p className="text-sm mt-1" style={{ color: `${era.primary}cc` }}>
-                ROLE: {film.characterName}
-              </p>
-            </div>
-            <button
-              onClick={onClose}
-              className="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-colors"
-              style={{
-                background: 'rgba(255,255,255,0.05)',
-                border: '1px solid rgba(255,255,255,0.1)',
-              }}
+      {/* ═══ MODE 1: SHOWCASE VIEW (Full Screen Slider & Timeline) ═══ */}
+      {viewMode === 'slider' && (
+        <section className="relative w-full h-[85vh] min-h-[600px] overflow-hidden bg-[#0A0A0A]">
+          {/* Full-bleed Backdrop Image */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeFilm.id}
+              initial={{ opacity: 0, scale: 1.05 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6 }}
+              className="absolute inset-0"
             >
-              <X className="w-4 h-4 text-white/60" />
+              <img
+                src={activeFilm.coverImage}
+                alt={activeFilm.title}
+                className="w-full h-full object-cover opacity-80"
+                style={{ filter: 'contrast(1.05)' }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/70 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-[#0A0A0A]/40" />
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Left Hero Details Overlay */}
+          <div className="relative z-10 flex flex-col justify-end h-full px-6 sm:px-12 lg:px-16 pb-28">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeFilm.id}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.5 }}
+                className="max-w-2xl"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="text-[#E50914] font-heading text-4xl sm:text-5xl drop-shadow-lg">
+                    {activeFilm.releaseYear}
+                  </span>
+                  {activeFilm.sociopoliticalFlag && (
+                    <span className="px-3 py-1 bg-[#E50914]/20 border border-[#E50914]/50 rounded-full text-[#FF0033] text-xs font-bold backdrop-blur-sm">
+                      Political Link
+                    </span>
+                  )}
+                </div>
+
+                {activeFilm.titleLogo ? (
+                  <div className="mb-4 relative w-full max-w-[85vw] sm:max-w-md md:max-w-xl lg:max-w-2xl min-h-[140px] sm:min-h-[180px] lg:min-h-[220px]">
+                    <img
+                      src={activeFilm.titleLogo}
+                      alt={activeFilm.title}
+                      className="absolute bottom-0 left-0 max-h-full w-auto object-contain object-left-bottom drop-shadow-[0_10px_25px_rgba(0,0,0,0.9)] filter contrast-110 brightness-110"
+                    />
+                  </div>
+                ) : (
+                  <h2 className="font-heading text-5xl sm:text-7xl lg:text-8xl text-white leading-none tracking-tight drop-shadow-[0_5px_15px_rgba(0,0,0,0.8)]">
+                    {activeFilm.title}
+                  </h2>
+                )}
+
+                <p className="text-neutral-300 text-base sm:text-lg mt-3">
+                  as <span className="text-white font-bold">{activeFilm.characterName}</span>
+                  <span className="mx-2 text-neutral-600">·</span>
+                  Dir. {activeFilm.director}
+                </p>
+
+                <p className="text-neutral-400 text-sm sm:text-base mt-3 line-clamp-3 leading-relaxed max-w-xl">
+                  {activeFilm.summary}
+                </p>
+
+                <div className="mt-4 inline-block px-4 py-2 bg-neutral-900/80 backdrop-blur-md rounded-xl border border-neutral-800">
+                  <span className="text-[#E50914] text-xs font-bold uppercase tracking-wider">
+                    {activeFilm.boxOfficeImpact}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-4 mt-6">
+                  <button
+                    onClick={() => setSelectedFilm(activeFilm)}
+                    className="px-8 py-4 bg-[#E50914] hover:bg-[#DC2626] text-white text-sm font-bold rounded-full shadow-[0_0_25px_rgba(229,9,20,0.4)] transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  >
+                    View Full Details
+                  </button>
+                  {activeFilm.trailerUrl && (
+                    <button
+                      onClick={() => onOpenMedia(activeFilm.title, activeFilm.trailerUrl!, 'trailer')}
+                      className="px-8 py-4 bg-white/10 backdrop-blur-md text-white text-sm font-bold rounded-full border border-white/20 hover:bg-white hover:text-black transition-all flex items-center gap-2"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                      Watch Trailer
+                    </button>
+                  )}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Prev/Next Navigation Controls */}
+          <div className="absolute left-6 top-1/2 -translate-y-1/2 z-20 hidden sm:block">
+            <button
+              onClick={() => navigate('prev')}
+              disabled={activeIndex === 0}
+              className="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center text-white hover:bg-[#E50914] transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="15,18 9,12 15,6"/></svg>
+            </button>
+          </div>
+          <div className="absolute right-6 top-1/2 -translate-y-1/2 z-20 hidden sm:block">
+            <button
+              onClick={() => navigate('next')}
+              disabled={activeIndex === CINEMA_NODES.length - 1}
+              className="w-14 h-14 rounded-full bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center text-white hover:bg-[#E50914] transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9,18 15,12 9,6"/></svg>
             </button>
           </div>
 
-          {/* Cover image with cinematic frame */}
-          <div
-            className="relative rounded-xl overflow-hidden mb-5"
-            style={{
-              aspectRatio: '16/7',
-              border: `1px solid ${era.primary}30`,
-              boxShadow: `0 0 30px ${era.glow}20`,
-            }}
-          >
-            <img
-              src={film.coverImage}
-              alt={film.title}
-              className="w-full h-full object-cover"
-              style={{ filter: 'brightness(0.7) saturate(1.2) contrast(1.05)' }}
-            />
-            {/* Cinematic overlay */}
+          {/* Film Count Counter */}
+          <div className="absolute top-6 right-6 sm:right-12 z-20 text-neutral-400 text-sm font-bold tracking-widest">
+            <span className="text-[#E50914] text-lg font-bold">{String(activeIndex + 1).padStart(2, '0')}</span>
+            <span className="mx-1.5">/</span>
+            <span>{String(CINEMA_NODES.length).padStart(2, '0')}</span>
+          </div>
+
+          {/* Continuous Bottom Timeline Selector Strip */}
+          <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-neutral-800 bg-black/80 backdrop-blur-md">
             <div
-              className="absolute inset-0"
-              style={{
-                background: `linear-gradient(to right, rgba(0,0,0,0.5) 0%, transparent 40%, transparent 60%, rgba(0,0,0,0.5) 100%), linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%)`,
-              }}
-            />
-            {/* Film grain */}
-            <div className="absolute inset-0 opacity-20" style={{
-              backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-              mixBlendMode: 'overlay',
-            }} />
-
-            {/* Play button */}
-            {film.trailerUrl && (
-              <button
-                className="absolute inset-0 flex items-center justify-center group"
-                onClick={() => onOpenMedia(film.title, film.trailerUrl!, 'trailer')}
-              >
-                <motion.div
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-14 h-14 rounded-full flex items-center justify-center"
-                  style={{
-                    background: `${era.primary}30`,
-                    border: `2px solid ${era.primary}`,
-                    backdropFilter: 'blur(8px)',
-                    boxShadow: `0 0 30px ${era.glow}`,
-                  }}
-                >
-                  <Play className="w-6 h-6 ml-1" style={{ color: era.primary, fill: era.primary }} />
-                </motion.div>
-              </button>
-            )}
-
-            {/* Bottom metadata bar */}
-            <div className="absolute bottom-0 left-0 right-0 px-4 py-3 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span
-                  className="text-xs font-mono font-bold px-2.5 py-1 rounded-full"
-                  style={{ background: `${era.primary}20`, color: era.primary, border: `1px solid ${era.primary}40` }}
-                >
-                  {film.director.includes('Pawan') ? '🎬 DIRECTED BY PK' : `DIR. ${film.director.split(' ').slice(-1)[0].toUpperCase()}`}
-                </span>
-                {film.sociopoliticalFlag && (
-                  <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30">
-                    ⚡ POL. LINK
-                  </span>
-                )}
-              </div>
-              <TrendingUp className="w-4 h-4" style={{ color: era.primary }} />
-            </div>
-          </div>
-
-          {/* Tab navigation */}
-          <div
-            className="flex rounded-xl p-1 mb-4 gap-1"
-            style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
-          >
-            {([
-              { id: 'info', label: 'INFO', icon: Clapperboard },
-              { id: 'cast', label: 'METRICS', icon: TrendingUp },
-              { id: 'links', label: 'LINKS', icon: Link2 },
-            ] as { id: 'info' | 'cast' | 'links'; label: string; icon: React.ElementType }[]).map(({ id, label, icon: Icon }) => (
-              <button
-                key={id}
-                onClick={() => setActiveSection(id)}
-                className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-mono font-bold transition-all"
-                style={
-                  activeSection === id
-                    ? { background: era.dim, color: era.primary, border: `1px solid ${era.primary}40` }
-                    : { color: 'rgba(255,255,255,0.4)', border: '1px solid transparent' }
-                }
-              >
-                <Icon className="w-3.5 h-3.5" />
-                {label}
-              </button>
-            ))}
-          </div>
-
-          {/* Tab content */}
-          <AnimatePresence mode="wait">
-            {activeSection === 'info' && (
-              <motion.div
-                key="info"
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 10 }}
-                className="space-y-4"
-              >
-                <p className="text-sm text-white/70 leading-relaxed font-light">{film.summary}</p>
-                {film.sociopoliticalFlag && film.sociopoliticalContext && (
-                  <div
-                    className="p-3 rounded-xl text-xs text-orange-300/90 font-light leading-relaxed"
-                    style={{ background: 'rgba(249,115,22,0.08)', border: '1px solid rgba(249,115,22,0.2)' }}
-                  >
-                    <span className="text-orange-400 font-bold font-mono block mb-1">⚡ POLITICAL RESONANCE</span>
-                    {film.sociopoliticalContext}
-                  </div>
-                )}
-                <div className="flex gap-3">
-                  <button
-                    onClick={() => film.trailerUrl && onOpenMedia(film.title, film.trailerUrl, 'trailer')}
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-mono font-bold transition-all hover:scale-105 active:scale-95"
-                    style={{
-                      background: `${era.primary}15`,
-                      border: `1px solid ${era.primary}40`,
-                      color: era.primary,
-                    }}
-                  >
-                    <Play className="w-3.5 h-3.5 fill-current" /> PLAY TRAILER
-                  </button>
-                  <button
-                    onClick={() => film.musicUrl && onOpenMedia(film.title, film.musicUrl, 'music')}
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-mono font-bold transition-all hover:scale-105 active:scale-95"
-                    style={{
-                      background: 'rgba(255,255,255,0.04)',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      color: 'rgba(255,255,255,0.7)',
-                    }}
-                  >
-                    <Disc3 className="w-3.5 h-3.5" /> MUSIC
-                  </button>
-                </div>
-              </motion.div>
-            )}
-
-            {activeSection === 'cast' && (
-              <motion.div
-                key="cast"
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 10 }}
-                className="space-y-2.5"
-              >
-                {[
-                  { label: 'DIRECTOR', value: film.director },
-                  { label: 'CHARACTER', value: film.characterName },
-                  { label: 'BOX OFFICE', value: film.boxOfficeImpact, highlight: true },
-                  { label: 'CULTURAL IMPACT', value: film.culturalMetric },
-                ].map(({ label, value, highlight }) => (
-                  <div
-                    key={label}
-                    className="flex items-center justify-between px-4 py-3 rounded-xl"
-                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
-                  >
-                    <span className="text-[11px] font-mono text-white/40 tracking-wider">{label}</span>
-                    <span
-                      className="text-xs font-bold text-right max-w-[55%]"
-                      style={{ color: highlight ? era.primary : 'rgba(255,255,255,0.85)' }}
-                    >
-                      {value}
-                    </span>
-                  </div>
-                ))}
-                {film.awards && film.awards.length > 0 && (
-                  <div
-                    className="p-3 rounded-xl"
-                    style={{ background: `${era.dim}`, border: `1px solid ${era.primary}30` }}
-                  >
-                    <div className="text-[10px] font-mono tracking-wider mb-2" style={{ color: era.primary }}>
-                      🏆 AWARDS
-                    </div>
-                    {film.awards.map((a) => (
-                      <div key={a.id} className="text-xs text-white/70">
-                        {a.name} — {a.category} ({a.year})
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </motion.div>
-            )}
-
-            {activeSection === 'links' && (
-              <motion.div
-                key="links"
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 10 }}
-                className="space-y-3"
-              >
-                {film.crossLinks.length === 0 ? (
-                  <div className="text-center py-8 text-white/30 text-xs font-mono">
-                    NO CROSS-DOMAIN LINKS FOR THIS ENTRY
-                  </div>
-                ) : (
-                  film.crossLinks.map((link) => (
-                    <motion.button
-                      key={link.id}
-                      whileHover={{ scale: 1.02, x: 4 }}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => { onSelectNode(link.targetDomain, link.targetNodeId); onClose(); }}
-                      className="w-full text-left p-4 rounded-xl group transition-all"
-                      style={{
-                        background: 'rgba(255,255,255,0.03)',
-                        border: '1px solid rgba(255,255,255,0.08)',
-                      }}
-                    >
-                      <div className="flex items-center justify-between mb-1.5">
-                        <span
-                          className="text-[10px] font-mono font-bold tracking-wider px-2 py-0.5 rounded-full"
-                          style={{
-                            color:
-                              link.targetDomain === 'politics'
-                                ? '#fb923c'
-                                : link.targetDomain === 'philosophy'
-                                ? '#a78bfa'
-                                : '#34d399',
-                            background:
-                              link.targetDomain === 'politics'
-                                ? 'rgba(251,146,60,0.12)'
-                                : link.targetDomain === 'philosophy'
-                                ? 'rgba(167,139,250,0.12)'
-                                : 'rgba(52,211,153,0.12)',
-                          }}
-                        >
-                          → {link.targetDomain.toUpperCase()}
-                        </span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-white/30 group-hover:text-white/70 transition-colors" />
-                      </div>
-                      <div className="text-sm font-semibold text-white/80 mb-1">{link.label}</div>
-                      <div className="text-xs text-white/40 font-light leading-relaxed">{link.contextSnippet}</div>
-                    </motion.button>
-                  ))
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-};
-
-// --- Main CinemaTab ---
-export const CinemaTab: React.FC<CinemaTabProps> = ({ onSelectNode, onOpenMedia, highlightedNodeId }) => {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [activeYear, setActiveYear] = useState<number | null>(null);
-  const [hoveredYear, setHoveredYear] = useState<number | null>(null);
-  const [selectedFilm, setSelectedFilm] = useState<CinemaNode | null>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
-  const [activeEraFilter, setActiveEraFilter] = useState<string>('all');
-
-  const filteredYears = TIMELINE_YEARS.filter((year) => {
-    if (activeEraFilter === '1996-2000') return year <= 2000;
-    if (activeEraFilter === '2001-2010') return year >= 2001 && year <= 2010;
-    if (activeEraFilter === '2011-2020') return year >= 2011 && year <= 2020;
-    if (activeEraFilter === '2021-present') return year >= 2021;
-    return true;
-  });
-
-  const checkScroll = useCallback(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 10);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 10);
-  }, []);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.addEventListener('scroll', checkScroll, { passive: true });
-    checkScroll();
-    return () => el.removeEventListener('scroll', checkScroll);
-  }, [checkScroll]);
-
-  const scrollBy = (dir: 'left' | 'right') => {
-    trackRef.current?.scrollBy({ left: dir === 'left' ? -400 : 400, behavior: 'smooth' });
-  };
-
-  const openFilmForYear = (year: number) => {
-    const films = filmsByYear[year];
-    if (films?.length === 1) {
-      setSelectedFilm(films[0]);
-    } else if (films?.length > 1) {
-      setActiveYear(activeYear === year ? null : year);
-    }
-  };
-
-  return (
-    <>
-      {/* ─── Full-bleed cinematic studio section ─── */}
-      <div
-        className="relative w-full overflow-hidden"
-        style={{
-          background: 'linear-gradient(180deg, #020408 0%, #050a14 40%, #070d1c 100%)',
-          minHeight: '520px',
-        }}
-      >
-        {/* Ambient grid */}
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)',
-            backgroundSize: '60px 60px',
-          }}
-        />
-
-        {/* Radial ambient glow */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(ellipse 80% 40% at 50% 80%, rgba(56,189,248,0.04) 0%, transparent 70%)',
-          }}
-        />
-
-        {/* Header */}
-        <div className="relative z-10 px-6 pt-8 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-3 mb-3">
-              <div
-                className="w-8 h-8 rounded-xl flex items-center justify-center"
-                style={{ background: 'rgba(245,158,11,0.15)', border: '1px solid rgba(245,158,11,0.3)' }}
-              >
-                <Film className="w-4 h-4 text-amber-400" />
-              </div>
-              <span className="text-[11px] font-mono text-white/30 tracking-[0.25em]">
-                CINEMATIC TIMELINE // 1996 — 2026
-              </span>
-            </div>
-            <h2
-              className="text-3xl sm:text-4xl font-black text-white tracking-tight"
-              style={{ fontFamily: "'Playfair Display', serif", textShadow: '0 0 40px rgba(245,158,11,0.2)' }}
+              ref={timelineRef}
+              className="flex items-stretch overflow-x-auto hide-scrollbar"
             >
-              30 Films. One Legend.
-            </h2>
-            <p className="text-sm text-white/40 mt-1 font-light">
-              Navigate the neon string — hover a year node to reveal the cinematic chronicle.
-            </p>
-          </div>
-
-          {/* Era filter pills */}
-          <div
-            className="flex items-center gap-1.5 p-1.5 rounded-2xl self-start sm:self-auto"
-            style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
-          >
-            {[
-              { id: 'all', label: 'ALL' },
-              { id: '1996-2000', label: "'96–'00" },
-              { id: '2001-2010', label: "'01–'10" },
-              { id: '2011-2020', label: "'11–'20" },
-              { id: '2021-present', label: "'21+" },
-            ].map(({ id, label }) => {
-              const active = activeEraFilter === id;
-              return (
-                <button
-                  key={id}
-                  onClick={() => setActiveEraFilter(id)}
-                  className="px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold transition-all"
-                  style={
-                    active
-                      ? { background: 'rgba(245,158,11,0.2)', color: '#f59e0b', border: '1px solid rgba(245,158,11,0.4)' }
-                      : { color: 'rgba(255,255,255,0.35)', border: '1px solid transparent' }
-                  }
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* ─── Horizontal Timeline Track ─── */}
-        <div className="relative z-10 px-6 pb-6">
-          {/* Scroll buttons */}
-          {canScrollLeft && (
-            <motion.button
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              onClick={() => scrollBy('left')}
-              className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
-              style={{
-                background: 'rgba(0,0,0,0.8)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                backdropFilter: 'blur(12px)',
-              }}
-            >
-              <ChevronLeft className="w-5 h-5 text-white/80" />
-            </motion.button>
-          )}
-          {canScrollRight && (
-            <motion.button
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              onClick={() => scrollBy('right')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
-              style={{
-                background: 'rgba(0,0,0,0.8)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                backdropFilter: 'blur(12px)',
-              }}
-            >
-              <ChevronRight className="w-5 h-5 text-white/80" />
-            </motion.button>
-          )}
-
-          {/* Scrollable track */}
-          <div
-            ref={trackRef}
-            className="overflow-x-auto overflow-y-visible pb-4 hide-scrollbar"
-            style={{ cursor: 'grab' }}
-          >
-            <div
-              className="relative flex items-center"
-              style={{ width: `${filteredYears.length * 120 + 120}px`, minHeight: '280px' }}
-            >
-              {/* The neon line */}
-              <div
-                className="absolute left-[60px] right-[60px]"
-                style={{
-                  top: '50%',
-                  height: '2px',
-                  transform: 'translateY(-50%)',
-                  background:
-                    'linear-gradient(90deg, transparent, rgba(245,158,11,0.8), rgba(167,139,250,0.8), rgba(52,211,153,0.8), rgba(56,189,248,0.8), transparent)',
-                  boxShadow: '0 0 12px rgba(245,158,11,0.4), 0 0 24px rgba(167,139,250,0.2)',
-                }}
-              />
-
-              {/* Animated particle on line */}
-              <motion.div
-                className="absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full"
-                style={{ background: '#ffffff', boxShadow: '0 0 10px white', left: '60px', zIndex: 5 }}
-                animate={{ left: [`60px`, `calc(100% - 60px)`] }}
-                transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-              />
-
-              {/* Year nodes */}
-              {filteredYears.map((year, index) => {
-                const films = filmsByYear[year];
-                const era = getEraColor(year);
-                const isHovered = hoveredYear === year;
-                const isActive = activeYear === year;
-                const isHighlighted = films.some((f) => f.id === highlightedNodeId);
-                const x = 60 + index * 120;
-
+              {CINEMA_NODES.map((film, idx) => {
+                const isActive = idx === activeIndex;
                 return (
-                  <div
-                    key={year}
-                    className="absolute flex flex-col items-center"
-                    style={{ left: `${x}px`, top: '50%', transform: 'translate(-50%, -50%)' }}
+                  <button
+                    key={film.id}
+                    data-year-btn
+                    onClick={() => {
+                      setActiveIndex(idx);
+                      scrollToNode(idx);
+                    }}
+                    className={`flex-shrink-0 px-6 py-4 text-center transition-all duration-300 border-t-2 ${
+                      isActive
+                        ? 'bg-[#E50914] text-white border-[#FF0033]'
+                        : 'text-neutral-400 border-transparent hover:bg-neutral-900 hover:text-white'
+                    }`}
+                    style={{ minWidth: '110px' }}
                   >
-                    {/* Film count badge (above line) */}
-                    <AnimatePresence>
-                      {films.length > 1 && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 5 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="absolute text-[9px] font-mono font-bold"
-                          style={{ top: '-28px', color: era.primary }}
-                        >
-                          {films.length} FILMS
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    {/* Node button */}
-                    <motion.button
-                      onMouseEnter={() => setHoveredYear(year)}
-                      onMouseLeave={() => setHoveredYear(null)}
-                      onClick={() => openFilmForYear(year)}
-                      whileHover={{ scale: 1.25 }}
-                      whileTap={{ scale: 0.9 }}
-                      animate={
-                        isHovered || isActive || isHighlighted
-                          ? {
-                              scale: [1, 1.15, 1.1],
-                              boxShadow: [
-                                `0 0 15px ${era.glow}`,
-                                `0 0 30px ${era.glow}`,
-                                `0 0 20px ${era.glow}`,
-                              ],
-                            }
-                          : {}
-                      }
-                      transition={{ duration: 0.3 }}
-                      className="relative w-10 h-10 rounded-full flex items-center justify-center z-10 transition-all"
-                      style={{
-                        background:
-                          isHovered || isActive
-                            ? era.primary
-                            : `radial-gradient(circle, ${era.dim} 0%, rgba(0,0,0,0.6) 100%)`,
-                        border: `2px solid ${era.primary}${isHovered || isActive ? 'ff' : '80'}`,
-                        boxShadow: isHovered || isActive ? `0 0 25px ${era.glow}, 0 0 50px ${era.glow}50` : 'none',
-                      }}
-                    >
-                      <Film className="w-4 h-4" style={{ color: isHovered || isActive ? '#000' : era.primary }} />
-
-                      {/* Pulse ring */}
-                      {(isHovered || isHighlighted) && (
-                        <motion.div
-                          className="absolute inset-0 rounded-full"
-                          style={{ border: `2px solid ${era.primary}` }}
-                          animate={{ scale: [1, 1.8], opacity: [0.8, 0] }}
-                          transition={{ duration: 1, repeat: Infinity }}
-                        />
-                      )}
-                    </motion.button>
-
-                    {/* Year label */}
-                    <div
-                      className="mt-3 text-[11px] font-mono font-bold transition-colors"
-                      style={{ color: isHovered || isActive ? era.primary : 'rgba(255,255,255,0.4)' }}
-                    >
-                      {year}
-                    </div>
-
-                    {/* Hover tooltip card */}
-                    <AnimatePresence>
-                      {isHovered && !isActive && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 8, scale: 0.92 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 8, scale: 0.9 }}
-                          transition={{ duration: 0.2 }}
-                          className="absolute bottom-full mb-3 z-30"
-                          style={{
-                            width: '180px',
-                            left: '50%',
-                            transform: 'translateX(-50%)',
-                            background: 'rgba(5,10,20,0.97)',
-                            border: `1px solid ${era.primary}50`,
-                            borderRadius: '14px',
-                            padding: '12px',
-                            boxShadow: `0 0 30px ${era.glow}30`,
-                            backdropFilter: 'blur(20px)',
-                          }}
-                        >
-                          <div
-                            className="text-[9px] font-mono font-bold mb-1.5 tracking-wider"
-                            style={{ color: era.primary }}
-                          >
-                            {year} // {films.length === 1 ? '1 FILM' : `${films.length} FILMS`}
-                          </div>
-                          {films.map((f) => (
-                            <button
-                              key={f.id}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedFilm(f);
-                                setHoveredYear(null);
-                              }}
-                              className="w-full text-left py-1.5 text-xs text-white/80 hover:text-white transition-colors font-medium truncate block"
-                            >
-                              {f.title}
-                            </button>
-                          ))}
-                          <div className="text-[9px] text-white/30 font-mono mt-1.5 pt-1.5 border-t border-white/5">
-                            CLICK TO EXPLORE
-                          </div>
-                          {/* Arrow */}
-                          <div
-                            className="absolute left-1/2 -bottom-1.5 -translate-x-1/2 w-3 h-3 rotate-45"
-                            style={{ background: 'rgba(5,10,20,0.97)', border: `0 0 1px 1px solid ${era.primary}50` }}
-                          />
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-
-                    {/* Multi-film selector dropdown (below) */}
-                    <AnimatePresence>
-                      {isActive && films.length > 1 && (
-                        <motion.div
-                          initial={{ opacity: 0, y: -8, scale: 0.9 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: -8, scale: 0.9 }}
-                          transition={{ duration: 0.2 }}
-                          className="absolute top-full mt-4 z-30"
-                          style={{
-                            width: '200px',
-                            left: '50%',
-                            transform: 'translateX(-50%)',
-                            background: 'rgba(5,10,20,0.98)',
-                            border: `1px solid ${era.primary}40`,
-                            borderRadius: '14px',
-                            padding: '8px',
-                            boxShadow: `0 0 30px ${era.glow}30`,
-                          }}
-                        >
-                          {films.map((f) => (
-                            <button
-                              key={f.id}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedFilm(f);
-                                setActiveYear(null);
-                              }}
-                              className="w-full text-left px-3 py-2.5 rounded-lg text-xs text-white/70 hover:text-white hover:bg-white/5 transition-all font-medium"
-                            >
-                              {f.title}
-                            </button>
-                          ))}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                    <span className={`text-sm font-bold block ${isActive ? 'text-white' : 'text-neutral-300'}`}>
+                      {film.releaseYear}
+                    </span>
+                    <span className="text-xs block mt-0.5 truncate max-w-[90px] font-normal">
+                      {film.title}
+                    </span>
+                  </button>
                 );
               })}
             </div>
           </div>
+        </section>
+      )}
 
-          {/* Era legend */}
-          <div className="flex flex-wrap items-center gap-4 mt-2 px-2">
-            {[
-              { label: "'96–'00 BREAKTHROUGH", color: '#f59e0b' },
-              { label: "'01–'10 STARDOM", color: '#a78bfa' },
-              { label: "'11–'20 EPOCH", color: '#34d399' },
-              { label: "'21+ LEGACY", color: '#38bdf8' },
-            ].map(({ label, color }) => (
-              <div key={label} className="flex items-center gap-1.5">
-                <div className="w-2 h-2 rounded-full" style={{ background: color, boxShadow: `0 0 6px ${color}` }} />
-                <span className="text-[10px] font-mono text-white/30">{label}</span>
-              </div>
+      {/* ═══ MODE 2: GRID GALLERY VIEW (Only shown when user switches view mode) ═══ */}
+      {viewMode === 'grid' && (
+        <section className="w-full px-6 sm:px-12 lg:px-16 py-12 bg-[#0A0A0A]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+            {CINEMA_NODES.map((film, i) => (
+              <motion.button
+                key={film.id}
+                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: (i % 6) * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -8, scale: 1.02 }}
+                onClick={() => setSelectedFilm(film)}
+                className="text-left group relative"
+              >
+                <div className="relative aspect-[2/3] rounded-3xl overflow-hidden bg-[#121212] mb-3 border border-neutral-800 group-hover:border-[#E50914] transition-all duration-500 shadow-xl group-hover:shadow-[0_15px_35px_rgba(229,9,20,0.25)]">
+                  <img
+                    src={film.coverImage}
+                    alt={film.title}
+                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out filter contrast-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+                  
+                  {film.titleLogo && (
+                    <div className="absolute inset-0 flex items-center justify-center p-4 z-10 opacity-90 group-hover:opacity-100 transition-opacity">
+                      <img
+                        src={film.titleLogo}
+                        alt={film.title}
+                        className="max-h-[35%] w-full object-contain filter drop-shadow-[0_5px_15px_rgba(0,0,0,0.9)] group-hover:scale-110 transition-transform duration-500 ease-out brightness-110"
+                      />
+                    </div>
+                  )}
+
+                  <div className="absolute bottom-4 left-4 right-4 z-10">
+                    <span className="text-[10px] font-bold text-[#E50914] bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-full inline-block mb-1.5 border border-[#E50914]/40 tracking-wider">
+                      {film.releaseYear}
+                    </span>
+                    {!film.titleLogo && (
+                      <span className="text-sm font-bold text-white truncate block drop-shadow-md">
+                        {film.title}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </motion.button>
             ))}
           </div>
-        </div>
-      </div>
+        </section>
+      )}
 
-      {/* ─── Awards & Honours ─── */}
-      <div className="px-0 sm:px-0 py-10 bg-white">
-        <div className="max-w-none">
-          <div className="flex items-center gap-3 mb-6 px-6">
-            <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
-              <Award className="w-5 h-5 text-amber-600" />
-            </div>
-            <div>
-              <h3 className="font-sans text-xl font-bold text-slate-900">AWARDS & HONOURS REGISTRY</h3>
-              <span className="font-mono text-xs text-slate-500">
-                National Film Awards · Nandi Statuettes · Filmfare · SIIMA
-              </span>
-            </div>
+      {/* ═══ AWARDS SECTION ═══ */}
+      <section className="w-full px-6 sm:px-12 lg:px-16 py-16 bg-[#050505] border-t border-neutral-900">
+        <div className="w-full">
+          <div className="mb-10">
+            <span className="text-[#E50914] text-xs font-bold uppercase tracking-widest block mb-2">
+              RECOGNITION & HONOURS
+            </span>
+            <h3 className="font-heading text-3xl sm:text-5xl text-white">
+              AWARDS & MILESTONES
+            </h3>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {AWARDS_DATASET.map((award, i) => (
               <motion.div
                 key={award.id}
@@ -825,27 +485,27 @@ export const CinemaTab: React.FC<CinemaTabProps> = ({ onSelectNode, onOpenMedia,
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05 }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className="bg-white p-4 rounded-2xl border border-slate-100 hover:border-amber-200 hover:shadow-lg transition-all"
+                className="p-6 bg-[#121212] border border-neutral-800 rounded-3xl hover:border-[#E50914] transition-all"
               >
-                <span className="font-mono text-[10px] uppercase text-amber-600 font-bold block mb-1">
+                <div className="text-3xl mb-4">🏆</div>
+                <span className="text-xs text-[#E50914] font-bold uppercase tracking-wider block">
                   {award.institution} · {award.year}
                 </span>
-                <h4 className="font-sans text-sm font-bold text-slate-900 mb-0.5">{award.name}</h4>
-                <p className="text-xs text-slate-500 font-light">{award.category}</p>
-                <div className="mt-2 pt-2 border-t border-slate-100 text-[11px] font-mono text-slate-400 italic">
+                <h4 className="text-lg font-bold text-white mt-1">{award.name}</h4>
+                <p className="text-xs text-neutral-400 mt-1">{award.category}</p>
+                <div className="mt-4 pt-3 border-t border-neutral-800 text-xs text-neutral-500 italic">
                   {award.filmOrEvent}
                 </div>
               </motion.div>
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* ─── Holographic Film Modal ─── */}
+      {/* Modal */}
       <AnimatePresence>
         {selectedFilm && (
-          <FilmModal
+          <FilmDetailModal
             film={selectedFilm}
             onClose={() => setSelectedFilm(null)}
             onOpenMedia={onOpenMedia}
@@ -853,11 +513,6 @@ export const CinemaTab: React.FC<CinemaTabProps> = ({ onSelectNode, onOpenMedia,
           />
         )}
       </AnimatePresence>
-
-      <style jsx global>{`
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      `}</style>
-    </>
+    </div>
   );
 };

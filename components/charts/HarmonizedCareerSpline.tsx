@@ -38,93 +38,68 @@ export const HarmonizedCareerSpline: React.FC<HarmonizedCareerSplineProps> = ({
     const options: Highcharts.Options = {
       chart: {
         type: 'areaspline',
-        backgroundColor: '#FFFFFF',
-        height: 400,
+        backgroundColor: 'transparent',
+        height: 380,
         style: {
-          fontFamily: 'var(--font-sans)',
+          fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, sans-serif',
         },
       },
-      title: {
-        text: undefined,
-      },
-      credits: {
-        enabled: false,
-      },
+      title: { text: undefined },
+      credits: { enabled: false },
       xAxis: {
         categories: years.map(String),
         labels: {
           style: {
-            color: '#475569',
+            color: '#A3A3A3',
             fontSize: '11px',
-            fontFamily: 'var(--font-mono)',
           },
         },
-        lineColor: '#E2E8F0',
-        tickColor: '#E2E8F0',
+        lineColor: '#262626',
+        tickColor: '#262626',
       },
       yAxis: {
         title: {
-          text: 'Impact Index (0 - 100)',
-          style: {
-            color: '#64748B',
-            fontSize: '11px',
-          },
+          text: 'Impact Score (0-100)',
+          style: { color: '#737373', fontSize: '11px' },
         },
         min: 0,
         max: 110,
-        gridLineColor: '#F1F5F9',
+        gridLineColor: '#171717',
         labels: {
-          style: {
-            color: '#475569',
-            fontSize: '11px',
-          },
+          style: { color: '#A3A3A3', fontSize: '11px' },
         },
       },
       tooltip: {
         shared: true,
-        backgroundColor: '#0F172A',
-        borderColor: '#0F172A',
+        backgroundColor: '#171717',
+        borderColor: '#E50914',
         borderRadius: 12,
         shadow: true,
-        style: {
-          color: '#FFFFFF',
-          fontSize: '12px',
-        },
+        style: { color: '#FFFFFF', fontSize: '12px' },
         formatter: function () {
           const point = this.points ? this.points[0] : null;
           if (!point) return '';
           const customData = point.point as any;
           return `
-            <div style="padding: 8px;">
-              <strong style="color: #F8FAFC; font-family: var(--font-sans); font-size: 14px;">${customData.year} // ${customData.label}</strong><br/>
-              <span style="color: #94A3B8; font-size: 11px;">Click node to jump directly to entry</span>
+            <div style="padding: 6px;">
+              <strong style="color: #FFFFFF; font-size: 13px;">${customData.year} — ${customData.label}</strong><br/>
+              <span style="color: #E50914; font-size: 11px;">Click node to jump to entry</span>
             </div>
           `;
         },
       },
       legend: {
-        itemStyle: {
-          color: '#0F172A',
-          fontWeight: '600',
-          fontSize: '12px',
-        },
-        itemHoverStyle: {
-          color: '#E63946',
-        },
+        itemStyle: { color: '#D4D4D4', fontWeight: '600', fontSize: '12px' },
+        itemHoverStyle: { color: '#E50914' },
       },
       plotOptions: {
         areaspline: {
-          fillOpacity: 0.12,
+          fillOpacity: 0.2,
           lineWidth: 3,
           marker: {
             enabled: true,
-            radius: 5,
-            states: {
-              hover: {
-                radius: 8,
-                lineWidth: 2,
-              },
-            },
+            radius: 4,
+            states: { hover: { radius: 7, lineWidth: 2 } },
           },
           cursor: 'pointer',
           point: {
@@ -141,28 +116,28 @@ export const HarmonizedCareerSpline: React.FC<HarmonizedCareerSplineProps> = ({
       },
       series: [
         {
-          name: 'Cinema Box Office & Cultural Impact',
+          name: 'Cinema Impact',
           type: 'areaspline',
           data: cinemaSeries,
-          color: '#0F172A',
+          color: '#FFFFFF',
           fillColor: {
             linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
             stops: [
-              [0, 'rgba(15, 23, 42, 0.25)'],
-              [1, 'rgba(15, 23, 42, 0.0)'],
+              [0, 'rgba(255, 255, 255, 0.2)'],
+              [1, 'rgba(255, 255, 255, 0.0)'],
             ],
           },
         },
         {
-          name: 'Political Influence & State Governance',
+          name: 'Political Influence',
           type: 'areaspline',
           data: politicalSeries,
-          color: '#E63946',
+          color: '#E50914',
           fillColor: {
             linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
             stops: [
-              [0, 'rgba(230, 57, 70, 0.25)'],
-              [1, 'rgba(230, 57, 70, 0.0)'],
+              [0, 'rgba(229, 9, 20, 0.3)'],
+              [1, 'rgba(229, 9, 20, 0.0)'],
             ],
           },
         },
@@ -173,21 +148,21 @@ export const HarmonizedCareerSpline: React.FC<HarmonizedCareerSplineProps> = ({
   }, [onSelectNode]);
 
   return (
-    <div id="analytics-timeline" className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-slate-900 shadow-2xl my-8">
-      <div className="flex items-center justify-between gap-4 mb-6 border-b border-slate-200 pb-4">
+    <div id="analytics-timeline" className="w-full bg-[#121212] p-6 sm:p-8 rounded-3xl border border-neutral-800 my-6 text-white">
+      <div className="flex items-center justify-between gap-4 mb-6 border-b border-neutral-800 pb-4">
         <div>
-          <div className="inline-flex items-center space-x-2 text-xs font-mono text-slate-900 font-bold mb-1">
-            <TrendingUp className="w-4 h-4 text-saffron-600" />
-            <span>DEFERRED HIGHCHARTS ANALYTICS ENGINE</span>
+          <div className="flex items-center gap-2 text-xs font-bold text-[#E50914] uppercase tracking-wider mb-1">
+            <TrendingUp className="w-4 h-4 text-[#E50914]" />
+            <span>CAREER ANALYTICS TRAJECTORY</span>
           </div>
-          <h2 className="font-sans text-2xl sm:text-3xl font-extrabold text-slate-900">
-            Harmonized Career Progression Baseline (1996 — 2026)
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">
+            Harmonized Impact Timeline (1996 — 2026)
           </h2>
         </div>
         {onClose && (
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-900 hover:text-white transition-colors"
+            className="p-2 rounded-xl bg-neutral-900 text-neutral-400 hover:bg-[#E50914] hover:text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -197,8 +172,8 @@ export const HarmonizedCareerSpline: React.FC<HarmonizedCareerSplineProps> = ({
       {chartOptions ? (
         <HighchartsReact highcharts={Highcharts} options={chartOptions} />
       ) : (
-        <div className="h-64 flex items-center justify-center text-slate-400 font-mono text-xs">
-          Loading On-Demand Analytics Engine...
+        <div className="h-64 flex items-center justify-center text-neutral-500 text-xs">
+          Loading Analytics...
         </div>
       )}
     </div>

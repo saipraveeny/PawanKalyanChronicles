@@ -11,113 +11,43 @@ interface PhilosophyTabProps {
   highlightedNodeId: string | null;
 }
 
-const CATEGORY_COLORS: Record<string, { primary: string; glow: string; bg: string }> = {
-  literature:  { primary: '#c084fc', glow: 'rgba(192,132,252,0.5)', bg: 'rgba(192,132,252,0.08)' },
-  poetry:      { primary: '#f472b6', glow: 'rgba(244,114,182,0.5)', bg: 'rgba(244,114,182,0.08)' },
-  philosophy:  { primary: '#67e8f9', glow: 'rgba(103,232,249,0.5)', bg: 'rgba(103,232,249,0.08)' },
-  martial:     { primary: '#4ade80', glow: 'rgba(74,222,128,0.5)',  bg: 'rgba(74,222,128,0.08)' },
-  agriculture: { primary: '#86efac', glow: 'rgba(134,239,172,0.5)', bg: 'rgba(134,239,172,0.08)' },
-  revolution:  { primary: '#fb923c', glow: 'rgba(251,146,60,0.5)',  bg: 'rgba(251,146,60,0.08)' },
-};
-
-function getCategoryStyle(category: string) {
-  const key = Object.keys(CATEGORY_COLORS).find((k) => category.toLowerCase().includes(k));
-  return CATEGORY_COLORS[key ?? 'philosophy'];
-}
-
 export const PhilosophyTab: React.FC<PhilosophyTabProps> = ({ onSelectNode, highlightedNodeId }) => {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <div
-      className="relative min-h-screen"
-      style={{
-        background: 'linear-gradient(160deg, #04050a 0%, #070818 50%, #060a16 100%)',
-      }}
-    >
-      {/* Ink splatter ambient effect */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {[...Array(6)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              width: `${200 + i * 80}px`,
-              height: `${200 + i * 80}px`,
-              left: `${(i * 17) % 90}%`,
-              top: `${(i * 23) % 80}%`,
-              background: `radial-gradient(circle, ${
-                ['rgba(192,132,252,0.03)', 'rgba(103,232,249,0.02)', 'rgba(244,114,182,0.02)',
-                 'rgba(74,222,128,0.02)', 'rgba(251,146,60,0.02)', 'rgba(192,132,252,0.02)'][i]
-              } 0%, transparent 70%)`,
-              transform: 'translate(-50%, -50%)',
-            }}
-            animate={{ scale: [1, 1.1, 1], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 6 + i * 1.5, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        ))}
-      </div>
-
-      {/* Top accent line */}
-      <div
-        className="absolute top-0 left-0 right-0 h-px pointer-events-none"
-        style={{
-          background: 'linear-gradient(90deg, transparent, rgba(192,132,252,0.8), rgba(103,232,249,0.6), transparent)',
-          boxShadow: '0 0 30px rgba(192,132,252,0.3)',
-        }}
-      />
-
-      <div className="relative z-10 px-4 sm:px-8 py-10">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-          <div>
-            <div className="flex items-center gap-3 mb-3">
-              <div
-                className="w-8 h-8 rounded-xl flex items-center justify-center"
-                style={{ background: 'rgba(192,132,252,0.15)', border: '1px solid rgba(192,132,252,0.3)' }}
-              >
-                <BookOpen className="w-4 h-4 text-purple-400" />
-              </div>
-              <span className="text-[11px] font-mono text-white/30 tracking-[0.25em]">
-                03 // PHILOSOPHICAL LIBRARY & IDEOLOGICAL ROOTS
-              </span>
+    <div className="w-full bg-[#0A0A0A] text-white min-h-screen">
+      {/* Header Section */}
+      <section className="w-full py-16 px-6 sm:px-12 lg:px-16 border-b border-neutral-900 bg-gradient-to-b from-[#121212] to-[#0A0A0A]">
+        <div className="w-full max-w-5xl">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="w-8 h-8 rounded-xl bg-[#E50914]/20 border border-[#E50914]/40 flex items-center justify-center">
+              <BookOpen className="w-4 h-4 text-[#E50914]" />
             </div>
-            <h2
-              className="text-3xl sm:text-4xl font-black text-white tracking-tight"
-              style={{
-                fontFamily: "'Playfair Display', serif",
-                textShadow: '0 0 40px rgba(192,132,252,0.15)',
-              }}
-            >
-              Private Library & Ideological Roots
-            </h2>
-            <p className="text-sm text-white/40 mt-1.5 max-w-xl font-light">
-              Literary influences, martial philosophy, and agrarian ethics that shaped the man.
-            </p>
+            <span className="text-xs font-bold text-[#E50914] tracking-widest uppercase">
+              PHILOSOPHICAL LIBRARY & IDEOLOGICAL ROOTS
+            </span>
           </div>
+          <h2 className="font-heading text-4xl sm:text-7xl text-white tracking-tight">
+            IDEOLOGY & PHILOSOPHY
+          </h2>
+          <p className="text-neutral-400 text-base sm:text-xl mt-3 max-w-2xl leading-relaxed">
+            Literary influences, martial philosophy, and agrarian ethics that define Pawan Kalyan&apos;s worldview.
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="flex items-center gap-3 p-4 rounded-2xl flex-shrink-0"
-            style={{
-              background: 'rgba(192,132,252,0.08)',
-              border: '1px solid rgba(192,132,252,0.2)',
-            }}
-          >
-            <Feather className="w-5 h-5 text-purple-400" />
+          <div className="mt-8 inline-flex items-center gap-3 p-4 bg-[#121212] border border-[#E50914]/40 rounded-2xl">
+            <Feather className="w-5 h-5 text-[#E50914]" />
             <div>
-              <span className="text-[10px] font-mono text-purple-400/70 tracking-widest block">DOCTRINE</span>
-              <span className="text-sm font-bold text-white">Prashninchadam</span>
+              <span className="text-[10px] font-bold text-[#E50914] tracking-widest uppercase block">CORE DOCTRINE</span>
+              <span className="text-sm font-bold text-white">Prashninchadam (The Right to Question)</span>
             </div>
-          </motion.div>
+          </div>
         </div>
+      </section>
 
-        {/* Masonry-style grid of philosophy cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {/* Main Philosophy Cards Grid */}
+      <section className="w-full py-16 px-6 sm:px-12 lg:px-16">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-8">
           {PHILOSOPHY_NODES.map((node, idx) => {
-            const style = getCategoryStyle(node.category);
             const isOpen = openId === node.id;
             const isHighlighted = highlightedNodeId === node.id;
 
@@ -125,178 +55,128 @@ export const PhilosophyTab: React.FC<PhilosophyTabProps> = ({ onSelectNode, high
               <motion.div
                 id={node.id}
                 key={node.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                initial={{ opacity: 0, y: 30, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -4 }}
+                className="h-fit"
               >
                 <div
-                  className="rounded-2xl overflow-hidden transition-all duration-300"
-                  style={{
-                    background: isOpen
-                      ? 'rgba(12,14,26,0.99)'
-                      : 'rgba(7,9,18,0.8)',
-                    border: isHighlighted
-                      ? `2px solid ${style.primary}`
+                  className={`bg-[#121212]/80 backdrop-blur-xl border rounded-3xl overflow-hidden transition-all duration-500 ${
+                    isHighlighted
+                      ? 'border-[#E50914] anchor-highlight shadow-[0_0_40px_rgba(229,9,20,0.3)]'
                       : isOpen
-                      ? `1px solid ${style.primary}50`
-                      : '1px solid rgba(255,255,255,0.06)',
-                    boxShadow: isOpen ? `0 0 50px ${style.glow}15` : 'none',
-                  }}
+                      ? 'border-[#E50914] shadow-[0_15px_40px_rgba(229,9,20,0.2)]'
+                      : 'border-neutral-800 hover:border-neutral-700 hover:shadow-2xl hover:shadow-black/50'
+                  }`}
                 >
-                  {/* Card cover image strip */}
-                  <div
-                    className="relative overflow-hidden"
-                    style={{ height: isOpen ? '140px' : '100px', transition: 'height 0.4s ease' }}
-                  >
+                  {/* Card Cover Image Header */}
+                  <div className="relative h-48 sm:h-56 overflow-hidden group">
                     <img
                       src={node.coverImage}
                       alt={node.title}
-                      className="w-full h-full object-cover"
-                      style={{ filter: 'brightness(0.4) saturate(0.7)', objectPosition: 'center top' }}
+                      className="w-full h-full object-cover opacity-60 filter contrast-110 group-hover:scale-105 group-hover:opacity-75 transition-all duration-700 ease-out"
                     />
-                    {/* Color overlay */}
-                    <div
-                      className="absolute inset-0"
-                      style={{
-                        background: `linear-gradient(to right, ${style.bg}, transparent), linear-gradient(to top, rgba(7,9,18,0.9) 0%, transparent 60%)`,
-                      }}
-                    />
-                    {/* Category badge */}
-                    <div className="absolute top-3 left-4">
-                      <span
-                        className="text-[10px] font-mono font-bold px-3 py-1 rounded-full"
-                        style={{
-                          color: style.primary,
-                          background: `${style.primary}15`,
-                          border: `1px solid ${style.primary}40`,
-                          backdropFilter: 'blur(8px)',
-                        }}
-                      >
-                        {node.category.toUpperCase()}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/30 to-transparent" />
+                    
+                    {/* Category Badge */}
+                    <div className="absolute top-4 left-4">
+                      <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-[#E50914] text-white shadow-md">
+                        {node.category}
                       </span>
                     </div>
-                    {/* Author */}
-                    <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
-                      <span className="text-[11px] font-mono text-white/50">{node.authorOrSource}</span>
+
+                    {/* Author/Source */}
+                    <div className="absolute bottom-3 left-4 right-4">
+                      <span className="text-xs text-neutral-400 font-semibold">{node.authorOrSource}</span>
                     </div>
                   </div>
 
-                  {/* Body */}
-                  <div className="p-5">
-                    {/* Title row */}
+                  {/* Body Content */}
+                  <div className="p-6">
+                    {/* Title */}
                     <button
                       className="w-full flex items-center justify-between gap-3 text-left group"
                       onClick={() => setOpenId(isOpen ? null : node.id)}
                     >
-                      <h3
-                        className="text-lg font-bold text-white/90 group-hover:text-white transition-colors"
-                        style={{ fontFamily: "'Playfair Display', serif" }}
-                      >
+                      <h3 className="text-xl font-bold text-white group-hover:text-[#E50914] transition-colors">
                         {node.title}
                       </h3>
                       <motion.div
                         animate={{ rotate: isOpen ? 90 : 0 }}
                         transition={{ duration: 0.2 }}
+                        className="p-1.5 bg-neutral-900 rounded-full text-neutral-400 group-hover:text-white"
                       >
-                        <ChevronRight className="w-4 h-4 text-white/30" />
+                        <ChevronRight className="w-5 h-5" />
                       </motion.div>
                     </button>
 
-                    {/* Always visible overview snippet */}
-                    <p className="text-xs text-white/40 font-light mt-2 line-clamp-2 leading-relaxed">
+                    {/* Short Overview */}
+                    <p className="text-sm text-neutral-400 mt-3 line-clamp-2 leading-relaxed">
                       {node.overview}
                     </p>
 
-                    {/* Expandable section */}
+                    {/* Expandable Body */}
                     <AnimatePresence>
                       {isOpen && (
                         <motion.div
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                          transition={{ duration: 0.35 }}
                           className="overflow-hidden"
                         >
-                          <div className="mt-4 space-y-4">
-                            {/* Full overview */}
-                            <p className="text-sm text-white/60 font-light leading-relaxed">{node.overview}</p>
+                          <div className="mt-6 space-y-5 pt-5 border-t border-neutral-800">
+                            {/* Full Overview */}
+                            <p className="text-sm text-neutral-300 leading-relaxed font-normal">
+                              {node.overview}
+                            </p>
 
-                            {/* Quote block */}
-                            <div
-                              className="p-4 rounded-xl relative"
-                              style={{
-                                background: style.bg,
-                                borderLeft: `3px solid ${style.primary}`,
-                              }}
-                            >
-                              <Quote className="w-4 h-4 mb-2" style={{ color: style.primary }} />
-                              <p
-                                className="text-sm italic text-white/75 leading-relaxed"
-                                style={{ fontFamily: "'Playfair Display', serif" }}
-                              >
+                            {/* Quote Block */}
+                            <div className="p-5 rounded-2xl bg-red-950/20 border-l-4 border-[#E50914]">
+                              <Quote className="w-4 h-4 mb-2 text-[#E50914]" />
+                              <p className="text-base italic text-white leading-relaxed">
                                 &ldquo;{node.quote}&rdquo;
                               </p>
                             </div>
 
-                            {/* Core principles */}
+                            {/* Core Principles */}
                             <div>
-                              <span className="text-[10px] font-mono text-white/25 tracking-widest block mb-2">
+                              <span className="text-xs text-neutral-400 font-bold uppercase tracking-wider block mb-3">
                                 CORE PRINCIPLES
                               </span>
-                              <ul className="space-y-2">
+                              <ul className="space-y-2.5">
                                 {node.corePrinciples.map((p, pi) => (
-                                  <motion.li
-                                    key={pi}
-                                    initial={{ opacity: 0, x: -8 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: pi * 0.05 }}
-                                    className="flex items-start gap-2.5 text-xs text-white/55 font-light leading-relaxed"
-                                  >
-                                    <Bookmark className="w-3 h-3 mt-0.5 flex-shrink-0" style={{ color: style.primary }} />
-                                    {p}
-                                  </motion.li>
+                                  <li key={pi} className="flex items-start gap-3 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                                    <Bookmark className="w-4 h-4 mt-0.5 text-[#E50914] flex-shrink-0" />
+                                    <span>{p}</span>
+                                  </li>
                                 ))}
                               </ul>
                             </div>
 
-                            {/* Cross links */}
+                            {/* Cross Links */}
                             {node.crossLinks.length > 0 && (
-                              <div>
-                                <span className="text-[10px] font-mono text-white/25 tracking-widest block mb-2">
-                                  CROSS-DOMAIN LINKS
+                              <div className="pt-3 border-t border-neutral-800">
+                                <span className="text-xs text-neutral-400 font-bold uppercase tracking-wider block mb-3">
+                                  CONNECTED TOPICS
                                 </span>
                                 <div className="space-y-2">
                                   {node.crossLinks.map((link) => (
-                                    <motion.button
+                                    <button
                                       key={link.id}
-                                      whileHover={{ scale: 1.02, x: 3 }}
-                                      whileTap={{ scale: 0.98 }}
                                       onClick={() => onSelectNode(link.targetDomain, link.targetNodeId)}
-                                      className="w-full flex items-center justify-between p-3 rounded-xl text-left group"
-                                      style={{
-                                        background: 'rgba(255,255,255,0.03)',
-                                        border: '1px solid rgba(255,255,255,0.07)',
-                                      }}
+                                      className="w-full flex items-center justify-between p-3.5 bg-neutral-900 border border-neutral-800 rounded-xl hover:border-[#E50914] transition-all text-left group"
                                     >
                                       <div>
-                                        <span
-                                          className="text-[9px] font-mono font-bold tracking-wider block mb-0.5"
-                                          style={{
-                                            color:
-                                              link.targetDomain === 'cinema'
-                                                ? '#34d399'
-                                                : link.targetDomain === 'politics'
-                                                ? '#fb923c'
-                                                : '#c084fc',
-                                          }}
-                                        >
-                                          → {link.targetDomain.toUpperCase()}
+                                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#E50914] block">
+                                          → {link.targetDomain}
                                         </span>
-                                        <span className="text-xs text-white/65 font-medium">{link.label}</span>
+                                        <span className="text-xs font-bold text-white">{link.label}</span>
                                       </div>
-                                      <ArrowUpRight className="w-3.5 h-3.5 text-white/20 group-hover:text-white/60 transition-colors" />
-                                    </motion.button>
+                                      <ArrowUpRight className="w-4 h-4 text-neutral-500 group-hover:text-[#E50914] transition-colors" />
+                                    </button>
                                   ))}
                                 </div>
                               </div>
@@ -306,22 +186,12 @@ export const PhilosophyTab: React.FC<PhilosophyTabProps> = ({ onSelectNode, high
                       )}
                     </AnimatePresence>
                   </div>
-
-                  {/* Bottom glow accent */}
-                  {isOpen && (
-                    <div
-                      className="h-px mx-5 mb-1"
-                      style={{
-                        background: `linear-gradient(90deg, transparent, ${style.primary}60, transparent)`,
-                      }}
-                    />
-                  )}
                 </div>
               </motion.div>
             );
           })}
         </div>
-      </div>
+      </section>
     </div>
   );
 };

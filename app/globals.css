@@ -1,104 +1,108 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --bg-white: #FFFFFF;
-  --bg-offwhite: #F8F9FA;
-  --border-clean: #E5E7EB;
-  --text-primary: #0F172A;
-  --accent-saffron: #E63946;
-  --accent-amber: #D97706;
+  --font-heading: 'Anton', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
 }
 
-body {
-  background-color: #FFFFFF;
-  color: #0F172A;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #0A0A0A;
+  color: #FFFFFF;
   font-family: var(--font-sans);
   overflow-x: hidden;
-  selection-background-color: #0F172A;
-  selection-color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom Scrollbar */
+::selection {
+  background: #E50914;
+  color: #FFFFFF;
+}
+
+/* Modern sleek scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #FFFFFF;
+  background: #0A0A0A;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 3px;
+  background: #E50914;
+  border-radius: 10px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: #0F172A;
+  background: #FF0033;
 }
 
-/* Gallery Light Utilities */
-.glass-panel-white {
-  background: #FFFFFF;
-  border: 1px solid #E5E7EB;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+/* Hide scrollbar utility */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Heading font utility */
+.font-heading {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
-.glass-panel-card {
-  background: #F8F9FA;
-  border: 1px solid #E5E7EB;
+/* Card aesthetics — Black, Red, White */
+.card-dark {
+  background: #121212;
+  border: 1px solid #262626;
+  border-radius: 20px;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-.glass-panel-card:hover {
-  border-color: #0F172A;
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+.card-dark:hover {
+  border-color: #E50914;
+  box-shadow: 0 10px 40px -10px rgba(229, 9, 20, 0.3);
+  transform: translateY(-2px);
 }
 
-/* Text Gradients */
-.text-gradient-dark {
-  background: linear-gradient(135deg, #0F172A 0%, #334155 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.card-white {
+  background: #FFFFFF;
+  color: #0A0A0A;
+  border: 1px solid #E5E7EB;
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-white:hover {
+  border-color: #E50914;
+  box-shadow: 0 10px 40px -10px rgba(229, 9, 20, 0.15);
+  transform: translateY(-2px);
 }
 
-.text-gradient-saffron {
-  background: linear-gradient(135deg, #DC2626 0%, #E63946 50%, #991B1B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Shimmer placeholder */
+.img-placeholder {
+  background: linear-gradient(135deg, #18181b 0%, #27272a 50%, #18181b 100%);
+  background-size: 200% 200%;
+  animation: shimmer 2s ease-in-out infinite;
 }
 
-/* Highcharts Custom Light Overrides */
-.highcharts-container {
-  font-family: var(--font-sans) !important;
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
-.highcharts-background {
-  fill: transparent !important;
-}
-
-/* Target element pulsing anchor effect */
+/* Target anchor pulse */
 .anchor-highlight {
-  animation: target-ring-light 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-  border-color: #0F172A !important;
-  background-color: #F1F5F9 !important;
+  animation: red-pulse 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
-
-@keyframes target-ring-light {
-  0% {
-    box-shadow: 0 0 0 0 rgba(15, 23, 42, 0.4);
-  }
-  70% {
-    box-shadow: 0 0 0 15px rgba(15, 23, 42, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(15, 23, 42, 0);
-  }
+@keyframes red-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.5); }
+  70% { box-shadow: 0 0 0 12px rgba(229, 9, 20, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0); }
 }

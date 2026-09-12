@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="ibifGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="24" fill="#18181B"/>
+  <circle cx="100" cy="85" r="38" fill="none" stroke="url(#ibifGrad)" stroke-width="5"/>
+  <text x="100" y="93" font-family="sans-serif" font-size="20" font-weight="bold" fill="url(#ibifGrad)" text-anchor="middle">IEBF</text>
+  <rect x="50" y="150" width="100" height="22" rx="6" fill="url(#ibifGrad)"/>
+  <text x="100" y="165" font-family="sans-serif" font-size="10" font-weight="bold" fill="#000000" text-anchor="middle">GLOBAL EXCELLENCE</text>
+</svg>

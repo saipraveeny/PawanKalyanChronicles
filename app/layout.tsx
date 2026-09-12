@@ -2,30 +2,28 @@ import './globals.css';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'PK CHRONICLES // Pawan Kalyan Digital Museum & Archive',
+  title: 'PK Chronicles — Pawan Kalyan',
   description:
-    'An editorial light-mode digital museum and historical archive tracing Pawan Kalyan’s 30-film journey across Cinema, Politics (Jana Sena Party), and Personal Philosophy.',
+    'Celebrating the journey of Pawan Kalyan — 30 iconic films, the Jana Sena movement, and the philosophy that shaped a leader.',
   keywords: [
     'Pawan Kalyan',
     'Jana Sena Party',
     'JSP',
     'PSPK',
     'Deputy Chief Minister Andhra Pradesh',
+    'Telugu Cinema',
+    'Gabbar Singh',
     'Kushi',
     'Jalsa',
-    'Gabbar Singh',
     'They Call Him OG',
     'Hari Hara Veera Mallu',
-    'Indian Cinema Archive',
-    'Digital Museum',
   ],
-  authors: [{ name: 'PK Chronicles Archival Initiative' }],
+  authors: [{ name: 'PK Chronicles' }],
   openGraph: {
-    title: 'PK CHRONICLES // Pawan Kalyan Digital Museum & Archive',
+    title: 'PK Chronicles — Pawan Kalyan',
     description:
-      'Explore the structural filmography, political blueprint, and literary influences of Pawan Kalyan in an editorial gallery layout.',
+      'Explore the filmography, political journey, and personal philosophy of Pawan Kalyan.',
     type: 'website',
-    url: 'https://pk-chronicles.live',
   },
 };
 
@@ -35,8 +33,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="light scroll-smooth">
-      <body className="bg-white text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+    <html lang="en" className="scroll-smooth">
+      <body className="bg-[#0A0A0A] text-white antialiased selection:bg-[#E50914] selection:text-white">
         {children}
       </body>
     </html>

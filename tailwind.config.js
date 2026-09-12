@@ -8,49 +8,50 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        gallery: {
-          50: '#FFFFFF',
-          100: '#F8F9FA',
-          200: '#F1F3F5',
-          300: '#E9ECEF',
-          400: '#CED4DA',
-          500: '#ADB5BD',
-          800: '#343A40',
-          900: '#212529',
-          950: '#0F172A',
-        },
-        saffron: {
-          500: '#E63946',
+        red: {
+          50: '#fef2f2',
+          100: '#fee2e2',
+          200: '#fca5a5',
+          300: '#f87171',
+          400: '#ef4444',
+          500: '#E50914',
           600: '#DC2626',
           700: '#B91C1C',
+          800: '#991B1B',
+          900: '#7F1D1D',
+          accent: '#FF0033',
         },
-        amberGold: {
-          500: '#D97706',
-          600: '#B45309',
+        dark: {
+          950: '#050505',
+          900: '#0A0A0A',
+          850: '#121212',
+          800: '#1A1A1A',
+          700: '#262626',
         },
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Playfair Display', 'Georgia', 'serif'],
-        sans: ['var(--font-sans)', 'Plus Jakarta Sans', 'Inter', 'sans-serif'],
-        mono: ['var(--font-mono)', 'JetBrains Mono', 'monospace'],
-      },
-      transitionTimingFunction: {
-        gallery: 'cubic-bezier(0.16, 1, 0.3, 1)',
-      },
-      aspectRatio: {
-        '21/9': '21 / 9',
-        '16/9': '16 / 9',
-        '4/3': '4 / 3',
-      },
-      keyframes: {
-        'slow-pan': {
-          '0%': { transform: 'scale(1) translate(0%, 0%)' },
-          '50%': { transform: 'scale(1.05) translate(-0.5%, -0.5%)' },
-          '100%': { transform: 'scale(1) translate(0%, 0%)' },
-        },
+        heading: ['Anton', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Segoe UI', 'Roboto', 'sans-serif'],
+        apple: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
       },
       animation: {
-        'slow-pan': 'slow-pan 30s ease-in-out infinite alternate',
+        'fade-in': 'fadeIn 0.6s ease-out',
+        'slide-up': 'slideUp 0.6s ease-out',
+        'float': 'float 6s ease-in-out infinite',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        slideUp: {
+          '0%': { opacity: '0', transform: 'translateY(30px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-8px)' },
+        },
       },
     },
   },
