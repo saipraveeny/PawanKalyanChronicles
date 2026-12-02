@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF3C4"/>
+      <stop offset=".45" stop-color="#E8B54A"/>
+      <stop offset="1" stop-color="#9A6A16"/>
+    </linearGradient>
+    <radialGradient id="bg" cx=".5" cy=".4" r=".7">
+      <stop offset="0" stop-color="#0E1A2B"/>
+      <stop offset="1" stop-color="#0B0B0D"/>
+    </radialGradient>
+  </defs>
+  <circle cx="120" cy="120" r="114" fill="url(#bg)" stroke="url(#g)" stroke-width="4"/>
+  <circle cx="120" cy="120" r="100" fill="none" stroke="url(#g)" stroke-width="1" stroke-dasharray="2 5"/>
+  <!-- globe -->
+  <g fill="none" stroke="url(#g)" stroke-width="2.5">
+    <circle cx="120" cy="96" r="30"/>
+    <ellipse cx="120" cy="96" rx="13" ry="30"/>
+    <path d="M90 96h60M95 80h50M95 112h50"/>
+  </g>
+  <text x="120" y="156" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" letter-spacing="3" fill="url(#g)" text-anchor="middle">IEBF</text>
+  <text x="120" y="176" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="3" fill="#E8B54A" text-anchor="middle">GLOBAL EXCELLENCE</text>
+  <text x="120" y="190" font-family="Helvetica, Arial, sans-serif" font-size="8" letter-spacing="2" fill="#B9A06A" text-anchor="middle">LONDON · 2017</text>
+</svg>

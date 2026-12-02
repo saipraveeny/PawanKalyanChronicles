@@ -15,7 +15,8 @@ export const AWARDS_DATASET: AwardItem[] = [
     year: 1998,
     filmOrEvent: 'Tholi Prema',
     institution: 'National Film Awards',
-    imagePath: '/images/awards/national.png',
+    imagePath: '/images/awards/official/national-film-awards.png',
+    logoBackground: 'light',
   },
   {
     id: 'award-2',
@@ -24,7 +25,8 @@ export const AWARDS_DATASET: AwardItem[] = [
     year: 1998,
     filmOrEvent: 'Tholi Prema',
     institution: 'Nandi Awards',
-    imagePath: '/images/awards/nandi.png',
+    imagePath: '/images/awards/official/nandi-awards.jpg',
+    logoBackground: 'cover',
   },
   {
     id: 'award-3',
@@ -33,7 +35,8 @@ export const AWARDS_DATASET: AwardItem[] = [
     year: 2012,
     filmOrEvent: 'Gabbar Singh',
     institution: 'Filmfare Awards South',
-    imagePath: '/images/awards/filmfare.png',
+    imagePath: '/images/awards/official/filmfare-awards-south.png',
+    logoBackground: 'light',
   },
   {
     id: 'award-4',
@@ -42,7 +45,8 @@ export const AWARDS_DATASET: AwardItem[] = [
     year: 2012,
     filmOrEvent: 'Gabbar Singh',
     institution: 'SIIMA',
-    imagePath: '/images/awards/siima.png',
+    imagePath: '/images/awards/official/siima.png',
+    logoBackground: 'dark',
   },
   {
     id: 'award-5',
@@ -51,7 +55,8 @@ export const AWARDS_DATASET: AwardItem[] = [
     year: 2013,
     filmOrEvent: 'Attarintiki Daaredi',
     institution: 'SIIMA',
-    imagePath: '/images/awards/siima.png',
+    imagePath: '/images/awards/official/siima.png',
+    logoBackground: 'dark',
   },
   {
     id: 'award-6',
@@ -59,17 +64,19 @@ export const AWARDS_DATASET: AwardItem[] = [
     category: 'Best Actor – Male',
     year: 2001,
     filmOrEvent: 'Khushi',
-    institution: 'State Recognition',
-    imagePath: '/images/awards/cinemaa.png',
+    institution: 'CineMAA Awards',
+    imagePath: '/images/awards/crest/cinemaa-crest.svg',
+    logoBackground: 'dark',
   },
   {
     id: 'award-7',
     name: 'Indo-European Business Forum Award',
     category: 'Global Excellence in Public Service',
     year: 2017,
-    filmOrEvent: 'Jana Sena Social Advocacy & Udanam Crisis Resolution',
+    filmOrEvent: 'Jana Sena Social Advocacy & Uddanam Kidney Crisis Campaign',
     institution: 'State Recognition',
-    imagePath: '/images/awards/ibif.png',
+    imagePath: '/images/awards/crest/iebf-crest.svg',
+    logoBackground: 'dark',
   },
 ];
 
@@ -146,7 +153,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'National Award Winner',
     summary:
       'A cinematic masterwork that redefined romance and youth idealism in Telugu cinema. Won the National Film Award for Best Feature Film in Telugu.',
-    coverImage: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/1998-tholi-prema.jpg',
     titleLogo: '/images/cinema/tholiprema title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_tholiprema',
     musicUrl: 'https://www.youtube.com/watch?v=mock_tholiprema_music',
@@ -173,7 +180,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Iconic Kickboxing Anthem',
     summary:
       'Featuring sports choreography, kickboxing sequences, and energetic musical numbers, Thammudu solidified Pawan Kalyan as the Youth Icon of South India.',
-    coverImage: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/1999-thammudu.jpg',
     titleLogo: '/images/cinema/Thammudu title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_thammudu',
     musicUrl: 'https://www.youtube.com/watch?v=mock_thammudu_music',
@@ -324,7 +331,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Reporter Justice Crusade',
     summary:
       'Playing a news reporter fighting local factionism, Bangaram prefigured PK’s interest in investigative journalism and civic reform.',
-    coverImage: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2006-bangaram.jpg',
     titleLogo: '/images/cinema/bangaram title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_bangaram',
     musicUrl: 'https://www.youtube.com/watch?v=mock_bangaram_music',
@@ -442,7 +449,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Dual Era Performance',
     summary:
       'A sophisticated exploration of romance across two generations written by Trivikram Srinivas.',
-    coverImage: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2011-teen-maar.jpg',
     titleLogo: '/images/cinema/Teen Maar title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_teenmaar',
     musicUrl: 'https://www.youtube.com/watch?v=mock_teenmaar_music',
@@ -819,7 +826,6 @@ export const POLITICAL_NODES: PoliticalNode[] = [
       'Unveiling of the Jana Sena flag and the party symbol',
     ],
     heroQuote: 'Nenu prashninchadaniki vachanu! (I have come to question and demand accountability!)',
-    mediaUrl: '/images/politics/official/jana-sena-flag.svg',
     assemblyStats: {
       seatsContested: 0,
       seatsWon: 0,
@@ -1158,6 +1164,7 @@ export const POLITICAL_NODES: PoliticalNode[] = [
       'Pledged to take governance to the last village',
     ],
     heroQuote: 'Governance is not about ruling people; it is about serving the last citizen in the remote village.',
+    mediaUrl: '/images/politics/official/pawan-kalyan-official.jpg',
     assemblyStats: {
       role: 'Deputy Chief Minister',
       constituency: 'Pithapuram',

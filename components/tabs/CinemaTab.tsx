@@ -4,6 +4,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CINEMA_NODES, AWARDS_DATASET } from '@/lib/archive-data';
 import { CinemaNode, DomainTab } from '@/lib/types';
+import { AwardLogo } from '@/components/AwardLogo';
 
 interface CinemaTabProps {
   onSelectNode: (domain: DomainTab, nodeId: string) => void;
@@ -40,7 +41,7 @@ const FilmDetailModal: React.FC<{
         <img
           src={film.coverImage}
           alt={film.title}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-top"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/40 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
@@ -118,9 +119,12 @@ const FilmDetailModal: React.FC<{
             </span>
             <div className="flex flex-wrap gap-3">
               {film.awards.map((a) => (
-                <div key={a.id} className="px-4 py-3 bg-neutral-900 border border-neutral-800 rounded-xl">
-                  <span className="text-xs font-bold text-white block">🏆 {a.name}</span>
-                  <span className="text-xs text-neutral-400 block">{a.category} ({a.year})</span>
+                <div key={a.id} className="flex items-center gap-3 pl-2 pr-4 py-2 bg-neutral-900 border border-neutral-800 rounded-xl">
+                  <AwardLogo award={a} size="chip" />
+                  <div>
+                    <span className="text-xs font-bold text-white block">{a.name}</span>
+                    <span className="text-xs text-neutral-400 block">{a.category} ({a.year})</span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -225,7 +229,7 @@ export const CinemaTab: React.FC<CinemaTabProps> = ({ onSelectNode, onOpenMedia,
             FILMOGRAPHY ARCHIVE · 1996–2026
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl text-white">
-            30 LANDMARK FILMS
+            {CINEMA_NODES.length} LANDMARK FILMS
           </h2>
         </div>
 
@@ -269,13 +273,30 @@ export const CinemaTab: React.FC<CinemaTabProps> = ({ onSelectNode, onOpenMedia,
             >
               <img
                 src={activeFilm.coverImage}
-                alt={activeFilm.title}
-                className="w-full h-full object-cover opacity-80"
+                alt=""
+                aria-hidden
+                className="w-full h-full object-cover object-top opacity-60 scale-110 blur-md"
                 style={{ filter: 'contrast(1.05)' }}
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/70 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-[#0A0A0A]/40" />
             </motion.div>
+          </AnimatePresence>
+
+          {/* Official poster card (desktop) */}
+          <AnimatePresence mode="wait">
+            <motion.button
+              key={`poster-${activeFilm.id}`}
+              onClick={() => setSelectedFilm(activeFilm)}
+              initial={{ opacity: 0, x: 40, rotate: 2 }}
+              animate={{ opacity: 1, x: 0, rotate: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.5 }}
+              className="hidden lg:block absolute right-24 xl:right-32 top-1/2 -translate-y-[58%] z-10 w-[clamp(220px,22vw,340px)] aspect-[2/3] rounded-3xl overflow-hidden border border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.8),0_0_40px_rgba(229,9,20,0.25)] hover:scale-[1.02] transition-transform"
+            >
+              <img src={activeFilm.coverImage} alt={`${activeFilm.title} official poster`} className="w-full h-full object-cover" />
+              <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-3xl" />
+            </motion.button>
           </AnimatePresence>
 
           {/* Left Hero Details Overlay */}
@@ -485,9 +506,11 @@ export const CinemaTab: React.FC<CinemaTabProps> = ({ onSelectNode, onOpenMedia,
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05 }}
-                className="p-6 bg-[#121212] border border-neutral-800 rounded-3xl hover:border-[#E50914] transition-all"
+                className="p-6 bg-[#121212] border border-neutral-800 rounded-3xl hover:border-[#E50914] transition-all group"
               >
-                <div className="text-3xl mb-4">🏆</div>
+                <div className="relative w-full h-28 mb-4 rounded-2xl overflow-hidden border border-neutral-800">
+                  <AwardLogo award={award} />
+                </div>
                 <span className="text-xs text-[#E50914] font-bold uppercase tracking-wider block">
                   {award.institution} · {award.year}
                 </span>

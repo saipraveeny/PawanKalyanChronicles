@@ -25,6 +25,8 @@ export interface AwardItem {
   institution: AwardInstitution;
   /** Official institution logo / emblem (local asset). */
   imagePath?: string;
+  /** How the logo should be presented: on a light plate (dark artwork), on dark, or as a full-bleed photo. */
+  logoBackground?: 'light' | 'dark' | 'cover';
 }
 
 export interface CinemaNode {
