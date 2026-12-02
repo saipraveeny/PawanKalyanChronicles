@@ -8,13 +8,22 @@ export interface CrossLinkNode {
   contextSnippet: string;
 }
 
+export type AwardInstitution =
+  | 'National Film Awards'
+  | 'Nandi Awards'
+  | 'Filmfare Awards South'
+  | 'SIIMA'
+  | 'CineMAA Awards'
+  | 'State Recognition';
+
 export interface AwardItem {
   id: string;
   name: string;
   category: string;
   year: number;
   filmOrEvent: string;
-  institution: 'National Film Awards' | 'Nandi Awards' | 'Filmfare Awards South' | 'SIIMA' | 'State Recognition';
+  institution: AwardInstitution;
+  /** Official institution logo / emblem (local asset). */
   imagePath?: string;
 }
 
@@ -46,12 +55,34 @@ export interface AssemblyStats {
   constituency?: string;
 }
 
+export type PoliticalMilestoneType =
+  | 'foundation'
+  | 'manifesto'
+  | 'campaign'
+  | 'victory'
+  | 'speech'
+  | 'governance'
+  | 'initiative'
+  | 'protest'
+  | 'advocacy'
+  | 'election'
+  | 'alliance'
+  | 'appointment';
+
+/** Who ran the programme: the party (Jana Sena) or the AP Government (Deputy CM office). */
+export type PoliticalOrigin = 'party' | 'government';
+
 export interface PoliticalNode {
   id: string;
   title: string;
+  /** Short official programme name, e.g. "Palle Panduga". */
+  programName?: string;
+  /** Telugu name of the programme, e.g. "పల్లె పండుగ". */
+  programNameTelugu?: string;
   eraYear: string;
   date?: string;
-  milestoneType: 'foundation' | 'manifesto' | 'campaign' | 'victory' | 'speech' | 'governance' | 'protest' | 'advocacy' | 'election' | 'alliance' | 'appointment';
+  milestoneType: PoliticalMilestoneType;
+  origin?: PoliticalOrigin;
   summary: string;
   keyTakeaways: string[];
   heroQuote: string;

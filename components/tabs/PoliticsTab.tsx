@@ -361,15 +361,7 @@ export const PoliticsTab: React.FC<PoliticsTabProps> = ({ onSelectNode, highligh
       </section>
 
       {/* 4. Developer Dynamic Array Guide Banner */}
-      <section className="w-full py-12 px-6 sm:px-12 lg:px-16 border-t border-neutral-900 bg-[#0E0E10]">
-        <div className="w-full max-w-4xl mx-auto p-8 bg-[#141417] border border-neutral-800 rounded-3xl text-center">
-          <Sparkles className="w-8 h-8 text-[#E50914] mx-auto mb-3" />
-          <h4 className="text-xl font-bold text-white">Dynamic Timeline Array System</h4>
-          <p className="text-sm text-neutral-400 mt-2 max-w-xl mx-auto leading-relaxed">
-            To add new political milestones, simply append a new object to the <code className="text-[#E50914] bg-black px-2 py-0.5 rounded font-mono">POLITICAL_NODES</code> array in <code className="text-white bg-black px-2 py-0.5 rounded font-mono">lib/archive-data.ts</code>. The timeline automatically renders new entries across the alternating creative layout!
-          </p>
-        </div>
-      </section>
+
     </div>
   );
 };

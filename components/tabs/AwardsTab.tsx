@@ -158,13 +158,7 @@ export const AwardsTab: React.FC = () => {
           </div>
 
           {/* User Placeholder Guidance Notice */}
-          <div className="mt-16 p-8 bg-[#151518] border border-neutral-800 rounded-3xl text-center max-w-3xl mx-auto">
-            <Trophy className="w-8 h-8 text-amber-400 mx-auto mb-3" />
-            <h4 className="text-lg font-bold text-white">Award PNG Image Placeholder Folder Ready</h4>
-            <p className="text-sm text-neutral-400 mt-2 leading-relaxed">
-              Place your transparent award PNG files (e.g. <code className="text-amber-400 bg-neutral-900 px-2 py-0.5 rounded">national.png</code>, <code className="text-amber-400 bg-neutral-900 px-2 py-0.5 rounded">nandi.png</code>, <code className="text-amber-400 bg-neutral-900 px-2 py-0.5 rounded">filmfare.png</code>, <code className="text-amber-400 bg-neutral-900 px-2 py-0.5 rounded">siima.png</code>) into <code className="text-[#E50914] bg-neutral-900 px-2 py-0.5 rounded">public/images/awards/</code> to replace the vector placeholders automatically!
-            </p>
-          </div>
+
         </div>
       </section>
     </div>

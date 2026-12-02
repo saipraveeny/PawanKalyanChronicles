@@ -86,7 +86,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: '92% Youth Resonance',
     summary:
       'The seminal screen debut of Pawan Kalyan. Performing high-risk real martial arts stunts without doubles, Kalyan immediately established a distinctive screen presence.',
-    coverImage: '/images/cinema/Akkada-Ammayi-Ikkada-poster.jpg',
+    coverImage: '/images/cinema/posters/1996-akkada-ammayi-ikkada-abbayi.jpg',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_akkada',
     musicUrl: 'https://www.youtube.com/watch?v=mock_akkada_music',
     sociopoliticalFlag: false,
@@ -111,7 +111,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Family Audience Favorite',
     summary:
       'A pivotal romantic drama that established Pawan Kalyan’s versatility in emotional, character-driven storytelling.',
-    coverImage: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/1997-gokulamlo-seetha.jpg',
     titleLogo: '/images/cinema/gokulamlo seetha title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_gokulamlo',
     musicUrl: 'https://www.youtube.com/watch?v=mock_gokulamlo_music',
@@ -129,7 +129,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: '95% Chartbuster Music',
     summary:
       'A deeply emotional story of selfless love and sacrifice. Solidified Kalyan as a romantic icon for an entire generation.',
-    coverImage: '/images/cinema/sushwagatham poster.jpg',
+    coverImage: '/images/cinema/posters/1998-suswagatham.jpg',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_suswagatham',
     musicUrl: 'https://www.youtube.com/watch?v=mock_suswagatham_music',
     sociopoliticalFlag: false,
@@ -199,7 +199,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Nuvvu Nanda Aithe... Monologue Craze',
     summary:
       'Puri Jagannadh’s directorial debut crafted an electric character for Kalyan. Famous for its hyper-stylish mannerisms, iconic dialogues, and chartbuster soundtrack.',
-    coverImage: 'https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2000-badri.jpg',
     titleLogo: '/images/cinema/badri title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_badri',
     musicUrl: 'https://www.youtube.com/watch?v=mock_badri_music',
@@ -219,7 +219,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Unprecedented Youth Mania',
     summary:
       'An absolute landmark in Indian pop culture. Khushi set unprecedented box office records, introduced iconic fashion trends, and made PK an indelible cultural titan.',
-    coverImage: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2001-khushi.jpg',
     titleLogo: '/images/cinema/Khushi title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_kushi',
     musicUrl: 'https://www.youtube.com/watch?v=mock_kushi_music',
@@ -246,7 +246,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Raw Martial Arts Realism',
     summary:
       'Written and directed by Pawan Kalyan himself. Johnny was way ahead of its time with synchronized fight choreography, live ambient sound design, and tragic heroism.',
-    coverImage: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2003-johnny.jpg',
     titleLogo: '/images/cinema/johnny title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_johnny',
     musicUrl: 'https://www.youtube.com/watch?v=mock_johnny_music',
@@ -272,7 +272,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Double Pants Trend',
     summary:
       'Pawan Kalyan supervised story, action choreography, and music styling, introducing unique comedic timing and martial arts sequences.',
-    coverImage: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2004-gudumba-shankar.jpg',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_gudumba',
     musicUrl: 'https://www.youtube.com/watch?v=mock_gudumba_music',
     sociopoliticalFlag: false,
@@ -289,7 +289,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Mass Screen Explosion',
     summary:
       'A special guest appearance featuring an electrifying dance performance alongside Chiranjeevi that created mass euphoria in theaters.',
-    coverImage: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2004-shankar-dada-mbbs.jpg',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_sdmbbs',
     musicUrl: 'https://www.youtube.com/watch?v=mock_sdmbbs_music',
     sociopoliticalFlag: false,
@@ -306,7 +306,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'First Telugu Film Shot in New Zealand',
     summary:
       'A stylish action drama exploring dual identities and moral retribution in the Mafia underworld.',
-    coverImage: 'https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2005-balu.jpg',
     titleLogo: '/images/cinema/balu title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_balu',
     musicUrl: 'https://www.youtube.com/watch?v=mock_balu_music',
@@ -342,7 +342,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Brother-Sister Emotion Landmark',
     summary:
       'A high-voltage vigilante drama about a simple brother taking down urban crime syndicates to protect his sister.',
-    coverImage: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2006-annavaram.jpg',
     titleLogo: '/images/cinema/annavaram title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_annavaram',
     musicUrl: 'https://www.youtube.com/watch?v=mock_annavaram_music',
@@ -360,7 +360,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Gandhigiri Cameo Wave',
     summary:
       'A special song appearance promoting non-violent Gandhigiri principles.',
-    coverImage: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2007-shankar-dada-zindabad.jpg',
     titleLogo: '/images/cinema/shankar dada zindabad title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_sdz',
     musicUrl: 'https://www.youtube.com/watch?v=mock_sdz_music',
@@ -378,7 +378,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Anti-Establishment Ideology',
     summary:
       'A masterpiece blending Trivikram’s cerebral writing with Kalyan’s magnetic charisma. Portraying a former Naxalite turned peaceful reformer, Sanjay Sahu sowed ideological themes.',
-    coverImage: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2008-jalsa.jpg',
     titleLogo: '/images/cinema/jalsa title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_jalsa',
     musicUrl: 'https://www.youtube.com/watch?v=mock_jalsa_music',
@@ -413,7 +413,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Constitutional Civic Rights Speech',
     summary:
       'Playing a high-principled police officer who creates a citizen police force, Puli delivered iconic monologues on constitutional duty.',
-    coverImage: 'https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2010-komaram-puli.jpg',
     titleLogo: '/images/cinema/komaram puli title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_puli',
     musicUrl: 'https://www.youtube.com/watch?v=mock_puli_music',
@@ -460,7 +460,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Ultra-Cool Visual Cult',
     summary:
       'A sleek, atmospheric mafia thriller set in Kolkata that gained massive cult status for its technical finesse and soundtrack.',
-    coverImage: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2011-panjaa.jpg',
     titleLogo: '/images/cinema/panja title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_panjaa',
     musicUrl: 'https://www.youtube.com/watch?v=mock_panjaa_music',
@@ -478,7 +478,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Filmfare & SIIMA Best Actor',
     summary:
       'An explosive cinematic storm that obliterated existing box office records. Gabbar Singh demonstrated unmatched star power and charismatic authority.',
-    coverImage: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2012-gabbar-singh.jpg',
     titleLogo: '/images/cinema/gabbar singh title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_gabbarsingh',
     musicUrl: 'https://www.youtube.com/watch?v=mock_gabbarsingh_music',
@@ -497,7 +497,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Media Integrity & Civic Revolt',
     summary:
       'Playing a fearless investigative TV journalist who exposes political corruption and instigates civic uprising, Rambabu acted as an explicit political megaphone.',
-    coverImage: '/images/cinema/cameraman ganga tho rambabu - poster.jpg',
+    coverImage: '/images/cinema/posters/2012-cameraman-gangatho-rambabu.jpg',
     titleLogo: '/images/cinema/cameraman ganga tho rambabu - title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_rambabu',
     musicUrl: 'https://www.youtube.com/watch?v=mock_rambabu_music',
@@ -525,7 +525,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Global Box Office Triumph',
     summary:
       'Despite pre-release piracy, Attarintiki Daaredi shattered every worldwide Telugu cinema record, cementing PK’s box office supremacy.',
-    coverImage: '/images/cinema/attarintiki daredi poster.jpg',
+    coverImage: '/images/cinema/posters/2013-attarintiki-daredi.jpg',
     titleLogo: '/images/cinema/atharintiki daredi title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_ad',
     musicUrl: 'https://www.youtube.com/watch?v=mock_ad_music',
@@ -544,7 +544,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Humanism Over Religious Dogma',
     summary:
       'Playing Lord Krishna in modern attire, Pawan Kalyan articulated philosophical views on true faith, humanism, and rejecting commercialized religion.',
-    coverImage: '/images/cinema/gopala gopala poster.jpg',
+    coverImage: '/images/cinema/posters/2015-gopala-gopala.jpg',
     titleLogo: '/images/cinema/gopala gopala title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_gopala',
     musicUrl: 'https://www.youtube.com/watch?v=mock_gopala_music',
@@ -571,7 +571,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Screenplay & Story by PK',
     summary:
       'Written by Pawan Kalyan, combining western cowboy motifs with police heroism in feudal Rattanpur.',
-    coverImage: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2016-sardaar-gabbar-singh.jpg',
     titleLogo: '/images/cinema/sardar gabbar singh title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_sardaar',
     musicUrl: 'https://www.youtube.com/watch?v=mock_sardaar_music',
@@ -589,7 +589,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Agrarian Faction Destroyer',
     summary:
       'Set in rural Rayalaseema, featuring traditional dhoti attire and championing agricultural values.',
-    coverImage: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2017-katamarayudu.jpg',
     titleLogo: '/images/cinema/katamarayudu title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_katamarayudu',
     musicUrl: 'https://www.youtube.com/watch?v=mock_katamarayudu_music',
@@ -615,7 +615,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Pre-Political Entry Film',
     summary:
       'A stylish corporate drama before Pawan Kalyan embarked on full-time political campaigning for the 2019 general assembly elections.',
-    coverImage: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2018-agnyaathavaasi.jpg',
     titleLogo: '/images/cinema/Agnyaathavasi title png.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_agnyaathavaasi',
     musicUrl: 'https://www.youtube.com/watch?v=mock_agnyaathavaasi_music',
@@ -643,7 +643,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Women Safety & Constitutional Rights Advocate',
     summary:
       'Kalyan’s dramatic return to cinema as a lawyer defending three women against political arrogance. Blended intense courtroom debates with mass stardom.',
-    coverImage: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2021-vakeel-saab.jpg',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_vakeelsaab',
     musicUrl: 'https://www.youtube.com/watch?v=mock_vakeelsaab_music',
     sociopoliticalFlag: true,
@@ -677,7 +677,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Uncompromising Duty & Moral Pride',
     summary:
       'An intense clash of egos and moral righteousness. Pawan Kalyan’s fierce performance as a straightforward police officer generated massive fervor.',
-    coverImage: 'https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2022-bheemla-nayak.jpg',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_bheemlanayak',
     musicUrl: 'https://www.youtube.com/watch?v=mock_bheemlanayak_music',
     sociopoliticalFlag: false,
@@ -694,7 +694,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Philosophical Meditation on Karma',
     summary:
       'Embodying the personification of Time, Kalyan delivered profound life lessons on karma, humility, and the precious nature of mortal time.',
-    coverImage: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2023-bro.png',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_bro',
     musicUrl: 'https://www.youtube.com/watch?v=mock_bro_music',
     sociopoliticalFlag: false,
@@ -719,7 +719,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Rebel Patriot Saga',
     summary:
       'Set against the 17th-century Mughal era. Pawan Kalyan plays legendary outlaw hero Veera Mallu who champions the oppressed against tyrannical rule.',
-    coverImage: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2025-hari-hara-veera-mallu.jpeg',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_hhvm',
     musicUrl: 'https://www.youtube.com/watch?v=mock_hhvm_music',
     sociopoliticalFlag: true,
@@ -753,7 +753,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Neo-Noir Stylish Spectacle',
     summary:
       'Set in Mumbai’s underworld matrix, OG brings high-octane action, katana combat, and intense style in one of the biggest cinematic releases.',
-    coverImage: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2025-they-call-him-og.jpg',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_og',
     musicUrl: 'https://www.youtube.com/watch?v=mock_og_music',
     sociopoliticalFlag: false,
@@ -778,7 +778,7 @@ export const CINEMA_NODES: CinemaNode[] = [
     culturalMetric: 'Civic Duty & Mass Power',
     summary:
       'Reuniting the blockbuster Gabbar Singh combo. Features high-energy dialogues on police responsibility, citizen rights, and uncompromising reform.',
-    coverImage: 'https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/cinema/posters/2026-ustaad-bhagat-singh.jpg',
     trailerUrl: 'https://www.youtube.com/watch?v=mock_ubs',
     musicUrl: 'https://www.youtube.com/watch?v=mock_ubs_music',
     sociopoliticalFlag: true,
@@ -797,47 +797,33 @@ export const CINEMA_NODES: CinemaNode[] = [
 ];
 
 /**
- * DYNAMIC POLITICAL TIMELINE DATASET
- * ----------------------------------
- * To add a new political milestone to the timeline, simply append a new object element
- * to this `POLITICAL_NODES` array. The creative timeline UI automatically renders and formats
- * all array elements chronologically without needing any component code modifications!
- *
- * Example structure to add:
- * {
- *   id: 'my-new-event-2025',
- *   title: 'My New Political Milestone Title',
- *   eraYear: '2025',
- *   date: 'October 15, 2025',
- *   milestoneType: 'governance', // options: 'foundation' | 'manifesto' | 'campaign' | 'victory' | 'governance' | 'advocacy' | 'protest' | 'speech'
- *   summary: 'Detailed description of the event...',
- *   keyTakeaways: ['Key achievement 1', 'Key achievement 2'],
- *   heroQuote: 'Direct inspirational quote...',
- *   mediaUrl: '/images/politics/my-image.jpg', // or Unsplash URL / image placeholder
- *   assemblyStats: { seatsContested: 21, seatsWon: 21, role: 'Deputy Chief Minister' },
- *   crossLinks: []
- * }
+ * Political timeline — Jana Sena Party movements and AP Government (Deputy CM) programmes.
+ * Sources: The Hindu, The New Indian Express, Deccan Chronicle, Election Commission of India,
+ * AP Panchayat Raj & Rural Development Dept. press releases.
  */
 export const POLITICAL_NODES: PoliticalNode[] = [
   {
     id: 'jsp-launch-2014',
     title: 'Jana Sena Party Foundation & "Ism" Address',
+    programName: 'Jana Sena Party Launch',
+    programNameTelugu: 'జనసేన పార్టీ ఆవిర్భావం',
     eraYear: '2014',
     date: 'March 14, 2014',
     milestoneType: 'foundation',
+    origin: 'party',
     summary:
-      'Pawan Kalyan unveiled the Jana Sena Party (JSP) with a thunderous keynote at HICC, Hyderabad. Defining "Jana Senani" as a servant of the people, he articulated a non-dynastic, nation-first ideological blueprint.',
+      'Pawan Kalyan unveiled the Jana Sena Party (JSP) with a thunderous keynote at HICC (Novotel), Hyderabad. Defining "Jana Senani" as a servant of the people, he articulated a non-dynastic, nation-first ideological blueprint and chose not to contest the 2014 polls, extending support to the TDP–BJP combine.',
     keyTakeaways: [
-      'Ideological core: Social Justice, National Integrity, Zero Corruption',
+      'Seven guiding principles ("Ism"): caste-free politics, respect for all religions & languages, environment-conscious development and zero corruption',
       'Refusal to seek personal electoral office in 2014; unconditional support for state stability',
-      'Unveiling of the Jana Sena Flag: Red emblem for revolution, White for peace, Hexagram for protection',
+      'Unveiling of the Jana Sena flag and the party symbol',
     ],
     heroQuote: 'Nenu prashninchadaniki vachanu! (I have come to question and demand accountability!)',
-    mediaUrl: 'https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80',
+    mediaUrl: '/images/politics/official/jana-sena-flag.svg',
     assemblyStats: {
       seatsContested: 0,
       seatsWon: 0,
-      voteShare: 'Supported NDA Platform',
+      voteShare: 'Supported TDP–BJP',
       role: 'Founding President',
     },
     crossLinks: [
@@ -859,19 +845,21 @@ export const POLITICAL_NODES: PoliticalNode[] = [
   },
   {
     id: 'udanam-kidney-2017',
-    title: 'Udanam Nephrology Crisis Advocacy & Harvard Summit',
+    title: 'Uddanam Kidney Crisis Advocacy & Harvard Engagement',
+    programName: 'Uddanam CKD Campaign',
+    programNameTelugu: 'ఉద్దానం కిడ్నీ బాధితుల పోరాటం',
     eraYear: '2017',
-    date: 'July 2017',
-    milestoneType: 'manifesto',
+    date: 'January – February 2017',
+    milestoneType: 'advocacy',
+    origin: 'party',
     summary:
-      'Highlighting decades of silent chronic kidney disease (CKD) in the Udanam region of Srikakulam. Pawan Kalyan led a humanitarian delegation to Harvard Medical School, securing international research teams and state dialysis centers.',
+      'Pawan Kalyan brought national attention to decades of chronic kidney disease (CKD) in the Uddanam region of Srikakulam. After touring affected villages he raised the issue at the Harvard India Conference and with Harvard medical researchers, pressing the state for dialysis centres, safe drinking water and patient pensions.',
     keyTakeaways: [
-      'Established free dialysis centers & clean drinking water plants across 7 mandals',
-      'Mobilized world-renowned nephrologists from Harvard & ICMR',
-      'Secured monthly pension allocations for kidney patients from state government',
+      'Toured Uddanam villages and met CKD patients and families',
+      'Raised the crisis with Harvard medical experts during the Harvard India Conference, Feb 2017',
+      'Pressured the state government into dialysis units, RO water plants and pensions for patients',
     ],
     heroQuote: 'Politics without empathy for human suffering is mere administrative cruelty.',
-    mediaUrl: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80',
     assemblyStats: {
       role: 'Humanitarian & Policy Campaigner',
     },
@@ -888,23 +876,25 @@ export const POLITICAL_NODES: PoliticalNode[] = [
   {
     id: 'elections-2019',
     title: 'First Legislative Contest & Ideological Resilience',
+    programName: '2019 General Elections',
+    programNameTelugu: '2019 సార్వత్రిక ఎన్నికలు',
     eraYear: '2019',
-    date: 'April 2019',
-    milestoneType: 'campaign',
+    date: 'April 11, 2019',
+    milestoneType: 'election',
+    origin: 'party',
     summary:
-      'Jana Sena contested 137 Assembly seats independently, presenting an uncompromised manifesto focusing on free education, organic farming subsidies, and youth employment.',
+      'Jana Sena contested the Assembly polls in alliance with the BSP and Left parties, presenting a manifesto focused on free education, farmer support and youth employment. Pawan Kalyan contested from Gajuwaka and Bhimavaram; the party won the Razole seat.',
     keyTakeaways: [
-      'Polled over 1.7 Million votes despite formidable two-party incumbency',
-      'Demonstrated steadfast long-term commitment to democratic institution building',
-      'Won Gajuwaka/Razole representation, establishing JSP as the third force',
+      'Polled roughly 5.5% of the state vote in its first electoral contest',
+      'Won Razole Assembly constituency — JSP’s first seat in the Legislature',
+      'Demonstrated long-term commitment to institution building despite the setback',
     ],
     heroQuote: 'Defeat in an election is temporary; surrender of principles is permanent.',
-    mediaUrl: 'https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1200&q=80',
     assemblyStats: {
       seatsContested: 137,
       seatsWon: 1,
-      voteShare: '6.8% State Vote Share',
-      role: 'Opposition Leader',
+      voteShare: '≈5.5%',
+      role: 'Party President',
     },
     crossLinks: [
       {
@@ -917,20 +907,140 @@ export const POLITICAL_NODES: PoliticalNode[] = [
     ],
   },
   {
-    id: 'varahi-yatra-2023',
-    title: 'Historic Varahi Yatra & Statewide Grassroots Awakening',
-    eraYear: '2023',
-    date: 'June - October 2023',
-    milestoneType: 'campaign',
+    id: 'mana-nudi-mana-nadi-2020',
+    title: 'Mana Nudi – Mana Nadi: Save Our Language, Save Our Rivers',
+    programName: 'Mana Nudi – Mana Nadi',
+    programNameTelugu: 'మన నుడి – మన నది',
+    eraYear: '2020',
+    date: 'March 14, 2020',
+    milestoneType: 'advocacy',
+    origin: 'party',
     summary:
-      'Mounting the customized campaign vehicle "Varahi", Pawan Kalyan traversed thousands of kilometers through Andhra Pradesh, conducting massive public rallies and exposing governance failures.',
+      'Launched on the Jana Sena foundation day at Rajahmundry on the banks of the Godavari, "Mana Nudi – Mana Nadi" (Our Language – Our River) is a cultural and environmental movement to protect the Telugu mother tongue and conserve rivers from pollution.',
     keyTakeaways: [
-      'Addressed over 3 Million citizens across Godavari, North Andhra, and Rayalaseema',
-      'Exposed sand mafia, land encroachment, and police intimidation',
-      'Built grassroots cadre networks in every village and ward',
+      'Performed Godavari Harathi at Dowleswaram and distributed "Pedda Bala Siksha" Telugu primers to children',
+      'Campaign anthem composed by S. Thaman with lyrics by Ramajogayya Sastry',
+      'Backed by "Waterman of India" Rajendra Singh and environmental activists',
+    ],
+    heroQuote: 'A people who forget their mother tongue lose their roots; a people who poison their rivers lose their future.',
+    assemblyStats: {
+      role: 'Language & River Conservation Movement',
+    },
+    crossLinks: [
+      {
+        id: 'cl-p9',
+        targetDomain: 'philosophy',
+        targetNodeId: 'sri-sri-mahaprasthanam',
+        label: 'Telugu Literary Pride',
+        contextSnippet: 'Rooted in PK’s reverence for Telugu poets and literature.',
+      },
+      {
+        id: 'cl-p10',
+        targetDomain: 'philosophy',
+        targetNodeId: 'agrarian-natural-farming',
+        label: 'Ecological Ethos',
+        contextSnippet: 'River conservation mirrors his natural-farming & environment beliefs.',
+      },
+    ],
+  },
+  {
+    id: 'shramadanam-2021',
+    title: 'Shramadanam: Citizens Repair the Roads',
+    programName: 'Shramadanam',
+    programNameTelugu: 'శ్రమదానం',
+    eraYear: '2021',
+    date: 'October 2, 2021',
+    milestoneType: 'protest',
+    origin: 'party',
+    summary:
+      'After a four-week deadline to the state government on crumbling roads went unanswered, Jana Sena launched statewide "Shramadanam" on Gandhi Jayanti. Denied permission at the Dowleswaram barrage, Pawan Kalyan personally filled potholes on the Hukumpeta–Balajipeta road in Rajamahendravaram.',
+    keyTakeaways: [
+      'Statewide voluntary-labour protest on the condition of AP roads',
+      'Authorities rushed overnight patchwork on the Dowleswaram barrage ahead of the protest',
+      'Re-established Jana Sena as an on-ground opposition voice',
+    ],
+    heroQuote: 'If the government will not fix the roads, the people will — and the people will remember.',
+    assemblyStats: {
+      role: 'Opposition Mobilisation',
+    },
+    crossLinks: [],
+  },
+  {
+    id: 'koulu-rythu-bharosa-2022',
+    title: 'Koulu Rythu Bharosa Yatra for Tenant-Farmer Families',
+    programName: 'Koulu Rythu Bharosa Yatra',
+    programNameTelugu: 'కౌలు రైతు భరోసా యాత్ర',
+    eraYear: '2022',
+    date: 'April 12, 2022',
+    milestoneType: 'advocacy',
+    origin: 'party',
+    summary:
+      'Starting from Kothacheruvu in Anantapur district, Pawan Kalyan visited families of tenant farmers who died by suicide and handed over ₹1 lakh each from his personal contribution and the party, later extending the yatra to Prakasam, Kadapa, Guntur and the Godavari districts.',
+    keyTakeaways: [
+      '₹1 lakh assistance to each bereaved tenant-farmer family',
+      'Personal commitment of ₹5 crore by Pawan Kalyan towards the relief effort',
+      'Highlighted lack of crop-cultivator rights (CCRC) and insurance for tenant farmers',
+    ],
+    heroQuote: 'The farmer who feeds the state should never have to die in debt.',
+    assemblyStats: {
+      role: 'Farmer Relief Campaign',
+    },
+    crossLinks: [
+      {
+        id: 'cl-p11',
+        targetDomain: 'cinema',
+        targetNodeId: 'film-2017-katamarayudu',
+        label: 'Agrarian Hero',
+        contextSnippet: 'The rural, farmer-first values of Katamarayudu lived out in real life.',
+      },
+      {
+        id: 'cl-p12',
+        targetDomain: 'philosophy',
+        targetNodeId: 'agrarian-natural-farming',
+        label: 'Farmer First',
+        contextSnippet: 'His own natural-farming practice informs his farmer advocacy.',
+      },
+    ],
+  },
+  {
+    id: 'jana-vani-2022',
+    title: 'Jana Vani: The Voice of the People',
+    programName: 'Jana Vani',
+    programNameTelugu: 'జనవాణి',
+    eraYear: '2022',
+    date: 'July 3, 2022',
+    milestoneType: 'advocacy',
+    origin: 'party',
+    summary:
+      'A public grievance programme begun in Vijayawada where Pawan Kalyan personally received petitions from citizens ignored by official channels. Sessions followed in Bhimavaram, Tirupati, Visakhapatnam and other cities, with a team of retired officials forwarding cases to departments.',
+    keyTakeaways: [
+      'Thousands of petitions received directly from citizens',
+      'Retired bureaucrats tracked each grievance with the relevant department',
+      'Held in multiple cities to reach citizens across all regions',
+    ],
+    heroQuote: 'Every petition is a person who has lost faith in the system — our job is to restore it.',
+    assemblyStats: {
+      role: 'Grievance Redressal Drive',
+    },
+    crossLinks: [],
+  },
+  {
+    id: 'varahi-yatra-2023',
+    title: 'Varahi Vijaya Yatra & Statewide Grassroots Awakening',
+    programName: 'Varahi Vijaya Yatra',
+    programNameTelugu: 'వారాహి విజయ యాత్ర',
+    eraYear: '2023',
+    date: 'June 14, 2023 onwards',
+    milestoneType: 'campaign',
+    origin: 'party',
+    summary:
+      'Mounting the campaign vehicle "Varahi", Pawan Kalyan began the Varahi Vijaya Yatra from Annavaram/Kathipudi and traversed the Godavari districts, Krishna and North Andhra, holding massive public meetings on governance failures.',
+    keyTakeaways: [
+      'Multi-phase yatra across Godavari, Krishna and Uttarandhra districts',
+      'Spotlighted sand mining, land encroachment and missing-women cases',
+      'Built booth-level cadre networks ahead of 2024',
     ],
     heroQuote: 'Varahi is not just a vehicle; it is the chariot of public liberation.',
-    mediaUrl: 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=80',
     assemblyStats: {
       role: 'Mass Yatra Leader',
     },
@@ -945,25 +1055,73 @@ export const POLITICAL_NODES: PoliticalNode[] = [
     ],
   },
   {
+    id: 'tdp-jsp-alliance-2023',
+    title: 'TDP–Jana Sena Alliance Announced at Rajahmundry',
+    programName: 'TDP–JSP–BJP Alliance',
+    programNameTelugu: 'కూటమి ప్రకటన',
+    eraYear: '2023',
+    date: 'September 14, 2023',
+    milestoneType: 'alliance',
+    origin: 'party',
+    summary:
+      'After meeting N. Chandrababu Naidu at Rajahmundry Central Prison, Pawan Kalyan announced that Jana Sena and the TDP would contest 2024 together, and worked to bring the BJP into the fold — forming the NDA "Kutami" that later swept the state.',
+    keyTakeaways: [
+      'Declared alongside Nara Lokesh and Nandamuri Balakrishna',
+      'Pawan Kalyan prioritised “not splitting the anti-incumbency vote”',
+      'BJP formally joined the alliance in March 2024',
+    ],
+    heroQuote: 'This alliance is not for seats — it is for the future of Andhra Pradesh.',
+    assemblyStats: {
+      role: 'Alliance Architect',
+    },
+    crossLinks: [],
+  },
+  {
+    id: 'okka-chance-2024',
+    title: '"Okka Chance" — The 2024 Campaign Appeal',
+    programName: 'Okka Chance Appeal',
+    programNameTelugu: 'ఒక్క ఛాన్స్ ఇస్తే',
+    eraYear: '2024',
+    date: 'March – May 2024',
+    milestoneType: 'campaign',
+    origin: 'party',
+    summary:
+      'Through the 2024 campaign Pawan Kalyan asked the people for "one chance" to prove what transparent, accountable governance looks like — contesting just 21 Assembly and 2 Lok Sabha seats to strengthen the alliance, and himself fighting from Pithapuram.',
+    keyTakeaways: [
+      'Accepted only 21 Assembly + 2 Lok Sabha seats in the interest of the alliance',
+      'Pithapuram campaign drew statewide attention and celebrity support',
+      'Message: give one chance and judge by work, not words',
+    ],
+    heroQuote: 'Okka chance isthe, maarpu emito chupistha! (Give me one chance and I will show you what change means!)',
+    assemblyStats: {
+      seatsContested: 21,
+      constituency: 'Pithapuram',
+      role: 'JSP President & Candidate',
+    },
+    crossLinks: [],
+  },
+  {
     id: 'landslide-victory-2024',
-    title: 'Historic 100% Assembly Strike Rate & 2024 Landslide Victory',
+    title: 'Historic 100% Strike Rate & 2024 Landslide Victory',
+    programName: '2024 Election Result',
+    programNameTelugu: '100% విజయం',
     eraYear: '2024',
     date: 'June 4, 2024',
     milestoneType: 'victory',
+    origin: 'party',
     summary:
-      'In a legendary electoral triumph, Jana Sena contested 21 Assembly seats and won ALL 21 SEATS (100% Strike Rate), alongside winning 2 out of 2 Lok Sabha seats.',
+      'In a legendary electoral triumph, Jana Sena contested 21 Assembly seats and won ALL 21 (100% strike rate), alongside winning both Lok Sabha seats it contested.',
     keyTakeaways: [
-      '100% Victory Rate: 21/21 Assembly & 2/2 Lok Sabha seats',
-      'Pawan Kalyan won Pithapuram Assembly constituency with a massive 70,000+ vote margin',
-      'Architected the tripartite NDA-TDP-JSP alliance that swept 164/175 seats in Andhra Pradesh',
+      '100% victory rate: 21/21 Assembly & 2/2 Lok Sabha seats',
+      'Pawan Kalyan won Pithapuram with a margin of over 70,000 votes',
+      'The TDP–JSP–BJP alliance swept 164 of 175 Assembly seats',
     ],
     heroQuote: 'When public resolve unites, autocratic power crumbles without a trace.',
-    mediaUrl: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80',
     assemblyStats: {
       seatsContested: 21,
       seatsWon: 21,
-      voteShare: '100% Contested Seat Win Rate',
-      role: 'Deputy Chief Minister',
+      voteShare: '100% Strike Rate',
+      role: 'MLA, Pithapuram',
       constituency: 'Pithapuram',
     },
     crossLinks: [
@@ -985,19 +1143,21 @@ export const POLITICAL_NODES: PoliticalNode[] = [
   },
   {
     id: 'deputy-cm-2024',
-    title: 'Deputy Chief Minister of Andhra Pradesh & Cabinet Mandate',
-    eraYear: '2024 - Present',
+    title: 'Deputy Chief Minister of Andhra Pradesh',
+    programName: 'Oath as Deputy CM',
+    programNameTelugu: 'ఉప ముఖ్యమంత్రిగా ప్రమాణం',
+    eraYear: '2024',
     date: 'June 12, 2024',
-    milestoneType: 'governance',
+    milestoneType: 'appointment',
+    origin: 'government',
     summary:
-      'Sworn in as Deputy Chief Minister of Andhra Pradesh holding vital portfolios: Panchayati Raj, Rural Development, Environment, Forests, and Science & Technology.',
+      'Sworn in as Deputy Chief Minister of Andhra Pradesh, holding Panchayat Raj & Rural Development, Rural Water Supply, Environment, Forests, and Science & Technology.',
     keyTakeaways: [
-      'Initiated Grama Sabha revival across 13,000+ villages on a single day (World Record)',
-      'Spearheaded massive afforestation & eco-restoration in Seshachalam forest ranges',
-      'Re-engineered rural water grid infrastructure & local governance funds',
+      'Portfolios: Panchayat Raj, Rural Development, RWS, Environment, Forests, Science & Technology',
+      'Took oath at Kesarapalli, Gannavaram in the presence of PM Narendra Modi',
+      'Pledged to take governance to the last village',
     ],
     heroQuote: 'Governance is not about ruling people; it is about serving the last citizen in the remote village.',
-    mediaUrl: 'https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1200&q=80',
     assemblyStats: {
       role: 'Deputy Chief Minister',
       constituency: 'Pithapuram',
@@ -1011,6 +1171,124 @@ export const POLITICAL_NODES: PoliticalNode[] = [
         contextSnippet: 'Mass cinema police authority translated into executive administrative governance.',
       },
     ],
+  },
+  {
+    id: 'grama-sabhas-2024',
+    title: 'Record 13,326 Grama Sabhas in a Single Day',
+    programName: 'Statewide Grama Sabhas',
+    programNameTelugu: 'గ్రామ సభలు',
+    eraYear: '2024',
+    date: 'August 23, 2024',
+    milestoneType: 'governance',
+    origin: 'government',
+    summary:
+      'As Panchayat Raj Minister, Pawan Kalyan revived village self-governance by holding Grama Sabhas simultaneously in all 13,326 gram panchayats of Andhra Pradesh — a world-record level of public participation — where villagers themselves approved development works.',
+    keyTakeaways: [
+      'Grama Sabhas in all 13,326 panchayats on one day',
+      'Villagers approved works worth about ₹4,500 crore under MGNREGS',
+      'Targeted roughly 9 crore person-days of rural employment',
+    ],
+    heroQuote: 'The Grama Sabha is the true parliament of the village.',
+    assemblyStats: {
+      role: 'Panchayat Raj Minister',
+    },
+    crossLinks: [],
+  },
+  {
+    id: 'palle-panduga-2024',
+    title: 'Palle Panduga: The Village Festival of Development',
+    programName: 'Palle Panduga',
+    programNameTelugu: 'పల్లె పండుగ',
+    eraYear: '2024',
+    date: 'October 14, 2024',
+    milestoneType: 'initiative',
+    origin: 'government',
+    summary:
+      'A flagship Panchayat Raj programme launched by Deputy CM Pawan Kalyan to transform rural infrastructure. Around 30,000 works — CC roads, BT roads, farm ponds and Mini Gokulams (cattle sheds) — were grounded across the state, followed by Palle Panduga 2.0.',
+    keyTakeaways: [
+      '~30,000 works grounded statewide in the first phase',
+      'CC/BT roads, farm ponds and Mini Gokulams for dairy farmers',
+      'Citizen Knowledge Boards in every panchayat listing works & budgets for transparency',
+    ],
+    heroQuote: 'When the village celebrates development, the state celebrates progress.',
+    assemblyStats: {
+      role: 'Deputy CM · Panchayat Raj',
+    },
+    crossLinks: [
+      {
+        id: 'cl-p13',
+        targetDomain: 'philosophy',
+        targetNodeId: 'agrarian-natural-farming',
+        label: 'Rural First',
+        contextSnippet: 'Farm ponds & Mini Gokulams reflect his agrarian and desi-cow ethos.',
+      },
+    ],
+  },
+  {
+    id: 'adavi-thalli-bata-2025',
+    title: 'Adavi Thalli Bata: Roads to Tribal Hamlets',
+    programName: 'Adavi Thalli Bata',
+    programNameTelugu: 'అడవి తల్లి బాట',
+    eraYear: '2025',
+    date: 'April 7, 2025',
+    milestoneType: 'initiative',
+    origin: 'government',
+    summary:
+      'Launched at Pedapadu in Alluri Sitarama Raju district, Adavi Thalli Bata connects remote tribal habitations with all-weather roads so that patients and pregnant women no longer have to be carried on "dolis" through forests.',
+    keyTakeaways: [
+      'Phase 1 outlay of about ₹1,005 crore for tribal-area roads',
+      'Ends dependence on dolis for healthcare access in hill hamlets',
+      'Expanded as Adavi Thalli Bata 2.0 with ~₹2,052 crore for ~1,976 km of roads and 45 bridges',
+    ],
+    heroQuote: 'No mother in the forest should have to be carried on a doli to reach a hospital.',
+    assemblyStats: {
+      role: 'Deputy CM · Rural Development',
+    },
+    crossLinks: [],
+  },
+  {
+    id: 'kumki-elephants-2025',
+    title: 'Kumki Elephants to End Human–Elephant Conflict',
+    programName: 'Kumki Elephants',
+    programNameTelugu: 'కుంకీ ఏనుగులు',
+    eraYear: '2025',
+    date: 'May 21, 2025',
+    milestoneType: 'initiative',
+    origin: 'government',
+    summary:
+      'As Forest Minister, Pawan Kalyan secured trained Kumki elephants from Karnataka — handed over by CM Siddaramaiah at Vidhana Soudha, Bengaluru — to safely drive wild herds away from villages in Chittoor and Parvathipuram Manyam.',
+    keyTakeaways: [
+      'Outcome of an inter-state agreement between the AP and Karnataka forest departments',
+      'Protects crops and lives in elephant-conflict villages',
+      'Strengthened AP Forest Department’s wildlife management capacity',
+    ],
+    heroQuote: 'Protecting forests means protecting both the farmer and the elephant.',
+    assemblyStats: {
+      role: 'Deputy CM · Forests',
+    },
+    crossLinks: [],
+  },
+  {
+    id: 'mana-ooru-maata-manti-2025',
+    title: 'Mana Ooru – Maata Manti: The Deputy CM in Your Village',
+    programName: 'Mana Ooru – Maata Manti',
+    programNameTelugu: 'మన ఊరు – మాట మంతి',
+    eraYear: '2025',
+    date: 'May 22, 2025',
+    milestoneType: 'initiative',
+    origin: 'government',
+    summary:
+      'A direct-outreach programme where villagers gather at a local cinema hall and speak live with the Deputy CM via video link from his Mangalagiri camp office. The first session connected Ravivalasa village (Tekkali, Srikakulam), where ₹15 crore was sanctioned for development.',
+    keyTakeaways: [
+      'Live video interaction between villagers and the Deputy CM',
+      '₹15 crore sanctioned for Ravivalasa: CC roads, drains, community hall, pond desilting',
+      'Focus on community participation, cleanliness and protecting village assets',
+    ],
+    heroQuote: 'Development is not something the government gives; it is something the village builds together.',
+    assemblyStats: {
+      role: 'Deputy CM · Panchayat Raj',
+    },
+    crossLinks: [],
   },
 ];
 
