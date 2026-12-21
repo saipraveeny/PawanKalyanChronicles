@@ -18,14 +18,11 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-[#060607]/85 backdrop-blur-2xl border-b border-white/[0.08] py-3.5 px-4 sm:px-12 lg:px-16 transition-all">
+    <nav className="sticky top-0 z-50 w-full bg-[#060607]/90 backdrop-blur-md border-b border-white/[0.08] py-3.5 px-4 sm:px-12 lg:px-16 transition-all">
       <div className="w-full flex items-center justify-between gap-4">
         {/* Brand Logo Link */}
         <Link href="/" className="flex items-center space-x-3 group flex-shrink-0">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E50914] opacity-60" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#E50914] shadow-[0_0_12px_#E50914]" />
-          </span>
+          <span className="inline-flex rounded-full h-2.5 w-2.5 bg-[#E50914] shadow-[0_0_10px_#E50914]" />
           <span className="font-heading text-lg sm:text-2xl tracking-[0.14em] text-white group-hover:text-[#E50914] transition-colors">
             PK CHRONICLES
           </span>

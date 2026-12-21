@@ -516,6 +516,8 @@ export const CinemaTab: React.FC<CinemaTabProps> = ({
                   <img
                     src={film.coverImage}
                     alt={film.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700 ease-out filter contrast-[1.08]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent opacity-85 group-hover:opacity-90 transition-opacity" />

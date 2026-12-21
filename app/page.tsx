@@ -2,18 +2,36 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import { DomainTab } from '@/lib/types';
 import { HeroFrame } from '@/components/HeroFrame';
-import { HarmonizedCareerSpline } from '@/components/charts/HarmonizedCareerSpline';
 import { TributeStudio } from '@/components/remotion/TributeStudio';
 import { CinemaTab } from '@/components/tabs/CinemaTab';
-import { PoliticsTab } from '@/components/tabs/PoliticsTab';
-import { PhilosophyTab } from '@/components/tabs/PhilosophyTab';
-import { AwardsTab } from '@/components/tabs/AwardsTab';
-import { MediaModal } from '@/components/MediaModal';
 import { ScrollReveal, SpotlightCard } from '@/components/MotionPrimitives';
 import { Film, Flag, BookOpen, Trophy, ChevronUp, ArrowUpRight } from 'lucide-react';
+
+// Lazy-load heavy non-initial components (Highcharts, secondary tabs, modal)
+const HarmonizedCareerSpline = dynamic(
+  () => import('@/components/charts/HarmonizedCareerSpline').then((m) => m.HarmonizedCareerSpline),
+  { ssr: false }
+);
+const PoliticsTab = dynamic(
+  () => import('@/components/tabs/PoliticsTab').then((m) => m.PoliticsTab),
+  { ssr: false }
+);
+const PhilosophyTab = dynamic(
+  () => import('@/components/tabs/PhilosophyTab').then((m) => m.PhilosophyTab),
+  { ssr: false }
+);
+const AwardsTab = dynamic(
+  () => import('@/components/tabs/AwardsTab').then((m) => m.AwardsTab),
+  { ssr: false }
+);
+const MediaModal = dynamic(
+  () => import('@/components/MediaModal').then((m) => m.MediaModal),
+  { ssr: false }
+);
 
 const HUB_CARDS = [
   {
@@ -130,7 +148,7 @@ export default function Home() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden bg-[#0B0B0D] border-y border-white/10"
             >
               <div className="w-full px-4 sm:px-12 py-8">
@@ -148,7 +166,7 @@ export default function Home() {
           <TributeStudio onSelectNode={handleSelectNode} />
         </div>
 
-        {/* 4. Dedicated Exploration Hubs (Cinematic Visual Editorial Cards) */}
+        {/* 4. Dedicated Exploration Hubs */}
         <section className="w-full px-4 sm:px-12 lg:px-16 py-14">
           <ScrollReveal className="text-center mb-12">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-[#E50914] mb-2">
@@ -164,16 +182,16 @@ export default function Home() {
             {HUB_CARDS.map((card, i) => {
               const Icon = card.icon;
               return (
-                <ScrollReveal key={card.href} delay={i * 0.08}>
+                <ScrollReveal key={card.href} delay={i * 0.06}>
                   <Link href={card.href} className="block h-full">
                     <SpotlightCard
                       spotlightColor={card.accent}
-                      whileHover={{ y: -8 }}
-                      transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                      className={`group h-[380px] rounded-[28px] border bg-[#0E0E11] flex flex-col justify-end p-6 transition-all duration-500 ${
+                      whileHover={{ y: -6 }}
+                      transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+                      className={`group h-[380px] rounded-[28px] border bg-[#0E0E11] flex flex-col justify-end p-6 transition-all duration-300 ${
                         card.isGold
-                          ? 'border-white/10 hover:border-amber-400/60 hover:shadow-[0_24px_60px_rgba(245,158,11,0.22)]'
-                          : 'border-white/10 hover:border-[#E50914]/70 hover:shadow-[0_24px_60px_rgba(229,9,20,0.22)]'
+                          ? 'border-white/10 hover:border-amber-400/60 hover:shadow-[0_20px_50px_rgba(245,158,11,0.2)]'
+                          : 'border-white/10 hover:border-[#E50914]/70 hover:shadow-[0_20px_50px_rgba(229,9,20,0.2)]'
                       }`}
                     >
                       {/* Full-bleed Background Image */}
@@ -181,7 +199,9 @@ export default function Home() {
                         <img
                           src={card.image}
                           alt={card.title}
-                          className="w-full h-full object-cover object-top opacity-50 group-hover:opacity-70 group-hover:scale-110 transition-all duration-700 ease-out filter contrast-[1.08]"
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover object-top opacity-55 group-hover:opacity-75 group-hover:scale-105 transition-all duration-500 ease-out"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#060607] via-[#060607]/75 to-transparent" />
                       </div>
@@ -189,7 +209,7 @@ export default function Home() {
                       {/* Top Icon & Arrow */}
                       <div className="absolute top-5 left-5 right-5 z-20 flex items-center justify-between">
                         <div
-                          className={`w-11 h-11 rounded-2xl backdrop-blur-xl border flex items-center justify-center transition-all duration-300 group-hover:scale-110 ${
+                          className={`w-11 h-11 rounded-2xl border flex items-center justify-center transition-transform duration-300 group-hover:scale-110 ${
                             card.isGold
                               ? 'bg-amber-400/15 border-amber-400/40 text-amber-400'
                               : 'bg-[#E50914]/15 border-[#E50914]/40 text-[#E50914]'
@@ -197,8 +217,8 @@ export default function Home() {
                         >
                           <Icon className="w-5 h-5" />
                         </div>
-                        <div className="w-9 h-9 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-all duration-300">
-                          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        <div className="w-9 h-9 rounded-full bg-black/55 border border-white/15 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-all duration-300">
+                          <ArrowUpRight className="w-4 h-4" />
                         </div>
                       </div>
 
@@ -226,8 +246,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 5. Sticky Glass Domain Switcher with Spring Layout Pill */}
-        <div className="sticky top-0 z-40 w-full bg-[#060607]/85 backdrop-blur-2xl border-y border-white/[0.08] py-3.5 px-4 sm:px-12 lg:px-16">
+        {/* 5. Sticky Glass Domain Switcher */}
+        <div className="sticky top-0 z-40 w-full bg-[#060607]/90 backdrop-blur-md border-y border-white/[0.08] py-3.5 px-4 sm:px-12 lg:px-16">
           <div className="w-full flex items-center justify-center md:justify-between">
             <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] w-full md:w-auto overflow-x-auto hide-scrollbar">
               {STICKY_TABS.map((tab) => {
@@ -253,8 +273,8 @@ export default function Home() {
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                         className={`absolute inset-0 rounded-full -z-10 ${
                           isAwards
-                            ? 'bg-gradient-to-r from-amber-400 to-amber-500 shadow-[0_0_24px_rgba(245,158,11,0.5)]'
-                            : 'bg-gradient-to-r from-[#E50914] to-[#C80711] shadow-[0_0_24px_rgba(229,9,20,0.45)]'
+                            ? 'bg-gradient-to-r from-amber-400 to-amber-500 shadow-[0_0_20px_rgba(245,158,11,0.45)]'
+                            : 'bg-gradient-to-r from-[#E50914] to-[#C80711] shadow-[0_0_20px_rgba(229,9,20,0.45)]'
                         }`}
                       />
                     )}
@@ -273,10 +293,10 @@ export default function Home() {
             {activeTab === 'cinema' && (
               <motion.div
                 key="cinema-view"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
               >
                 <CinemaTab
                   onSelectNode={handleSelectNode}
@@ -289,10 +309,10 @@ export default function Home() {
             {activeTab === 'politics' && (
               <motion.div
                 key="politics-view"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
               >
                 <PoliticsTab
                   onSelectNode={handleSelectNode}
@@ -304,10 +324,10 @@ export default function Home() {
             {activeTab === 'philosophy' && (
               <motion.div
                 key="philosophy-view"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
               >
                 <PhilosophyTab
                   onSelectNode={handleSelectNode}
@@ -319,10 +339,10 @@ export default function Home() {
             {activeTab === 'awards' && (
               <motion.div
                 key="awards-view"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
               >
                 <AwardsTab />
               </motion.div>
@@ -332,20 +352,22 @@ export default function Home() {
       </div>
 
       {/* 7. Official YouTube Media Modal */}
-      <MediaModal
-        isOpen={modalState.isOpen}
-        onClose={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
-        title={modalState.title}
-        url={modalState.url}
-        type={modalState.type}
-      />
+      {modalState.isOpen && (
+        <MediaModal
+          isOpen={modalState.isOpen}
+          onClose={() => setModalState((prev) => ({ ...prev, isOpen: false }))}
+          title={modalState.title}
+          url={modalState.url}
+          type={modalState.type}
+        />
+      )}
 
       {/* 8. Footer */}
       <footer className="border-t border-white/10 bg-[#040405] py-14 px-6 sm:px-12 lg:px-16 mt-12">
         <div className="w-full flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <div className="flex items-center space-x-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#E50914] shadow-[0_0_10px_#E50914]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#E50914]" />
               <span className="font-heading text-2xl tracking-[0.14em] text-white">
                 PK CHRONICLES
               </span>
