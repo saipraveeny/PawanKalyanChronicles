@@ -1,11 +1,12 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { DomainTab } from '@/lib/types';
-import { Film, Flag, BookOpen, Trophy } from 'lucide-react';
+import { Film, Flag, BookOpen, Trophy, ArrowRight, BarChart3, ChevronDown } from 'lucide-react';
+import { MagneticButton, SpotlightCard } from '@/components/MotionPrimitives';
 
 interface HeroFrameProps {
   activeTab?: DomainTab;
@@ -15,73 +16,101 @@ interface HeroFrameProps {
 }
 
 const tabs = [
-  { id: 'cinema', label: 'Cinema', href: '/cinema', subtitle: '30 Films · 1996–2026', icon: '🎬' },
-  { id: 'politics', label: 'Politics', href: '/politics', subtitle: 'Jana Sena · 2014–Present', icon: '🚩' },
-  { id: 'philosophy', label: 'Philosophy', href: '/philosophy', subtitle: 'Roots & Ideology', icon: '📖' },
-  { id: 'awards', label: 'Awards', href: '/awards', subtitle: 'Honours & Recognition', icon: '🏆' },
+  { id: 'cinema', label: 'Cinema', href: '/cinema', subtitle: '31 Films · 1996–2026', icon: Film, accent: 'rgba(229,9,20,0.25)' },
+  { id: 'politics', label: 'Politics', href: '/politics', subtitle: 'Jana Sena · 2014–Present', icon: Flag, accent: 'rgba(229,9,20,0.25)' },
+  { id: 'philosophy', label: 'Philosophy', href: '/philosophy', subtitle: 'Roots & Ideology', icon: BookOpen, accent: 'rgba(229,9,20,0.25)' },
+  { id: 'awards', label: 'Awards', href: '/awards', subtitle: 'Honours & Recognition', icon: Trophy, accent: 'rgba(245,158,11,0.25)' },
 ];
 
 export const HeroFrame: React.FC<HeroFrameProps> = ({
-  activeTab = 'cinema',
   onToggleAnalytics,
   isAnalyticsOpen,
 }) => {
   const router = useRouter();
+  const heroRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.14]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
   return (
-    <header className="relative w-full h-screen min-h-[700px] flex flex-col justify-between overflow-hidden bg-[#0A0A0A] text-white select-none">
-      {/* Background Hero Image & Dark Gradient Overlays */}
-      <div className="absolute inset-0 z-0">
+    <header
+      ref={heroRef}
+      className="relative w-full h-screen min-h-[720px] flex flex-col justify-between overflow-hidden bg-[#060607] text-white select-none"
+    >
+      {/* Parallax Background Hero Image & Multi-Layer Cinematic Vignette */}
+      <motion.div
+        style={{ y: bgY, scale: bgScale }}
+        className="absolute inset-0 z-0 will-change-transform"
+      >
         <img
           src="/hero-bg.jpg"
           alt="Pawan Kalyan"
-          className="w-full h-full object-cover object-[70%_top] opacity-90 filter contrast-[1.08] saturate-[1.05]"
+          className="w-full h-full object-cover object-[70%_top] opacity-90 filter contrast-[1.08] saturate-[1.08]"
         />
-        
-        {/* Left deep dark vignette overlay for typography legibility */}
+
+        {/* Deep left editorial gradient for crisp typography */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to right, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.85) 40%, rgba(10,10,10,0.4) 65%, transparent 85%)',
+              'linear-gradient(100deg, rgba(6,6,7,0.97) 0%, rgba(6,6,7,0.82) 38%, rgba(6,6,7,0.32) 66%, rgba(6,6,7,0.12) 100%)',
           }}
         />
 
-        {/* Top gradient for nav bar */}
+        {/* Top gradient for header */}
         <div
-          className="absolute top-0 left-0 right-0 h-32"
+          className="absolute top-0 left-0 right-0 h-36"
           style={{
-            background: 'linear-gradient(to bottom, rgba(10,10,10,0.9) 0%, transparent 100%)',
+            background: 'linear-gradient(to bottom, rgba(6,6,7,0.92) 0%, transparent 100%)',
           }}
         />
 
-        {/* Bottom smooth gradient blend into page seamlessly with NO white gap */}
+        {/* Seamless bottom blend */}
         <div
-          className="absolute bottom-0 left-0 right-0 h-44"
+          className="absolute bottom-0 left-0 right-0 h-52"
           style={{
-            background: 'linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,0.7) 60%, transparent 100%)',
+            background: 'linear-gradient(to top, rgba(6,6,7,1) 0%, rgba(6,6,7,0.72) 55%, transparent 100%)',
           }}
         />
 
-        {/* Red subtle ambient light glow */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#E50914]/15 rounded-full filter blur-[120px] pointer-events-none" />
-      </div>
+        {/* Ambient breathing crimson rim light */}
+        <motion.div
+          animate={{ opacity: [0.14, 0.24, 0.14], scale: [1, 1.08, 1] }}
+          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-1/4 left-[18%] w-[460px] h-[460px] bg-[#E50914] rounded-full filter blur-[150px] pointer-events-none"
+        />
+      </motion.div>
 
-      {/* Top Header Navigation Bar */}
-      <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 py-6 flex items-center justify-between">
+      {/* Top Navigation Bar */}
+      <motion.div
+        initial={{ opacity: 0, y: -16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-20 w-full px-6 sm:px-12 lg:px-16 py-6 flex items-center justify-between"
+      >
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-3 h-3 rounded-full bg-[#E50914] shadow-[0_0_12px_#E50914] group-hover:scale-125 transition-transform" />
-          <span className="font-heading text-xl sm:text-2xl tracking-widest text-white group-hover:text-[#E50914] transition-colors">
+          <span className="relative flex h-3 w-3">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E50914] opacity-60" />
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-[#E50914] shadow-[0_0_14px_#E50914]" />
+          </span>
+          <span className="font-heading text-xl sm:text-2xl tracking-[0.14em] text-white group-hover:text-[#E50914] transition-colors">
             PK CHRONICLES
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-2 bg-black/40 backdrop-blur-xl border border-white/10 rounded-full px-2.5 py-1.5">
           {tabs.map((tab) => (
             <Link
               key={tab.id}
               href={tab.href}
-              className="text-sm font-semibold tracking-wide text-gray-300 hover:text-[#E50914] transition-colors"
+              className="px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-neutral-300 hover:text-white hover:bg-white/10 transition-all"
             >
               {tab.label}
             </Link>
@@ -89,94 +118,147 @@ export const HeroFrame: React.FC<HeroFrameProps> = ({
           {onToggleAnalytics && (
             <button
               onClick={onToggleAnalytics}
-              className="text-sm font-semibold px-4 py-2 rounded-full border border-red-600/40 bg-red-600/10 text-white hover:bg-[#E50914] transition-all"
+              className={`ml-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full border transition-all ${
+                isAnalyticsOpen
+                  ? 'bg-[#E50914] border-[#E50914] text-white shadow-[0_0_20px_rgba(229,9,20,0.5)]'
+                  : 'border-[#E50914]/50 bg-[#E50914]/15 text-white hover:bg-[#E50914]'
+              }`}
             >
-              {isAnalyticsOpen ? 'Hide Analytics' : 'Career Analytics'}
+              <BarChart3 className="w-3.5 h-3.5" />
+              <span>{isAnalyticsOpen ? 'Hide Analytics' : 'Career Analytics'}</span>
             </button>
           )}
         </nav>
-      </div>
+      </motion.div>
 
-      {/* Hero Content Center Left */}
-      <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 my-auto max-w-4xl">
+      {/* Hero Center-Left Editorial Block */}
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="relative z-10 w-full px-6 sm:px-12 lg:px-16 my-auto max-w-4xl"
+      >
+        {/* Eyebrow Pill */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 text-neutral-200 text-[11px] font-bold uppercase tracking-[0.2em] mb-6"
         >
-          {/* Accent Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E50914]/20 border border-[#E50914]/40 text-[#FF0033] text-xs font-bold uppercase tracking-widest mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E50914] animate-pulse" />
-            CINEMA · POLITICS · PHILOSOPHY · HONOURS
-          </div>
-
-          {/* Hero Main Title */}
-          <h1 className="font-heading text-6xl sm:text-8xl lg:text-9xl tracking-tight text-white leading-[0.9] drop-shadow-2xl">
-            PAWAN
-            <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-gray-400">
-              KALYAN
-            </span>
-          </h1>
-
-          {/* Subtitle */}
-          <p className="mt-6 text-base sm:text-xl text-gray-300 max-w-xl leading-relaxed font-normal">
-            Three decades of cinematic revolution. A formidable people&apos;s movement.
-            And the core philosophy that defines his legacy.
-          </p>
-
-          {/* CTAs with Direct Page Redirection */}
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <button
-              onClick={() => router.push('/cinema')}
-              className="px-8 py-4 bg-[#E50914] hover:bg-[#DC2626] text-white text-sm font-bold rounded-full shadow-[0_10px_30px_rgba(229,9,20,0.4)] transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2"
-            >
-              <span>Explore Filmography</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
-            </button>
-            <button
-              onClick={() => router.push('/politics')}
-              className="px-8 py-4 bg-white/10 hover:bg-white hover:text-black border border-white/20 text-white text-sm font-bold rounded-full transition-all hover:scale-[1.02] active:scale-[0.98]"
-            >
-              Political Journey
-            </button>
-            <button
-              onClick={() => router.push('/awards')}
-              className="px-6 py-4 bg-amber-500/20 hover:bg-amber-500 hover:text-black border border-amber-500/40 text-amber-400 text-sm font-bold rounded-full transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2"
-            >
-              <Trophy className="w-4 h-4" />
-              <span>Awards</span>
-            </button>
-          </div>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#E50914] shadow-[0_0_8px_#E50914]" />
+          <span>CINEMA · POLITICS · PHILOSOPHY · HONOURS</span>
         </motion.div>
-      </div>
 
-      {/* Bottom Tabs Bar pointing to dedicated pages */}
-      <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 pb-8">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl">
+        {/* Kinetic Masked Headline */}
+        <h1 className="font-heading text-6xl sm:text-8xl lg:text-[9.5rem] tracking-tight text-white leading-[0.88] drop-shadow-[0_18px_40px_rgba(0,0,0,0.85)]">
+          <span className="block overflow-hidden">
+            <motion.span
+              initial={{ y: '105%', opacity: 0 }}
+              animate={{ y: '0%', opacity: 1 }}
+              transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="block"
+            >
+              PAWAN
+            </motion.span>
+          </span>
+          <span className="block overflow-hidden">
+            <motion.span
+              initial={{ y: '105%', opacity: 0 }}
+              animate={{ y: '0%', opacity: 1 }}
+              transition={{ duration: 0.85, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="block text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-100 to-neutral-400"
+            >
+              KALYAN
+            </motion.span>
+          </span>
+        </h1>
+
+        {/* Subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-6 text-base sm:text-xl text-neutral-300 max-w-xl leading-relaxed font-normal"
+        >
+          Three decades of cinematic revolution. A historic people&apos;s movement.
+          And the fearless philosophy that defines his legacy.
+        </motion.p>
+
+        {/* Magnetic Action Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.54, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-9 flex flex-wrap items-center gap-4"
+        >
+          <MagneticButton
+            onClick={() => router.push('/cinema')}
+            className="group px-8 py-4 bg-gradient-to-r from-[#E50914] to-[#B91C1C] hover:from-[#FF1824] hover:to-[#DC2626] text-white text-sm font-bold rounded-full shadow-[0_12px_35px_rgba(229,9,20,0.45)] transition-all flex items-center gap-2.5"
+          >
+            <span>Explore Filmography</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </MagneticButton>
+
+          <MagneticButton
+            onClick={() => router.push('/politics')}
+            className="px-8 py-4 bg-white/[0.08] hover:bg-white hover:text-black backdrop-blur-md border border-white/20 text-white text-sm font-bold rounded-full transition-colors"
+          >
+            Political Journey
+          </MagneticButton>
+
+          <MagneticButton
+            onClick={() => router.push('/awards')}
+            className="px-6 py-4 bg-amber-500/15 hover:bg-amber-400 hover:text-black backdrop-blur-md border border-amber-400/35 text-amber-300 text-sm font-bold rounded-full transition-colors flex items-center gap-2"
+          >
+            <Trophy className="w-4 h-4" />
+            <span>Awards</span>
+          </MagneticButton>
+        </motion.div>
+      </motion.div>
+
+      {/* Bottom Interactive Glass Dock + Scroll Cue */}
+      <motion.div
+        initial={{ opacity: 0, y: 26 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.85, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 w-full px-6 sm:px-12 lg:px-16 pb-8 flex items-end justify-between gap-6"
+      >
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 w-full max-w-4xl">
           {tabs.map((tab) => {
+            const Icon = tab.icon;
             return (
-              <motion.button
+              <SpotlightCard
                 key={tab.id}
-                onClick={() => router.push(tab.href)}
-                whileHover={{ y: -3 }}
+                spotlightColor={tab.accent}
+                whileHover={{ y: -4 }}
                 whileTap={{ scale: 0.98 }}
-                className="p-4 rounded-2xl text-left transition-all duration-300 border bg-[#121212]/80 backdrop-blur-md border-white/10 text-gray-300 hover:border-[#E50914] hover:text-white hover:shadow-[0_0_20px_rgba(229,9,20,0.3)]"
+                onClick={() => router.push(tab.href)}
+                className="group cursor-pointer p-4 rounded-2xl text-left transition-all duration-300 border bg-[#0E0E11]/75 backdrop-blur-xl border-white/10 hover:border-white/25"
               >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-[#E50914] text-xs font-bold tracking-wider uppercase">
+                <div className="relative z-20 flex items-center justify-between mb-1.5">
+                  <span className={`text-xs font-bold tracking-widest uppercase ${tab.id === 'awards' ? 'text-amber-400' : 'text-[#E50914]'}`}>
                     {tab.label}
                   </span>
-                  <span className="text-base">{tab.icon}</span>
+                  <Icon className={`w-4 h-4 transition-transform duration-300 group-hover:scale-110 ${tab.id === 'awards' ? 'text-amber-400/80' : 'text-neutral-400 group-hover:text-white'}`} />
                 </div>
-                <span className="text-xs text-gray-400 block font-normal">
+                <span className="relative z-20 text-xs text-neutral-400 group-hover:text-neutral-200 block font-medium transition-colors">
                   {tab.subtitle}
                 </span>
-              </motion.button>
+              </SpotlightCard>
             );
           })}
         </div>
-      </div>
+
+        {/* Subtle Scroll Indicator */}
+        <motion.div
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          className="hidden xl:flex flex-col items-center gap-1.5 text-neutral-400 pb-2"
+        >
+          <span className="text-[10px] font-bold uppercase tracking-[0.25em] [writing-mode:vertical-rl]">
+            Scroll
+          </span>
+          <ChevronDown className="w-4 h-4 text-[#E50914]" />
+        </motion.div>
+      </motion.div>
     </header>
   );
 };

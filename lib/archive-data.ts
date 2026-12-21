@@ -94,8 +94,8 @@ export const CINEMA_NODES: CinemaNode[] = [
     summary:
       'The seminal screen debut of Pawan Kalyan. Performing high-risk real martial arts stunts without doubles, Kalyan immediately established a distinctive screen presence.',
     coverImage: '/images/cinema/posters/1996-akkada-ammayi-ikkada-abbayi.jpg',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_akkada',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_akkada_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=A1tor55Q6V4',
+    musicUrl: 'https://www.youtube.com/watch?v=Rjkh_NPs8dA',
     sociopoliticalFlag: false,
     crossLinks: [
       {
@@ -120,8 +120,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'A pivotal romantic drama that established Pawan Kalyan’s versatility in emotional, character-driven storytelling.',
     coverImage: '/images/cinema/posters/1997-gokulamlo-seetha.jpg',
     titleLogo: '/images/cinema/gokulamlo seetha title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_gokulamlo',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_gokulamlo_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=A1GSImWk8Uk',
+    musicUrl: 'https://www.youtube.com/watch?v=ejSAAEX7o6o',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -137,8 +137,8 @@ export const CINEMA_NODES: CinemaNode[] = [
     summary:
       'A deeply emotional story of selfless love and sacrifice. Solidified Kalyan as a romantic icon for an entire generation.',
     coverImage: '/images/cinema/posters/1998-suswagatham.jpg',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_suswagatham',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_suswagatham_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=VrbtuwUba34',
+    musicUrl: 'https://www.youtube.com/watch?v=hwU2MLwBkgI',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -155,8 +155,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'A cinematic masterwork that redefined romance and youth idealism in Telugu cinema. Won the National Film Award for Best Feature Film in Telugu.',
     coverImage: '/images/cinema/posters/1998-tholi-prema.jpg',
     titleLogo: '/images/cinema/tholiprema title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_tholiprema',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_tholiprema_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=2zuAynT48p4',
+    musicUrl: 'https://www.youtube.com/watch?v=zed5SZ2EiY0',
     sociopoliticalFlag: false,
     awards: [AWARDS_DATASET[0], AWARDS_DATASET[1]],
     crossLinks: [
@@ -182,8 +182,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'Featuring sports choreography, kickboxing sequences, and energetic musical numbers, Thammudu solidified Pawan Kalyan as the Youth Icon of South India.',
     coverImage: '/images/cinema/posters/1999-thammudu.jpg',
     titleLogo: '/images/cinema/Thammudu title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_thammudu',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_thammudu_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=bJFC6XxLsso',
+    musicUrl: 'https://www.youtube.com/watch?v=sS14hkYTb1E',
     sociopoliticalFlag: false,
     crossLinks: [
       {
@@ -208,8 +208,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'Puri Jagannadh’s directorial debut crafted an electric character for Kalyan. Famous for its hyper-stylish mannerisms, iconic dialogues, and chartbuster soundtrack.',
     coverImage: '/images/cinema/posters/2000-badri.jpg',
     titleLogo: '/images/cinema/badri title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_badri',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_badri_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=qVQJhyNQNs4',
+    musicUrl: 'https://www.youtube.com/watch?v=INTD5vRA85k',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -228,8 +228,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'An absolute landmark in Indian pop culture. Khushi set unprecedented box office records, introduced iconic fashion trends, and made PK an indelible cultural titan.',
     coverImage: '/images/cinema/posters/2001-khushi.jpg',
     titleLogo: '/images/cinema/Khushi title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_kushi',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_kushi_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=KFHXCvvxL1U',
+    musicUrl: 'https://www.youtube.com/watch?v=buOk6lTPELE',
     sociopoliticalFlag: false,
     awards: [AWARDS_DATASET[5]],
     crossLinks: [
@@ -255,8 +255,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'Written and directed by Pawan Kalyan himself. Johnny was way ahead of its time with synchronized fight choreography, live ambient sound design, and tragic heroism.',
     coverImage: '/images/cinema/posters/2003-johnny.jpg',
     titleLogo: '/images/cinema/johnny title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_johnny',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_johnny_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=-dfgmArzbLI',
+    musicUrl: 'https://www.youtube.com/watch?v=Lh4Np8cSHwg',
     sociopoliticalFlag: false,
     crossLinks: [
       {
@@ -280,8 +280,8 @@ export const CINEMA_NODES: CinemaNode[] = [
     summary:
       'Pawan Kalyan supervised story, action choreography, and music styling, introducing unique comedic timing and martial arts sequences.',
     coverImage: '/images/cinema/posters/2004-gudumba-shankar.jpg',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_gudumba',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_gudumba_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=t222hgULtPs',
+    musicUrl: 'https://www.youtube.com/watch?v=XVjBkaoKolc',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -297,8 +297,8 @@ export const CINEMA_NODES: CinemaNode[] = [
     summary:
       'A special guest appearance featuring an electrifying dance performance alongside Chiranjeevi that created mass euphoria in theaters.',
     coverImage: '/images/cinema/posters/2004-shankar-dada-mbbs.jpg',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_sdmbbs',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_sdmbbs_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=Ivv5K-xkS84',
+    musicUrl: 'https://www.youtube.com/watch?v=A-EV65own7E',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -315,8 +315,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'A stylish action drama exploring dual identities and moral retribution in the Mafia underworld.',
     coverImage: '/images/cinema/posters/2005-balu.jpg',
     titleLogo: '/images/cinema/balu title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_balu',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_balu_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=uPdXi6xIBlc',
+    musicUrl: 'https://www.youtube.com/watch?v=Cqff0s0Tios',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -333,8 +333,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'Playing a news reporter fighting local factionism, Bangaram prefigured PK’s interest in investigative journalism and civic reform.',
     coverImage: '/images/cinema/posters/2006-bangaram.jpg',
     titleLogo: '/images/cinema/bangaram title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_bangaram',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_bangaram_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=0Z8hoKD533o',
+    musicUrl: 'https://www.youtube.com/watch?v=2zyUNRSlTMI',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -351,8 +351,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'A high-voltage vigilante drama about a simple brother taking down urban crime syndicates to protect his sister.',
     coverImage: '/images/cinema/posters/2006-annavaram.jpg',
     titleLogo: '/images/cinema/annavaram title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_annavaram',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_annavaram_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=7RTpN60dIJ0',
+    musicUrl: 'https://www.youtube.com/watch?v=Tx02udDuE18',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -369,8 +369,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'A special song appearance promoting non-violent Gandhigiri principles.',
     coverImage: '/images/cinema/posters/2007-shankar-dada-zindabad.jpg',
     titleLogo: '/images/cinema/shankar dada zindabad title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_sdz',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_sdz_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=dxarHDqoBEY',
+    musicUrl: 'https://www.youtube.com/watch?v=2ZmpYp_HBxA',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -387,8 +387,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'A masterpiece blending Trivikram’s cerebral writing with Kalyan’s magnetic charisma. Portraying a former Naxalite turned peaceful reformer, Sanjay Sahu sowed ideological themes.',
     coverImage: '/images/cinema/posters/2008-jalsa.jpg',
     titleLogo: '/images/cinema/jalsa title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_jalsa',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_jalsa_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=6XZ8iVNgwmQ',
+    musicUrl: 'https://www.youtube.com/watch?v=FMDy4R6KonM',
     sociopoliticalFlag: true,
     sociopoliticalContext:
       'Sanjay Sahu’s dialogue on social justice and systemic inequality directly prefigured Pawan Kalyan’s speech themes in 2014.',
@@ -422,8 +422,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'Playing a high-principled police officer who creates a citizen police force, Puli delivered iconic monologues on constitutional duty.',
     coverImage: '/images/cinema/posters/2010-komaram-puli.jpg',
     titleLogo: '/images/cinema/komaram puli title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_puli',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_puli_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=-kH0FohG9XU',
+    musicUrl: 'https://www.youtube.com/watch?v=9Ir4JY1BoQ0',
     sociopoliticalFlag: true,
     sociopoliticalContext: 'The climax speech on citizen rights directly sowed seeds of civic accountability.',
     crossLinks: [
@@ -451,8 +451,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'A sophisticated exploration of romance across two generations written by Trivikram Srinivas.',
     coverImage: '/images/cinema/posters/2011-teen-maar.jpg',
     titleLogo: '/images/cinema/Teen Maar title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_teenmaar',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_teenmaar_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=kV3Fi9GmHBA',
+    musicUrl: 'https://www.youtube.com/watch?v=z-usUV79Uwk',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -469,8 +469,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'A sleek, atmospheric mafia thriller set in Kolkata that gained massive cult status for its technical finesse and soundtrack.',
     coverImage: '/images/cinema/posters/2011-panjaa.jpg',
     titleLogo: '/images/cinema/panja title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_panjaa',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_panjaa_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=GSiS-WPS7Js',
+    musicUrl: 'https://www.youtube.com/watch?v=KkuQwWaZL0I',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -487,8 +487,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'An explosive cinematic storm that obliterated existing box office records. Gabbar Singh demonstrated unmatched star power and charismatic authority.',
     coverImage: '/images/cinema/posters/2012-gabbar-singh.jpg',
     titleLogo: '/images/cinema/gabbar singh title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_gabbarsingh',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_gabbarsingh_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=8v7C0hqPLIg',
+    musicUrl: 'https://www.youtube.com/watch?v=DEUD0FOSiQU',
     sociopoliticalFlag: false,
     awards: [AWARDS_DATASET[2], AWARDS_DATASET[3]],
     crossLinks: [],
@@ -506,8 +506,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'Playing a fearless investigative TV journalist who exposes political corruption and instigates civic uprising, Rambabu acted as an explicit political megaphone.',
     coverImage: '/images/cinema/posters/2012-cameraman-gangatho-rambabu.jpg',
     titleLogo: '/images/cinema/cameraman ganga tho rambabu - title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_rambabu',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_rambabu_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=MQjuZb9haC0',
+    musicUrl: 'https://www.youtube.com/watch?v=WL7MDpu_eQw',
     sociopoliticalFlag: true,
     sociopoliticalContext:
       'Directly addressed systemic political rot, state division tensions, and the moral obligation of citizens to demand accountability.',
@@ -534,8 +534,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'Despite pre-release piracy, Attarintiki Daaredi shattered every worldwide Telugu cinema record, cementing PK’s box office supremacy.',
     coverImage: '/images/cinema/posters/2013-attarintiki-daredi.jpg',
     titleLogo: '/images/cinema/atharintiki daredi title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_ad',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_ad_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=ui26W7dI4uo',
+    musicUrl: 'https://www.youtube.com/watch?v=IeyJLb9Z0As',
     sociopoliticalFlag: false,
     awards: [AWARDS_DATASET[4]],
     crossLinks: [],
@@ -553,8 +553,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'Playing Lord Krishna in modern attire, Pawan Kalyan articulated philosophical views on true faith, humanism, and rejecting commercialized religion.',
     coverImage: '/images/cinema/posters/2015-gopala-gopala.jpg',
     titleLogo: '/images/cinema/gopala gopala title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_gopala',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_gopala_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=cHWs_W-r7I0',
+    musicUrl: 'https://www.youtube.com/watch?v=cHWs_W-r7I0',
     sociopoliticalFlag: true,
     sociopoliticalContext: 'Reflected PK’s personal philosophical views on secular humanism.',
     crossLinks: [
@@ -580,8 +580,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'Written by Pawan Kalyan, combining western cowboy motifs with police heroism in feudal Rattanpur.',
     coverImage: '/images/cinema/posters/2016-sardaar-gabbar-singh.jpg',
     titleLogo: '/images/cinema/sardar gabbar singh title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_sardaar',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_sardaar_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=uJYMvQpCXDc',
+    musicUrl: 'https://www.youtube.com/watch?v=mhvPQsbvL_E',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -598,8 +598,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'Set in rural Rayalaseema, featuring traditional dhoti attire and championing agricultural values.',
     coverImage: '/images/cinema/posters/2017-katamarayudu.jpg',
     titleLogo: '/images/cinema/katamarayudu title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_katamarayudu',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_katamarayudu_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=XpAaOER_6iY',
+    musicUrl: 'https://www.youtube.com/watch?v=H3UDst4wqZQ',
     sociopoliticalFlag: false,
     crossLinks: [
       {
@@ -624,8 +624,8 @@ export const CINEMA_NODES: CinemaNode[] = [
       'A stylish corporate drama before Pawan Kalyan embarked on full-time political campaigning for the 2019 general assembly elections.',
     coverImage: '/images/cinema/posters/2018-agnyaathavaasi.jpg',
     titleLogo: '/images/cinema/Agnyaathavasi title png.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_agnyaathavaasi',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_agnyaathavaasi_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=knaCsR6dr58',
+    musicUrl: 'https://www.youtube.com/watch?v=UK3En9JWZ3w',
     sociopoliticalFlag: false,
     crossLinks: [
       {
@@ -651,8 +651,8 @@ export const CINEMA_NODES: CinemaNode[] = [
     summary:
       'Kalyan’s dramatic return to cinema as a lawyer defending three women against political arrogance. Blended intense courtroom debates with mass stardom.',
     coverImage: '/images/cinema/posters/2021-vakeel-saab.jpg',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_vakeelsaab',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_vakeelsaab_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=P1xKV0Dmetg',
+    musicUrl: 'https://www.youtube.com/watch?v=kyAjEb54U8U',
     sociopoliticalFlag: true,
     sociopoliticalContext:
       'Amplified JSP’s legal wing initiative for women protection and legal aid across Andhra Pradesh.',
@@ -685,8 +685,8 @@ export const CINEMA_NODES: CinemaNode[] = [
     summary:
       'An intense clash of egos and moral righteousness. Pawan Kalyan’s fierce performance as a straightforward police officer generated massive fervor.',
     coverImage: '/images/cinema/posters/2022-bheemla-nayak.jpg',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_bheemlanayak',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_bheemlanayak_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=84AARf5C9ek',
+    musicUrl: 'https://www.youtube.com/watch?v=gdKZ75df4Tw',
     sociopoliticalFlag: false,
     crossLinks: [],
   },
@@ -702,8 +702,8 @@ export const CINEMA_NODES: CinemaNode[] = [
     summary:
       'Embodying the personification of Time, Kalyan delivered profound life lessons on karma, humility, and the precious nature of mortal time.',
     coverImage: '/images/cinema/posters/2023-bro.png',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_bro',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_bro_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=CTP03doBUmo',
+    musicUrl: 'https://www.youtube.com/watch?v=lmqLrzYzcG4',
     sociopoliticalFlag: false,
     crossLinks: [
       {
@@ -727,8 +727,8 @@ export const CINEMA_NODES: CinemaNode[] = [
     summary:
       'Set against the 17th-century Mughal era. Pawan Kalyan plays legendary outlaw hero Veera Mallu who champions the oppressed against tyrannical rule.',
     coverImage: '/images/cinema/posters/2025-hari-hara-veera-mallu.jpeg',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_hhvm',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_hhvm_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=Qv-NEQJehVU',
+    musicUrl: 'https://www.youtube.com/watch?v=trnsYroh5vk',
     sociopoliticalFlag: true,
     sociopoliticalContext:
       'Historical rebellion motifs mirror JSP’s fight against authoritarian state governance.',
@@ -761,8 +761,8 @@ export const CINEMA_NODES: CinemaNode[] = [
     summary:
       'Set in Mumbai’s underworld matrix, OG brings high-octane action, katana combat, and intense style in one of the biggest cinematic releases.',
     coverImage: '/images/cinema/posters/2025-they-call-him-og.jpg',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_og',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_og_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=_8J8LwoVH_0',
+    musicUrl: 'https://www.youtube.com/watch?v=IA3Fe45poxU',
     sociopoliticalFlag: false,
     crossLinks: [
       {
@@ -786,8 +786,8 @@ export const CINEMA_NODES: CinemaNode[] = [
     summary:
       'Reuniting the blockbuster Gabbar Singh combo. Features high-energy dialogues on police responsibility, citizen rights, and uncompromising reform.',
     coverImage: '/images/cinema/posters/2026-ustaad-bhagat-singh.jpg',
-    trailerUrl: 'https://www.youtube.com/watch?v=mock_ubs',
-    musicUrl: 'https://www.youtube.com/watch?v=mock_ubs_music',
+    trailerUrl: 'https://www.youtube.com/watch?v=MehJ4bDdicQ',
+    musicUrl: 'https://www.youtube.com/watch?v=oZYqzxtg4f8',
     sociopoliticalFlag: true,
     sociopoliticalContext:
       'Dialogue lines directly address governance ethics and public accountability.',
@@ -1313,7 +1313,7 @@ export const PHILOSOPHY_NODES: PhilosophyNode[] = [
     ],
     overview:
       'Seshendra Sharma’s epic work Adhunika Mahabharatam is Pawan Kalyan’s primary literary beacon. Kalyan often carries copies of this masterpiece to gift to youth and quotes its verses during pivotal political addresses.',
-    coverImage: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/philosophy/seshendra-poetry.jpg',
     crossLinks: [
       {
         id: 'cl-ph1',
@@ -1344,7 +1344,7 @@ export const PHILOSOPHY_NODES: PhilosophyNode[] = [
     ],
     overview:
       'Sri Sri’s Maha Prasthanam forms the emotional backbone of Kalyan’s worldview. The revolutionary cadence of Sri Sri’s poetry directly influenced PK’s speech patterns and his commitment to marginalized communities.',
-    coverImage: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/philosophy/sri-sri-revolution.jpg',
     crossLinks: [
       {
         id: 'cl-ph3',
@@ -1368,7 +1368,7 @@ export const PHILOSOPHY_NODES: PhilosophyNode[] = [
     ],
     overview:
       'Studying Che Guevara’s diaries and revolutionary biography inspired Kalyan’s deep empathy for downtrodden communities. PK’s iconic red bandana trend in films like Khushi and Johnny paid homage to revolutionary symbols.',
-    coverImage: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/philosophy/revolutionary-courage.jpg',
     crossLinks: [
       {
         id: 'cl-ph4',
@@ -1399,7 +1399,7 @@ export const PHILOSOPHY_NODES: PhilosophyNode[] = [
     ],
     overview:
       'Bhagat Singh’s writings shaped Kalyan’s emphasis on intellectual inquiry over unthinking adherence to political parties or religious dogma. It inspired JSP’s "Prashninchadam" (Questioning) doctrine.',
-    coverImage: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/philosophy/intellectual-inquiry.jpg',
     crossLinks: [
       {
         id: 'cl-ph6',
@@ -1423,7 +1423,7 @@ export const PHILOSOPHY_NODES: PhilosophyNode[] = [
     ],
     overview:
       'Holding an official Black Belt in Shotokan Karate, Pawan Kalyan studied combat arts extensively in his early twenties. He practiced Aikido principles, emphasizing balance, composure under intense pressure, and non-violent defense.',
-    coverImage: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/philosophy/martial-arts-dojo.jpg',
     crossLinks: [
       {
         id: 'cl-ph7',
@@ -1454,7 +1454,7 @@ export const PHILOSOPHY_NODES: PhilosophyNode[] = [
     ],
     overview:
       'Pawan Kalyan personally manages an organic farm on the outskirts of Hyderabad, actively cultivating traditional crops using zero-chemical natural farming methods and conserving native Desi cow breeds.',
-    coverImage: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80',
+    coverImage: '/images/philosophy/agrarian-farming.jpg',
     crossLinks: [
       {
         id: 'cl-ph9',
@@ -1595,7 +1595,7 @@ export const TRIBUTE_CLIPS: TributeClip[] = [
     id: 'clip-1',
     title: 'The Youth Revolution (1998 - 2001)',
     era: 'Cinema Era',
-    videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+    videoSrc: '',
     quoteText: 'Change does not wait for permission. It begins with courage in youth.',
     subtitle: 'From Tholi Prema to Khushi: Setting gold standards for South Indian Youth Culture.',
     domain: 'cinema',
@@ -1605,7 +1605,7 @@ export const TRIBUTE_CLIPS: TributeClip[] = [
     id: 'clip-2',
     title: 'The Voice of Accountability (2014 Launch)',
     era: 'Political Movement',
-    videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+    videoSrc: '',
     quoteText: 'I did not enter politics for office; I came to question systemic injustice.',
     subtitle: 'Jana Sena Party Launch Keynote: March 14, 2014.',
     domain: 'politics',
@@ -1615,7 +1615,7 @@ export const TRIBUTE_CLIPS: TributeClip[] = [
     id: 'clip-3',
     title: 'The Revolutionary & Agrarian Ethos',
     era: 'Philosophy Chapter',
-    videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+    videoSrc: '',
     quoteText: 'Poetry gives breath to national dignity; the soil gives life to humanity.',
     subtitle: 'Literary Influences: Seshendra Sharma, Sri Sri & Organic Agriculture.',
     domain: 'philosophy',
@@ -1625,7 +1625,7 @@ export const TRIBUTE_CLIPS: TributeClip[] = [
     id: 'clip-4',
     title: 'The 2024 Democratic Triumph',
     era: 'Historic Mandate',
-    videoSrc: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
+    videoSrc: '',
     quoteText: 'When public resolve unites, autocratic power crumbles without a trace.',
     subtitle: '100% Assembly Election Strike Rate & Swearing-In as Deputy CM.',
     domain: 'politics',

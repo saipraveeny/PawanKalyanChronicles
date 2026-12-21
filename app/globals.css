@@ -13,13 +13,22 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  scroll-behavior: smooth;
 }
 
-html, body {
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html,
+body {
   width: 100%;
   min-height: 100vh;
-  background-color: #0A0A0A;
+  background-color: #060607;
   color: #FFFFFF;
   font-family: var(--font-sans);
   overflow-x: hidden;
@@ -32,25 +41,30 @@ html, body {
   color: #FFFFFF;
 }
 
-/* Modern sleek scrollbar */
+/* Sleek minimalist scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #0A0A0A;
+  background: #060607;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E50914;
+  background: linear-gradient(180deg, #E50914 0%, #991B1B 100%);
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF0033;
+  background: #FF1E2D;
 }
 
 /* Hide scrollbar utility */
-.hide-scrollbar::-webkit-scrollbar { display: none; }
-.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 
 /* Heading font utility */
 .font-heading {
@@ -59,42 +73,50 @@ html, body {
   letter-spacing: 0.03em;
 }
 
-/* Card aesthetics — Black, Red, White */
-.card-dark {
-  background: #121212;
-  border: 1px solid #262626;
-  border-radius: 20px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.card-dark:hover {
-  border-color: #E50914;
-  box-shadow: 0 10px 40px -10px rgba(229, 9, 20, 0.3);
-  transform: translateY(-2px);
+/* Subtle procedural SVG film grain for cinema texture */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
 }
 
-.card-white {
-  background: #FFFFFF;
-  color: #0A0A0A;
-  border: 1px solid #E5E7EB;
-  border-radius: 20px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+/* Slow Ken Burns cinema zoom */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.08);
+  }
 }
-.card-white:hover {
-  border-color: #E50914;
-  box-shadow: 0 10px 40px -10px rgba(229, 9, 20, 0.15);
-  transform: translateY(-2px);
+
+.animate-ken-burns {
+  animation: ken-burns 14s ease-out forwards;
+}
+
+/* Premium glass card surface */
+.glass-surface {
+  background: linear-gradient(145deg, rgba(22, 22, 26, 0.85) 0%, rgba(12, 12, 15, 0.92) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.75);
 }
 
 /* Shimmer placeholder */
 .img-placeholder {
-  background: linear-gradient(135deg, #18181b 0%, #27272a 50%, #18181b 100%);
+  background: linear-gradient(135deg, #141417 0%, #222228 50%, #141417 100%);
   background-size: 200% 200%;
   animation: shimmer 2s ease-in-out infinite;
 }
 
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 /* Target anchor pulse */
@@ -102,7 +124,13 @@ html, body {
   animation: red-pulse 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 @keyframes red-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.5); }
-  70% { box-shadow: 0 0 0 12px rgba(229, 9, 20, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(229, 9, 20, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 9, 20, 0);
+  }
 }

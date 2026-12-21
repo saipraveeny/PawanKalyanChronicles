@@ -1,122 +1,209 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Player } from '@remotion/player';
-import { TributeComposition } from './TributeComposition';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { TRIBUTE_CLIPS } from '@/lib/archive-data';
 import { DomainTab } from '@/lib/types';
-import { Play, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, Pause, Play, Quote } from 'lucide-react';
+import { ScrollReveal, SpotlightCard } from '@/components/MotionPrimitives';
 
 interface TributeStudioProps {
   onSelectNode: (domain: DomainTab, nodeId: string) => void;
 }
 
+const CHAPTER_BACKDROPS: Record<string, { image: string; position: string }> = {
+  'clip-1': {
+    image: '/images/cinema/posters/2001-khushi.jpg',
+    position: 'object-top',
+  },
+  'clip-2': {
+    image: '/hero-bg.jpg',
+    position: 'object-[70%_top]',
+  },
+  'clip-3': {
+    image: '/images/philosophy/agrarian-farming.jpg',
+    position: 'object-center',
+  },
+  'clip-4': {
+    image: '/images/politics/official/pawan-kalyan-official.jpg',
+    position: 'object-top',
+  },
+};
+
+const AUTO_ADVANCE_MS = 7000;
+
 export const TributeStudio: React.FC<TributeStudioProps> = ({ onSelectNode }) => {
-  const [selectedClipIndex, setSelectedClipIndex] = useState(0);
-  const currentClip = TRIBUTE_CLIPS[selectedClipIndex];
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const currentChapter = TRIBUTE_CLIPS[selectedIndex];
+  const backdrop = CHAPTER_BACKDROPS[currentChapter.id] ?? {
+    image: '/hero-bg.jpg',
+    position: 'object-top',
+  };
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setSelectedIndex((prev) => (prev + 1) % TRIBUTE_CLIPS.length);
+    }, AUTO_ADVANCE_MS);
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
   return (
-    <div id="remotion-studio" className="w-full bg-[#121212] p-6 sm:p-10 rounded-3xl border border-neutral-800 my-8 text-white">
-      {/* Studio Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-neutral-800">
-        <div>
-          <span className="text-[#E50914] text-xs font-bold uppercase tracking-widest block mb-1">
-            ARCHIVAL HIGHLIGHT MONTAGE
-          </span>
-          <h2 className="font-heading text-3xl sm:text-4xl text-white">
-            60 FPS Archival Tribute Canvas
-          </h2>
-          <p className="text-sm text-neutral-400 mt-1">
-            Seamless frame-by-frame archival video playback showcasing key moments.
-          </p>
-        </div>
-      </div>
+    <ScrollReveal className="w-full my-8">
+      <section
+        id="defining-chapters"
+        className="w-full glass-surface rounded-[32px] p-6 sm:p-10 lg:p-12 text-white relative overflow-hidden"
+      >
+        {/* Subtle Ambient Glow */}
+        <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-[#E50914]/15 rounded-full blur-[120px]" />
 
-      {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Remotion Player */}
-        <div className="lg:col-span-2 relative rounded-2xl overflow-hidden border border-neutral-800 bg-black shadow-2xl">
-          <Player
-            component={TributeComposition}
-            durationInFrames={180}
-            compositionWidth={1280}
-            compositionHeight={720}
-            fps={30}
-            acknowledgeRemotionLicense
-            style={{
-              width: '100%',
-              aspectRatio: '16/9',
-            }}
-            inputProps={{
-              title: currentClip.title,
-              era: currentClip.era,
-              quoteText: currentClip.quoteText,
-              subtitle: currentClip.subtitle,
-              videoSrc: currentClip.videoSrc,
-              themeColor: '#E50914',
-            }}
-            controls
-            loop
-          />
-        </div>
-
-        {/* Clip List & Controls */}
-        <div className="flex flex-col justify-between space-y-6">
+        {/* Clean Editorial Header */}
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-6 border-b border-white/10">
           <div>
-            <span className="text-xs text-neutral-400 font-bold uppercase tracking-wider block mb-4">
-              Select Montage Segment
+            <span className="inline-flex items-center gap-2 text-[#E50914] text-xs font-bold uppercase tracking-[0.22em] mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E50914]" />
+              DEFINING CHAPTERS
             </span>
+            <h2 className="font-heading text-3xl sm:text-5xl text-white tracking-tight leading-none">
+              SIGNATURE ERAS OF A LEGACY
+            </h2>
+          </div>
+
+          <button
+            onClick={() => setIsPaused((p) => !p)}
+            className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-neutral-300 hover:text-white transition-all"
+          >
+            {isPaused ? <Play className="w-3.5 h-3.5 text-[#E50914]" /> : <Pause className="w-3.5 h-3.5 text-[#E50914]" />}
+            <span>{isPaused ? 'Resume Autoplay' : 'Auto-Cycling'}</span>
+          </button>
+        </div>
+
+        {/* Main Stage + Chapter Selector */}
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Cinematic Visual Stage */}
+          <div className="lg:col-span-8 relative min-h-[420px] sm:min-h-[480px] rounded-3xl overflow-hidden border border-white/10 bg-[#050506] shadow-[0_30px_80px_rgba(0,0,0,0.75)] flex flex-col justify-end">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentChapter.id}
+                initial={{ opacity: 0, scale: 1.07 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.99 }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute inset-0"
+              >
+                <img
+                  src={backdrop.image}
+                  alt={currentChapter.title}
+                  className={`w-full h-full object-cover ${backdrop.position} animate-ken-burns filter contrast-[1.06] saturate-[1.05]`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-[#050506]/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#050506]/90 via-[#050506]/35 to-transparent" />
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Chapter Content Overlay */}
+            <div className="relative z-10 p-6 sm:p-10 max-w-2xl">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`text-${currentChapter.id}`}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#E50914]/20 border border-[#E50914]/45 text-[#FF3B47] text-[11px] font-bold uppercase tracking-[0.18em] backdrop-blur-md mb-3">
+                    {currentChapter.era}
+                  </span>
+
+                  <h3 className="font-heading text-3xl sm:text-5xl text-white leading-[1.02] drop-shadow-xl">
+                    {currentChapter.title}
+                  </h3>
+
+                  <p className="text-neutral-300 text-sm sm:text-base mt-3 leading-relaxed">
+                    {currentChapter.subtitle}
+                  </p>
+
+                  {/* Frosted Quote Callout */}
+                  <div className="mt-6 p-5 rounded-2xl bg-black/55 backdrop-blur-xl border border-white/10 border-l-4 border-l-[#E50914] shadow-2xl">
+                    <Quote className="w-4 h-4 text-[#E50914] mb-1.5 opacity-90" />
+                    <p className="text-sm sm:text-base italic text-white/95 leading-relaxed font-medium">
+                      &ldquo;{currentChapter.quoteText}&rdquo;
+                    </p>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Sleek Bottom Progress Bar */}
+            {!isPaused && (
+              <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-white/10 z-20">
+                <motion.div
+                  key={`progress-${selectedIndex}`}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: AUTO_ADVANCE_MS / 1000, ease: 'linear' }}
+                  className="h-full bg-gradient-to-r from-[#E50914] to-amber-400 origin-left"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Right Chapter Navigation Rail */}
+          <div className="lg:col-span-4 flex flex-col justify-between gap-4">
             <div className="space-y-3">
-              {TRIBUTE_CLIPS.map((clip, idx) => {
-                const isSelected = idx === selectedClipIndex;
+              {TRIBUTE_CLIPS.map((chapter, idx) => {
+                const isSelected = idx === selectedIndex;
                 return (
-                  <button
-                    key={clip.id}
-                    onClick={() => setSelectedClipIndex(idx)}
-                    className={`w-full text-left p-4 rounded-2xl transition-all duration-200 border ${
+                  <SpotlightCard
+                    key={chapter.id}
+                    spotlightColor={isSelected ? 'rgba(229,9,20,0.3)' : 'rgba(255,255,255,0.08)'}
+                    onClick={() => setSelectedIndex(idx)}
+                    whileHover={{ x: 4 }}
+                    whileTap={{ scale: 0.99 }}
+                    className={`cursor-pointer w-full text-left p-4 sm:p-5 rounded-2xl transition-all duration-300 border ${
                       isSelected
-                        ? 'bg-[#E50914] text-white border-[#E50914] shadow-lg shadow-red-900/30'
-                        : 'bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700 hover:text-white'
+                        ? 'bg-gradient-to-r from-[#E50914]/25 via-[#E50914]/10 to-transparent border-[#E50914]/70 shadow-[0_12px_35px_rgba(229,9,20,0.2)]'
+                        : 'bg-white/[0.03] border-white/[0.07] hover:border-white/20'
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded ${
-                        isSelected ? 'bg-white/20 text-white' : 'bg-neutral-800 text-neutral-400'
-                      }`}>
-                        {clip.era}
+                    <div className="relative z-20 flex items-center justify-between mb-1.5">
+                      <span
+                        className={`text-[10px] uppercase font-bold tracking-[0.18em] px-2.5 py-0.5 rounded-full ${
+                          isSelected
+                            ? 'bg-[#E50914] text-white'
+                            : 'bg-white/10 text-neutral-400'
+                        }`}
+                      >
+                        {chapter.era}
                       </span>
-                      {isSelected && (
-                        <span className="flex items-center text-[10px] font-bold text-white">
-                          <Play className="w-3 h-3 mr-1 fill-white" /> ACTIVE
-                        </span>
-                      )}
+                      <span className={`font-heading text-sm ${isSelected ? 'text-[#E50914]' : 'text-neutral-600'}`}>
+                        0{idx + 1}
+                      </span>
                     </div>
-                    <h4 className="text-sm font-bold mt-1">
-                      {clip.title}
+                    <h4 className={`relative z-20 text-sm sm:text-base font-bold mt-1 transition-colors ${isSelected ? 'text-white' : 'text-neutral-300'}`}>
+                      {chapter.title}
                     </h4>
-                    <p className={`text-xs mt-1 line-clamp-1 ${
-                      isSelected ? 'text-white/80' : 'text-neutral-500'
-                    }`}>
-                      {clip.subtitle}
+                    <p className="relative z-20 text-xs mt-1 line-clamp-1 text-neutral-400">
+                      {chapter.subtitle}
                     </p>
-                  </button>
+                  </SpotlightCard>
                 );
               })}
             </div>
-          </div>
 
-          {/* Deep Link Button */}
-          <div className="pt-4 border-t border-neutral-800">
+            {/* Deep Link CTA */}
             <button
-              onClick={() => onSelectNode(currentClip.domain, currentClip.targetNodeId)}
-              className="w-full inline-flex items-center justify-center space-x-2 px-6 py-4 rounded-2xl bg-white text-black hover:bg-[#E50914] hover:text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg"
+              onClick={() => onSelectNode(currentChapter.domain, currentChapter.targetNodeId)}
+              className="group w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white text-black hover:bg-[#E50914] hover:text-white font-bold text-xs uppercase tracking-[0.16em] transition-all duration-300 shadow-[0_10px_30px_rgba(255,255,255,0.12)] hover:shadow-[0_12px_35px_rgba(229,9,20,0.4)]"
             >
-              <span>View Related Entry</span>
-              <ExternalLink className="w-4 h-4" />
+              <span>Explore This Chapter</span>
+              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </button>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </ScrollReveal>
   );
 };
