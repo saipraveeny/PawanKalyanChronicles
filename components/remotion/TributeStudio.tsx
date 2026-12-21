@@ -18,7 +18,7 @@ const CHAPTER_BACKDROPS: Record<string, { image: string; position: string }> = {
   },
   'clip-2': {
     image: '/hero-bg.jpg',
-    position: 'object-[70%_top]',
+    position: 'object-[70%_15%]',
   },
   'clip-3': {
     image: '/images/philosophy/agrarian-farming.jpg',
@@ -26,7 +26,7 @@ const CHAPTER_BACKDROPS: Record<string, { image: string; position: string }> = {
   },
   'clip-4': {
     image: '/images/politics/official/pawan-kalyan-official.jpg',
-    position: 'object-top',
+    position: 'object-[50%_18%]',
   },
 };
 
@@ -51,18 +51,15 @@ export const TributeStudio: React.FC<TributeStudioProps> = ({ onSelectNode }) =>
   }, [isPaused]);
 
   return (
-    <ScrollReveal className="w-full my-8">
+    <ScrollReveal className="w-full my-6 sm:my-8">
       <section
         id="defining-chapters"
-        className="w-full glass-surface rounded-[32px] p-6 sm:p-10 lg:p-12 text-white relative overflow-hidden"
+        className="w-full glass-surface rounded-[24px] sm:rounded-[32px] p-5 sm:p-10 lg:p-12 text-white relative overflow-hidden"
       >
-        {/* Subtle Ambient Glow */}
-        <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-[#E50914]/15 rounded-full blur-[120px]" />
-
         {/* Clean Editorial Header */}
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-6 border-b border-white/10">
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-white/10">
           <div>
-            <span className="inline-flex items-center gap-2 text-[#E50914] text-xs font-bold uppercase tracking-[0.22em] mb-2">
+            <span className="inline-flex items-center gap-2 text-[#E50914] text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] mb-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#E50914]" />
               DEFINING CHAPTERS
             </span>
@@ -81,54 +78,68 @@ export const TributeStudio: React.FC<TributeStudioProps> = ({ onSelectNode }) =>
         </div>
 
         {/* Main Stage + Chapter Selector */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Cinematic Visual Stage */}
-          <div className="lg:col-span-8 relative min-h-[420px] sm:min-h-[480px] rounded-3xl overflow-hidden border border-white/10 bg-[#050506] shadow-[0_30px_80px_rgba(0,0,0,0.75)] flex flex-col justify-end">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentChapter.id}
-                initial={{ opacity: 0, scale: 1.07 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.99 }}
-                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute inset-0"
-              >
-                <img
-                  src={backdrop.image}
-                  alt={currentChapter.title}
-                  className={`w-full h-full object-cover ${backdrop.position} animate-ken-burns filter contrast-[1.06] saturate-[1.05]`}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-[#050506]/60 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#050506]/90 via-[#050506]/35 to-transparent" />
-              </motion.div>
-            </AnimatePresence>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {/* Cinematic Visual Stage: Stacked cleanly on mobile (unobstructed face!), overlaid on desktop */}
+          <div className="lg:col-span-8 relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 bg-[#08080A] shadow-[0_24px_60px_rgba(0,0,0,0.7)] flex flex-col lg:justify-end lg:min-h-[480px]">
+            {/* Image Container */}
+            <div className="relative h-[240px] sm:h-[310px] lg:absolute lg:inset-0 lg:h-full overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentChapter.id}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute inset-0"
+                >
+                  <img
+                    src={backdrop.image}
+                    alt={currentChapter.title}
+                    loading="lazy"
+                    decoding="async"
+                    className={`w-full h-full object-cover ${backdrop.position} animate-ken-burns filter contrast-[1.06] saturate-[1.05]`}
+                  />
+                  {/* Mobile bottom fade into solid obsidian content panel */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#08080A] via-[#08080A]/25 to-transparent lg:via-[#08080A]/60" />
+                  {/* Desktop left editorial scrim */}
+                  <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#08080A]/92 via-[#08080A]/40 to-transparent" />
+                </motion.div>
+              </AnimatePresence>
 
-            {/* Chapter Content Overlay */}
-            <div className="relative z-10 p-6 sm:p-10 max-w-2xl">
+              {/* Floating Era Tag on Mobile top-left */}
+              <div className="lg:hidden absolute top-4 left-4 z-10">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-black/70 border border-[#E50914]/50 text-[#FF3B47] text-[10px] font-bold uppercase tracking-[0.18em]">
+                  {currentChapter.era}
+                </span>
+              </div>
+            </div>
+
+            {/* Chapter Content */}
+            <div className="relative z-10 p-5 sm:p-7 lg:p-10 lg:max-w-2xl bg-[#08080A] lg:bg-transparent">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`text-${currentChapter.id}`}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#E50914]/20 border border-[#E50914]/45 text-[#FF3B47] text-[11px] font-bold uppercase tracking-[0.18em] backdrop-blur-md mb-3">
+                  <span className="hidden lg:inline-flex items-center px-3 py-1 rounded-full bg-[#E50914]/20 border border-[#E50914]/45 text-[#FF3B47] text-[11px] font-bold uppercase tracking-[0.18em] mb-3">
                     {currentChapter.era}
                   </span>
 
-                  <h3 className="font-heading text-3xl sm:text-5xl text-white leading-[1.02] drop-shadow-xl">
+                  <h3 className="font-heading text-2xl sm:text-4xl lg:text-5xl text-white leading-[1.02]">
                     {currentChapter.title}
                   </h3>
 
-                  <p className="text-neutral-300 text-sm sm:text-base mt-3 leading-relaxed">
+                  <p className="text-neutral-300 text-xs sm:text-base mt-2.5 leading-relaxed">
                     {currentChapter.subtitle}
                   </p>
 
-                  {/* Frosted Quote Callout */}
-                  <div className="mt-6 p-5 rounded-2xl bg-black/55 backdrop-blur-xl border border-white/10 border-l-4 border-l-[#E50914] shadow-2xl">
+                  {/* Quote Callout */}
+                  <div className="mt-4 sm:mt-6 p-4 sm:p-5 rounded-2xl bg-white/[0.04] lg:bg-black/60 border border-white/10 border-l-4 border-l-[#E50914]">
                     <Quote className="w-4 h-4 text-[#E50914] mb-1.5 opacity-90" />
-                    <p className="text-sm sm:text-base italic text-white/95 leading-relaxed font-medium">
+                    <p className="text-xs sm:text-base italic text-white/95 leading-relaxed font-medium">
                       &ldquo;{currentChapter.quoteText}&rdquo;
                     </p>
                   </div>
@@ -150,9 +161,9 @@ export const TributeStudio: React.FC<TributeStudioProps> = ({ onSelectNode }) =>
             )}
           </div>
 
-          {/* Right Chapter Navigation Rail */}
+          {/* Chapter Navigation Rail: Horizontal pill tabs on mobile, vertical cards on desktop */}
           <div className="lg:col-span-4 flex flex-col justify-between gap-4">
-            <div className="space-y-3">
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3">
               {TRIBUTE_CLIPS.map((chapter, idx) => {
                 const isSelected = idx === selectedIndex;
                 return (
@@ -160,17 +171,16 @@ export const TributeStudio: React.FC<TributeStudioProps> = ({ onSelectNode }) =>
                     key={chapter.id}
                     spotlightColor={isSelected ? 'rgba(229,9,20,0.3)' : 'rgba(255,255,255,0.08)'}
                     onClick={() => setSelectedIndex(idx)}
-                    whileHover={{ x: 4 }}
                     whileTap={{ scale: 0.99 }}
-                    className={`cursor-pointer w-full text-left p-4 sm:p-5 rounded-2xl transition-all duration-300 border ${
+                    className={`cursor-pointer w-full text-left p-3.5 sm:p-4 lg:p-5 rounded-2xl transition-all duration-300 border ${
                       isSelected
-                        ? 'bg-gradient-to-r from-[#E50914]/25 via-[#E50914]/10 to-transparent border-[#E50914]/70 shadow-[0_12px_35px_rgba(229,9,20,0.2)]'
+                        ? 'bg-gradient-to-r from-[#E50914]/25 via-[#E50914]/10 to-transparent border-[#E50914]/70 shadow-[0_10px_28px_rgba(229,9,20,0.2)]'
                         : 'bg-white/[0.03] border-white/[0.07] hover:border-white/20'
                     }`}
                   >
-                    <div className="relative z-20 flex items-center justify-between mb-1.5">
+                    <div className="relative z-20 flex items-center justify-between mb-1">
                       <span
-                        className={`text-[10px] uppercase font-bold tracking-[0.18em] px-2.5 py-0.5 rounded-full ${
+                        className={`text-[9px] sm:text-[10px] uppercase font-bold tracking-[0.14em] px-2 py-0.5 rounded-full truncate max-w-[80%] ${
                           isSelected
                             ? 'bg-[#E50914] text-white'
                             : 'bg-white/10 text-neutral-400'
@@ -178,14 +188,14 @@ export const TributeStudio: React.FC<TributeStudioProps> = ({ onSelectNode }) =>
                       >
                         {chapter.era}
                       </span>
-                      <span className={`font-heading text-sm ${isSelected ? 'text-[#E50914]' : 'text-neutral-600'}`}>
+                      <span className={`font-heading text-xs sm:text-sm ${isSelected ? 'text-[#E50914]' : 'text-neutral-600'}`}>
                         0{idx + 1}
                       </span>
                     </div>
-                    <h4 className={`relative z-20 text-sm sm:text-base font-bold mt-1 transition-colors ${isSelected ? 'text-white' : 'text-neutral-300'}`}>
+                    <h4 className={`relative z-20 text-xs sm:text-sm lg:text-base font-bold mt-1 line-clamp-2 lg:line-clamp-1 transition-colors ${isSelected ? 'text-white' : 'text-neutral-300'}`}>
                       {chapter.title}
                     </h4>
-                    <p className="relative z-20 text-xs mt-1 line-clamp-1 text-neutral-400">
+                    <p className="hidden lg:block relative z-20 text-xs mt-1 line-clamp-1 text-neutral-400">
                       {chapter.subtitle}
                     </p>
                   </SpotlightCard>
@@ -193,10 +203,9 @@ export const TributeStudio: React.FC<TributeStudioProps> = ({ onSelectNode }) =>
               })}
             </div>
 
-            {/* Deep Link CTA */}
             <button
               onClick={() => onSelectNode(currentChapter.domain, currentChapter.targetNodeId)}
-              className="group w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white text-black hover:bg-[#E50914] hover:text-white font-bold text-xs uppercase tracking-[0.16em] transition-all duration-300 shadow-[0_10px_30px_rgba(255,255,255,0.12)] hover:shadow-[0_12px_35px_rgba(229,9,20,0.4)]"
+              className="group w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:py-4 rounded-2xl bg-white text-black hover:bg-[#E50914] hover:text-white font-bold text-xs uppercase tracking-[0.16em] transition-all duration-300 shadow-lg"
             >
               <span>Explore This Chapter</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
